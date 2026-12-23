@@ -1,0 +1,23 @@
+{
+  "name": "boutique-playwright",
+  "version": "1.0.0",
+  "description": "TP Playwright : tests de la Boutique TP",
+  "scripts": {
+    "test": "playwright test",
+    "chromium": "playwright test --project=chromium",
+    "debogage": "playwright test -c playwright.debogage.config.ts",
+    "rapport": "playwright show-report",
+    "types": "tsc --noEmit",
+    "site": "node site/server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

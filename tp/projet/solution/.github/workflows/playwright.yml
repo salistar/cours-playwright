@@ -1,0 +1,57 @@
+name: Tests Playwright
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read            # le travail lit le code, rien de plus
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false      # une part en échec n'arrête pas les autres
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run types
+      - run: npx playwright install --with-deps chromium
+      # Le projet « visuel » est absent : ses images de référence viennent de Windows
+      - run: npx playwright test --project=chromium --project=espace --shard=${{ matrix.part }}/3 --reporter=blob
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-${{ matrix.part }}
+          path: blob-report/
+          retention-days: 1
+
+  rapport:
+    if: ${{ !cancelled() }}
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          path: blobs
+          pattern: blob-*
+          merge-multiple: true
+      - run: npx playwright merge-reports --reporter=html ./blobs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rapport-playwright
+          path: playwright-report/
+          retention-days: 14

@@ -1,0 +1,9 @@
+node_modules/
+target/
+.venv/
+__pycache__/
+test-results/
+playwright-report/
+.auth/
+*.env
+*.mp4

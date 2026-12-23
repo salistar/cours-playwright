@@ -1,0 +1,95 @@
+{
+  "cle": "playwright",
+  "titre": "Playwright avec TypeScript",
+  "sousTitre": "De la première page testée à la suite complète dans la CI",
+  "niveau": "Débutant à professionnel",
+  "prerequis": [
+    "Savoir ouvrir un terminal et créer un dossier",
+    "Lire un peu de code, quel que soit le langage",
+    "Un ordinateur avec Node.js 22, 24 ou 26 et environ 2 Go libres"
+  ],
+  "acquis": [
+    "Installer Playwright et lancer un test dans Chromium, Firefox et WebKit",
+    "Trouver un élément par son rôle, son étiquette ou son texte, sans dépendre de la mise en page",
+    "Agir et vérifier sans aucune pause fixe",
+    "Organiser une suite avec des fixtures et des objets de page",
+    "Tester les rôles, les droits d'accès et l'API",
+    "Simuler une panne, une lenteur ou une coupure du réseau",
+    "Expliquer un échec avec la trace et réparer un test instable",
+    "Lancer la suite dans une CI et publier un rapport utile"
+  ],
+  "modules": [
+    {
+      "n": 1,
+      "slug": "comprendre-playwright",
+      "titre": "Comprendre Playwright",
+      "objectif": "Savoir ce que fait Playwright, comment il pilote un navigateur, et quand il faut l'utiliser ou non."
+    },
+    {
+      "n": 2,
+      "slug": "installer-et-premier-test",
+      "titre": "Installer Playwright et lancer le premier test",
+      "objectif": "Installer Playwright pas à pas, lancer un premier test dans trois navigateurs et réparer les pannes d'installation courantes."
+    },
+    {
+      "n": 3,
+      "slug": "locators",
+      "titre": "Trouver les éléments avec les locators",
+      "objectif": "Désigner n'importe quel élément d'une page de façon lisible et solide, même quand la mise en page change."
+    },
+    {
+      "n": 4,
+      "slug": "actions-et-assertions",
+      "titre": "Agir et vérifier sans pause fixe",
+      "objectif": "Écrire des actions et des vérifications qui attendent juste ce qu'il faut, et reconnaître un faux vert."
+    },
+    {
+      "n": 5,
+      "slug": "fixtures-et-page-object",
+      "titre": "Organiser avec les fixtures et le Page Object",
+      "objectif": "Ranger une suite de tests pour qu'un changement de l'application se corrige à un seul endroit."
+    },
+    {
+      "n": 6,
+      "slug": "configuration-et-projets",
+      "titre": "Configuration et projets",
+      "objectif": "Lire et écrire un fichier de configuration clair, et choisir quels tests tournent, où et dans quel navigateur."
+    },
+    {
+      "n": 7,
+      "slug": "connexion-et-roles",
+      "titre": "Connexion et rôles",
+      "objectif": "Se connecter une seule fois, réutiliser la session, et prouver que chaque rôle voit seulement ce qu'il doit voir."
+    },
+    {
+      "n": 8,
+      "slug": "api-et-reseau",
+      "titre": "API et réseau",
+      "objectif": "Tester une API sans navigateur, puis simuler les pannes et les lenteurs du serveur que l'on ne peut pas provoquer autrement."
+    },
+    {
+      "n": 9,
+      "slug": "visuel-et-accessibilite",
+      "titre": "Tests visuels et accessibilité",
+      "objectif": "Détecter un changement d'apparence non voulu et repérer les défauts qui empêchent certaines personnes d'utiliser le site."
+    },
+    {
+      "n": 10,
+      "slug": "parallelisme-et-relances",
+      "titre": "Parallélisme, répartition et relances",
+      "objectif": "Accélérer une suite sans la rendre instable, et traiter un test instable au lieu de le relancer."
+    },
+    {
+      "n": 11,
+      "slug": "debogage-avec-la-trace",
+      "titre": "Déboguer avec la trace",
+      "objectif": "Comprendre n'importe quel échec avec méthode, en lisant le message puis la trace, au lieu de deviner."
+    },
+    {
+      "n": 12,
+      "slug": "integration-continue",
+      "titre": "Intégration continue",
+      "objectif": "Lancer la suite automatiquement à chaque changement, publier un rapport utile et décider quoi bloquer."
+    }
+  ]
+}

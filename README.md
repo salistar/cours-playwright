@@ -10,6 +10,7 @@ Un cours vidéo en français simple pour apprendre à tester un site web avec Pl
 - **Suivre le cours en ligne** : https://salistar.com/formation/playwright
 - **Support écrit** : [PDF, 20 pages](support/cours-playwright.pdf)
 - **Travaux pratiques et corrigés** : [archive ZIP](support/tp-playwright.zip) ou dossier [tp](tp)
+- **Vidéos** : 12 modules, 2 h 02 au total, dans la [publication « videos »](../../releases/tag/videos), sous-titres dans [sous-titres](sous-titres)
 
 ## Pour qui ?
 

@@ -1,0 +1,577 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.320
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.320 --> 00:00:06.500
+Une suite de tests qui dure deux heures,
+
+00:00:06.500 --> 00:00:09.600
+personne ne l'attend. Et une suite qui échoue au hasard,
+
+00:00:09.600 --> 00:00:10.809
+plus personne ne la croit.
+
+00:00:11.409 --> 00:00:14.480
+Dans ce module, on traite ces deux problèmes ensemble,
+
+00:00:14.480 --> 00:00:18.600
+car ils sont liés. On lance les tests en parallèle pour gagner du temps.
+
+00:00:18.600 --> 00:00:21.100
+Puis on découvre, avec de vraies pannes,
+
+00:00:21.100 --> 00:00:23.593
+pourquoi certains tests ne le supportent pas.
+
+00:00:24.593 --> 00:00:26.820
+Tu as vu ce mot dans toutes nos sorties.
+
+00:00:26.820 --> 00:00:29.320
+Un worker est un ouvrier. Il prend un test,
+
+00:00:29.320 --> 00:00:31.759
+l'exécute, puis prend le suivant.
+
+00:00:32.359 --> 00:00:35.600
+Chaque worker a son navigateur et sa mémoire.
+
+00:00:35.600 --> 00:00:38.740
+Une variable changée dans l'un n'existe pas dans l'autre.
+
+00:00:38.740 --> 00:00:42.880
+Par défaut, Playwright utilise la moitié des cœurs de ton processeur.
+
+00:00:42.880 --> 00:00:45.600
+Attention, en ajouter trop ralentit tout :
+
+00:00:45.600 --> 00:00:47.694
+les ouvriers se disputent les mêmes outils.
+
+00:00:48.694 --> 00:00:51.460
+Imagine une file d'attente à la caisse d'un magasin,
+
+00:00:51.460 --> 00:00:53.282
+avec trois caisses ouvertes.
+
+00:00:53.883 --> 00:00:56.980
+Dès qu'une caisse est libre, elle prend le client suivant.
+
+00:00:56.980 --> 00:01:00.040
+L'ordre exact n'est donc pas prévisible.
+
+00:01:00.040 --> 00:01:02.899
+Un test ne doit jamais compter sur celui d'avant.
+
+00:01:03.499 --> 00:01:07.240
+Et voici le point faible. Les navigateurs sont séparés,
+
+00:01:07.240 --> 00:01:10.020
+mais tous les workers parlent au même serveur,
+
+00:01:10.020 --> 00:01:13.116
+avec les mêmes données. C'est là que les ennuis commencent.
+
+00:01:14.116 --> 00:01:16.548
+Mesurons avec les quatre tests du panier.
+
+00:01:17.148 --> 00:01:20.743
+Avec un seul worker, un peu plus de sept secondes et demie.
+
+00:01:21.343 --> 00:01:24.420
+Avec trois workers, environ cinq secondes.
+
+00:01:24.420 --> 00:01:26.100
+Pourquoi pas trois fois moins ?
+
+00:01:26.100 --> 00:01:29.940
+Parce qu'il y a des coûts fixes : démarrer les navigateurs et le site.
+
+00:01:29.940 --> 00:01:32.148
+Sur une grande suite, le gain est plus net.
+
+00:01:32.148 --> 00:01:34.880
+Retiens surtout qu'on mesure avant et après.
+
+00:01:34.880 --> 00:01:36.356
+Une impression ne suffit pas.
+
+00:01:37.356 --> 00:01:39.709
+Trois réglages commandent ce comportement.
+
+00:01:40.309 --> 00:01:42.700
+Workers fixe le nombre d'ouvriers.
+
+00:01:42.700 --> 00:01:44.880
+Tu peux aussi le donner dans la commande,
+
+00:01:44.880 --> 00:01:46.681
+avec tiret tiret workers.
+
+00:01:47.281 --> 00:01:51.040
+Sans fully parallel, seuls les fichiers tournent en même temps,
+
+00:01:51.040 --> 00:01:53.240
+et les tests d'un même fichier se suivent.
+
+00:01:53.240 --> 00:01:56.659
+Avec ce réglage, tous les tests peuvent être mélangés.
+
+00:01:57.259 --> 00:01:59.820
+Le mode serial force un ordre.
+
+00:01:59.820 --> 00:02:02.900
+Si le premier échoue, les suivants sont ignorés.
+
+00:02:02.900 --> 00:02:07.100
+On le réserve aux cas rares, car il cache souvent des tests qui dépendent les uns des
+
+00:02:07.100 --> 00:02:10.587
+autres. Et une longue chaîne de tests casse au premier maillon.
+
+00:02:11.587 --> 00:02:15.780
+Voici trois tests fragiles, écrits exprès pour la démonstration.
+
+00:02:15.780 --> 00:02:18.194
+Au premier regard, ils semblent corrects.
+
+00:02:18.794 --> 00:02:21.796
+Chacun crée une commande avec le même compte client.
+
+00:02:22.396 --> 00:02:24.640
+Puis il ouvre la liste, et il affirme :
+
+00:02:24.640 --> 00:02:26.472
+il y a exactement une ligne.
+
+00:02:27.072 --> 00:02:28.680
+Et il nettoie derrière lui.
+
+00:02:28.680 --> 00:02:30.820
+Où est le problème ? Il est dans cette phrase :
+
+00:02:30.820 --> 00:02:34.757
+exactement une ligne. Le test suppose qu'il est seul au monde.
+
+00:02:35.757 --> 00:02:38.320
+Avec un seul worker, tout est vert.
+
+00:02:38.320 --> 00:02:40.720
+Chaque test crée sa commande, la vérifie,
+
+00:02:40.720 --> 00:02:43.163
+la supprime, et laisse la place au suivant.
+
+00:02:43.763 --> 00:02:46.360
+Avec trois workers, tout est rouge.
+
+00:02:46.360 --> 00:02:48.591
+Le code n'a pourtant pas changé d'une lettre.
+
+00:02:49.191 --> 00:02:51.959
+La cause est écrite ici. Attendu : une ligne.
+
+00:02:51.959 --> 00:02:55.620
+Reçu : trois. Les trois commandes existaient en même temps,
+
+00:02:55.620 --> 00:02:59.620
+dans le même compte. Selon l'instant, on peut aussi en lire deux.
+
+00:02:59.620 --> 00:03:02.520
+Quand un échec disparaît avec un seul worker,
+
+00:03:02.520 --> 00:03:04.535
+cherche toujours une donnée partagée.
+
+00:03:05.535 --> 00:03:08.260
+La première solution est la plus simple.
+
+00:03:08.260 --> 00:03:11.560
+Au lieu de compter toutes les lignes, le test cherche la sienne,
+
+00:03:11.560 --> 00:03:15.160
+par son numéro. Les commandes des autres ne le gênent plus.
+
+00:03:15.160 --> 00:03:17.797
+C'est ce que fait notre fixture du module cinq.
+
+00:03:18.397 --> 00:03:21.180
+La seconde donne un compte différent à chaque worker,
+
+00:03:21.180 --> 00:03:26.900
+grâce à son numéro. Elle est nécessaire si le test vérifie un total ou change un réglage
+
+00:03:26.900 --> 00:03:30.620
+du compte. Dans les deux cas, on garde le parallélisme.
+
+00:03:30.620 --> 00:03:33.020
+Passer toute la suite à un seul worker,
+
+00:03:33.020 --> 00:03:35.992
+ce serait soigner la fièvre en cassant le thermomètre.
+
+00:03:36.992 --> 00:03:40.040
+Voici à quoi ressemble la seconde solution.
+
+00:03:40.040 --> 00:03:43.728
+C'est un exemple, car notre boutique n'a qu'un seul compte client.
+
+00:03:44.328 --> 00:03:46.235
+On crée une fixture nommée compte.
+
+00:03:46.835 --> 00:03:49.510
+Parallel index est le numéro du worker :
+
+00:03:49.510 --> 00:03:52.060
+zéro, un, deux, et ainsi de suite.
+
+00:03:52.060 --> 00:03:54.468
+Deux workers actifs n'ont jamais le même.
+
+00:03:55.068 --> 00:03:57.800
+On construit l'adresse du compte avec ce numéro.
+
+00:03:57.800 --> 00:04:03.760
+Et le mot worker, à la fin, indique que la fixture est créée une seule fois par ouvrier.
+
+00:04:03.760 --> 00:04:07.419
+Il faut bien sûr que ces comptes existent dans l'environnement de test.
+
+00:04:08.419 --> 00:04:12.053
+Comment savoir si tes tests dépendent de leur ordre ? Mélange-les.
+
+00:04:12.653 --> 00:04:16.840
+L'option shuffle, présente depuis la version un point soixante-quatre,
+
+00:04:16.840 --> 00:04:19.012
+les lance dans un ordre aléatoire.
+
+00:04:19.612 --> 00:04:22.080
+Playwright affiche un nombre, appelé graine.
+
+00:04:22.080 --> 00:04:25.720
+En anglais, seed. Garde-le si un test échoue :
+
+00:04:25.720 --> 00:04:28.479
+il permet de rejouer exactement le même ordre.
+
+00:04:29.079 --> 00:04:31.100
+Nos trente-six tests passent.
+
+00:04:31.100 --> 00:04:34.160
+Ce n'est pas une preuve absolue, mais c'est un bon signe.
+
+00:04:34.160 --> 00:04:35.960
+Lance cette commande de temps en temps,
+
+00:04:35.960 --> 00:04:37.889
+par exemple une fois par semaine.
+
+00:04:38.889 --> 00:04:41.860
+Parlons maintenant du vrai ennemi : le test instable.
+
+00:04:41.860 --> 00:04:44.031
+On dit souvent flaky, en anglais.
+
+00:04:44.631 --> 00:04:47.160
+Il est plus dangereux qu'un test rouge.
+
+00:04:47.160 --> 00:04:49.320
+Un test rouge, on le répare.
+
+00:04:49.320 --> 00:04:52.740
+Un test instable, on le relance, puis on l'ignore.
+
+00:04:52.740 --> 00:04:55.080
+Et le jour où il signale un vrai défaut,
+
+00:04:55.080 --> 00:04:59.712
+personne ne le regarde. C'est l'alarme de voiture qui sonne tous les soirs dans la rue.
+
+00:05:00.712 --> 00:05:03.840
+Pour étudier un test instable, on le répète.
+
+00:05:03.840 --> 00:05:07.332
+Ici, vingt fois le même test, avec l'option repeat each.
+
+00:05:07.932 --> 00:05:10.970
+Un point est une réussite, un F est un échec.
+
+00:05:10.970 --> 00:05:12.980
+Onze réussites, neuf échecs.
+
+00:05:12.980 --> 00:05:14.735
+On dirait un tirage au sort.
+
+00:05:15.335 --> 00:05:17.320
+Le message donne la cause.
+
+00:05:17.320 --> 00:05:19.920
+On attendait quatre produits, on en a lu zéro.
+
+00:05:19.920 --> 00:05:23.480
+Le test faisait une pause de trois cent cinquante-cinq millisecondes,
+
+00:05:23.480 --> 00:05:25.460
+puis il comptait une seule fois.
+
+00:05:25.460 --> 00:05:27.940
+Parfois la liste était arrivée, parfois non.
+
+00:05:27.940 --> 00:05:30.400
+Tu reconnais les deux erreurs du module quatre :
+
+00:05:30.400 --> 00:05:32.662
+une pause fixe, et une lecture unique.
+
+00:05:33.662 --> 00:05:36.400
+Beaucoup d'équipes répondent par une relance automatique.
+
+00:05:36.400 --> 00:05:38.666
+Regardons ce que cela donne.
+
+00:05:39.266 --> 00:05:42.048
+On autorise deux nouvelles tentatives par test.
+
+00:05:42.648 --> 00:05:45.520
+La croix est un échec qui sera retenté.
+
+00:05:45.520 --> 00:05:48.655
+Le signe plus ou moins est une réussite après un échec.
+
+00:05:49.255 --> 00:05:51.440
+Bilan : trois réussites du premier coup,
+
+00:05:51.440 --> 00:05:56.240
+et sept tests instables. La commande se termine pourtant sans erreur.
+
+00:05:56.240 --> 00:06:00.900
+La CI serait verte. Playwright a l'honnêteté de compter les instables à part.
+
+00:06:00.900 --> 00:06:02.268
+À toi de lire cette ligne.
+
+00:06:03.268 --> 00:06:06.560
+Ce schéma résume les trois résultats possibles.
+
+00:06:06.560 --> 00:06:09.020
+Un test qui réussit du premier coup est passé,
+
+00:06:09.020 --> 00:06:09.947
+tout simplement.
+
+00:06:10.547 --> 00:06:13.036
+S'il échoue, Playwright arrête le worker,
+
+00:06:13.036 --> 00:06:15.052
+en démarre un neuf, et recommence.
+
+00:06:15.652 --> 00:06:18.244
+S'il réussit alors, il est instable, flaky.
+
+00:06:18.244 --> 00:06:21.080
+S'il échoue encore, il est en échec.
+
+00:06:21.080 --> 00:06:25.360
+La relance a donc un vrai usage : ne pas bloquer toute une équipe pour un incident de
+
+00:06:25.360 --> 00:06:27.300
+réseau. Mais c'est un pansement.
+
+00:06:27.300 --> 00:06:30.140
+Il existe même un réglage, fail on flaky tests,
+
+00:06:30.140 --> 00:06:34.388
+qui refuse les instables. Garde-le pour le jour où l'équipe est prête.
+
+00:06:35.388 --> 00:06:38.570
+Réparons la cause. La correction tient en une ligne.
+
+00:06:39.170 --> 00:06:42.936
+Avant, on pariait que la liste arriverait en moins d'une demi-seconde.
+
+00:06:43.536 --> 00:06:47.763
+Après, on demande quatre produits, et l'assertion réessaie jusqu'à les voir.
+
+00:06:48.363 --> 00:06:51.500
+Puis on prouve la correction, avec la même mesure :
+
+00:06:51.500 --> 00:06:53.080
+vingt réussites sur vingt.
+
+00:06:53.080 --> 00:06:56.280
+Toujours la même méthode : mesurer, comprendre,
+
+00:06:56.280 --> 00:06:57.714
+corriger, mesurer à nouveau.
+
+00:06:58.714 --> 00:07:00.500
+Parfois, la cause est longue à trouver,
+
+00:07:00.500 --> 00:07:04.620
+et l'équipe doit livrer. On peut alors mettre le test en quarantaine,
+
+00:07:04.620 --> 00:07:06.037
+mais avec des règles.
+
+00:07:06.637 --> 00:07:10.432
+On lui donne une étiquette, pour qu'il continue à tourner sans bloquer.
+
+00:07:11.032 --> 00:07:13.840
+Une personne est responsable, pas toute l'équipe.
+
+00:07:13.840 --> 00:07:16.748
+Quand tout le monde est responsable, personne ne l'est.
+
+00:07:17.349 --> 00:07:22.147
+On fixe une date. Sans date, la quarantaine devient une suppression silencieuse.
+
+00:07:22.747 --> 00:07:24.940
+Et on écrit ce qui n'est plus vérifié,
+
+00:07:24.940 --> 00:07:27.832
+pour décider de livrer en connaissance de cause.
+
+00:07:28.832 --> 00:07:30.840
+Garde ce tableau près de toi.
+
+00:07:30.840 --> 00:07:33.437
+Il associe un symptôme à une cause probable.
+
+00:07:34.037 --> 00:07:36.796
+S'il échoue même seul, regarde les attentes.
+
+00:07:37.396 --> 00:07:40.971
+S'il échoue seulement en groupe, cherche une donnée partagée.
+
+00:07:40.971 --> 00:07:44.200
+S'il échoue quand on mélange, il dépend d'un autre test.
+
+00:07:44.800 --> 00:07:47.040
+S'il échoue la nuit ou en fin de mois,
+
+00:07:47.040 --> 00:07:50.640
+soupçonne la date. Playwright sait fixer l'horloge de la page,
+
+00:07:50.640 --> 00:07:52.314
+avec page point clock.
+
+00:07:52.914 --> 00:07:55.460
+Et si un service extérieur est en cause,
+
+00:07:55.460 --> 00:07:59.840
+simule-le. Une dernière possibilité, à ne jamais oublier :
+
+00:07:59.840 --> 00:08:03.014
+l'instabilité vient parfois d'un vrai défaut de l'application.
+
+00:08:04.014 --> 00:08:06.300
+Quand une seule machine ne suffit plus,
+
+00:08:06.300 --> 00:08:10.108
+on partage la suite. En anglais, on parle de shard, un morceau.
+
+00:08:10.708 --> 00:08:13.540
+L'option shard un sur trois lance le premier tiers,
+
+00:08:13.540 --> 00:08:16.120
+et ainsi de suite. Nous l'avons fait :
+
+00:08:16.120 --> 00:08:17.844
+douze tests dans chaque part.
+
+00:08:18.444 --> 00:08:21.880
+À la fin, on réunit les résultats dans un seul rapport.
+
+00:08:21.880 --> 00:08:23.980
+Nous le ferons dans le module douze.
+
+00:08:23.980 --> 00:08:27.380
+Mais respecte cet ordre : d'abord des tests indépendants,
+
+00:08:27.380 --> 00:08:31.200
+ensuite des machines. Ajouter des machines à une suite fragile,
+
+00:08:31.200 --> 00:08:33.194
+c'est surtout ajouter des échecs.
+
+00:08:34.194 --> 00:08:38.055
+Un petit calcul de responsable QA, avec des nombres inventés.
+
+00:08:38.055 --> 00:08:42.320
+Trente-six minutes de tests, trois minutes d'installation par machine,
+
+00:08:42.320 --> 00:08:46.772
+une minute de fusion. On veut un résultat en moins de treize minutes.
+
+00:08:47.372 --> 00:08:50.744
+Combien de machines faut-il, si le partage est parfait ?
+
+00:08:50.744 --> 00:08:52.104
+Mets la vidéo en pause.
+
+00:08:57.104 --> 00:09:00.500
+Avec trois machines, chacune prend douze minutes de tests.
+
+00:09:00.500 --> 00:09:02.627
+Total : seize minutes. Trop long.
+
+00:09:03.227 --> 00:09:06.240
+Avec quatre, on arrive à treize minutes pile.
+
+00:09:06.240 --> 00:09:09.852
+L'objectif demande moins de treize, donc ce n'est pas suffisant.
+
+00:09:10.452 --> 00:09:15.820
+Il en faut cinq. Mais remarque que la cinquième machine ne fait gagner que deux minutes.
+
+00:09:15.820 --> 00:09:18.040
+L'installation se répète partout.
+
+00:09:18.040 --> 00:09:22.155
+À un certain point, il vaut mieux raccourcir les tests que payer des machines.
+
+00:09:23.155 --> 00:09:27.620
+La CI affiche sept tests instables et quatre-vingt-treize réussites.
+
+00:09:27.620 --> 00:09:30.460
+Le voyant est vert. Est-ce que tu ne fais rien,
+
+00:09:30.460 --> 00:09:34.643
+est-ce que tu augmentes les relances, ou est-ce que tu cherches la cause des sept tests ?
+
+00:09:35.243 --> 00:09:36.901
+Pense à l'alarme de voiture.
+
+00:09:43.501 --> 00:09:48.180
+La réponse est la C. Sept tests sur cent ne disent plus rien de fiable.
+
+00:09:48.180 --> 00:09:51.140
+Avec la A, on s'habitue, et le nombre grandit.
+
+00:09:51.140 --> 00:09:53.460
+Avec la B, on cache encore mieux le problème,
+
+00:09:53.460 --> 00:09:55.631
+et la suite devient plus lente.
+
+00:09:56.631 --> 00:09:57.635
+Pour conclure.
+
+00:09:58.235 --> 00:10:00.605
+Le parallélisme ne casse pas les tests,
+
+00:10:00.605 --> 00:10:03.035
+il montre ceux qui étaient déjà fragiles.
+
+00:10:03.635 --> 00:10:08.232
+Une relance évite un blocage, mais la liste des instables doit être traitée.
+
+00:10:08.832 --> 00:10:12.780
+Et répète un test vingt fois avant et après ta correction.
+
+00:10:12.780 --> 00:10:16.940
+Pour trouver la cause d'un échec, il existe un outil extraordinaire,
+
+00:10:16.940 --> 00:10:19.750
+la trace. C'est le sujet du prochain module.

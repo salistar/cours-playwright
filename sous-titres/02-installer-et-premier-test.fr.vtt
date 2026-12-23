@@ -1,0 +1,535 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.400
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.400 --> 00:00:06.560
+Dans ce module, on installe Playwright,
+
+00:00:06.560 --> 00:00:09.980
+et on ne s'arrête pas avant d'avoir la preuve que tout marche :
+
+00:00:09.980 --> 00:00:12.146
+un test vert dans trois navigateurs.
+
+00:00:12.746 --> 00:00:16.060
+Tu peux regarder une première fois sans rien taper,
+
+00:00:16.060 --> 00:00:19.280
+puis refaire les commandes avec le premier TP du cours.
+
+00:00:19.280 --> 00:00:23.853
+Toutes les sorties que tu vas voir viennent d'une vraie exécution sur Windows onze.
+
+00:00:24.853 --> 00:00:28.720
+Tout commence par Node.js, le programme qui exécute du JavaScript.
+
+00:00:28.720 --> 00:00:33.285
+Il arrive avec npm, l'outil qui télécharge les paquets.
+
+00:00:33.885 --> 00:00:37.580
+Avec npm, on installe deux paquets dans le projet.
+
+00:00:37.580 --> 00:00:39.980
+Le premier contient le lanceur de tests.
+
+00:00:39.980 --> 00:00:43.449
+Le second, TypeScript, contrôle les types de notre code.
+
+00:00:44.049 --> 00:00:47.389
+Ensuite, Playwright télécharge ses propres navigateurs.
+
+00:00:47.389 --> 00:00:53.354
+Il n'utilise pas ton Chrome habituel, car il veut une version qui correspond exactement à la sienne.
+
+00:00:53.954 --> 00:00:55.840
+Et enfin, il y a tes fichiers de test.
+
+00:00:55.840 --> 00:00:58.552
+C'est la seule partie que tu écris vraiment.
+
+00:00:59.552 --> 00:01:03.660
+Ouvre PowerShell. Tu n'as pas besoin du mode administrateur.
+
+00:01:03.660 --> 00:01:07.677
+La première chose à faire est de vérifier que Node.js est installé.
+
+00:01:08.277 --> 00:01:12.220
+La réponse est un numéro. Le nombre important est le premier,
+
+00:01:12.220 --> 00:01:15.620
+ici vingt-quatre. Pour Playwright un point soixante-six,
+
+00:01:15.620 --> 00:01:18.844
+il faut Node.js vingt-deux, vingt-quatre ou vingt-six.
+
+00:01:19.444 --> 00:01:24.300
+Npm répond aussi. S'il y a un message disant que node n'est pas reconnu,
+
+00:01:24.300 --> 00:01:27.880
+installe la version recommandée depuis le site officiel de Node.js,
+
+00:01:27.880 --> 00:01:30.460
+puis ferme et rouvre PowerShell.
+
+00:01:30.460 --> 00:01:33.717
+Sans cela, le terminal ne voit pas le nouveau programme.
+
+00:01:34.717 --> 00:01:38.600
+Sur un Windows neuf, tu peux rencontrer cette première panne.
+
+00:01:38.600 --> 00:01:43.333
+PowerShell refuse les scripts, et la commande npm est justement un script.
+
+00:01:43.933 --> 00:01:48.920
+Le message le dit clairement : l'exécution de scripts est désactivée sur ce système.
+
+00:01:48.920 --> 00:01:51.602
+Ce n'est pas une panne de Node.js.
+
+00:01:52.202 --> 00:01:56.920
+La solution simple est d'écrire npm point cmd à la place de npm,
+
+00:01:56.920 --> 00:02:00.540
+et npx point cmd à la place de npx.
+
+00:02:00.540 --> 00:02:03.280
+Tu ne changes aucun réglage de sécurité.
+
+00:02:03.280 --> 00:02:06.460
+Beaucoup de pages conseillent de modifier la règle d'exécution.
+
+00:02:06.460 --> 00:02:09.276
+Sur un poste d'entreprise, demande d'abord.
+
+00:02:10.276 --> 00:02:12.980
+On crée un dossier, puis on entre dedans.
+
+00:02:12.980 --> 00:02:16.060
+Choisis un chemin court, sans espace ni accent.
+
+00:02:16.060 --> 00:02:18.087
+Cela évite des surprises plus tard.
+
+00:02:18.687 --> 00:02:22.920
+La commande npm init crée le fichier package point json,
+
+00:02:22.920 --> 00:02:25.180
+la carte d'identité du projet.
+
+00:02:25.180 --> 00:02:28.520
+La suivante indique que nous utilisons les modules modernes,
+
+00:02:28.520 --> 00:02:30.199
+avec import et export.
+
+00:02:30.799 --> 00:02:32.920
+Puis on installe trois paquets.
+
+00:02:32.920 --> 00:02:35.780
+L'option save dev les note comme des outils de développement,
+
+00:02:35.780 --> 00:02:37.905
+et pas comme une partie du produit.
+
+00:02:38.505 --> 00:02:41.220
+Lis le résultat. Sept paquets ajoutés,
+
+00:02:41.220 --> 00:02:43.300
+aucune vulnérabilité connue.
+
+00:02:43.300 --> 00:02:45.420
+Le nombre peut varier un peu selon la date.
+
+00:02:45.420 --> 00:02:48.980
+Si tu vois npm error, lis le mot qui suit.
+
+00:02:48.980 --> 00:02:53.445
+Le mot timed out, par exemple, indique un problème de réseau ou de proxy.
+
+00:02:54.445 --> 00:02:58.031
+Cette commande télécharge Chromium, Firefox et WebKit.
+
+00:02:58.031 --> 00:03:01.860
+Prévois environ un virgule six gigaoctet sur le disque,
+
+00:03:01.860 --> 00:03:07.486
+et un peu de patience. Npx, c'est la commande qui lance un outil installé dans le projet.
+
+00:03:08.086 --> 00:03:10.640
+On vérifie la version de Playwright.
+
+00:03:10.640 --> 00:03:13.916
+Elle doit correspondre à celle du fichier package point json.
+
+00:03:14.516 --> 00:03:17.200
+Puis on demande la liste des navigateurs.
+
+00:03:17.200 --> 00:03:20.400
+Tu dois voir chromium, firefox et webkit.
+
+00:03:20.400 --> 00:03:22.940
+Le headless shell est un Chromium allégé,
+
+00:03:22.940 --> 00:03:25.820
+utilisé quand aucune fenêtre ne s'affiche.
+
+00:03:25.820 --> 00:03:28.962
+Et f f mpeg sert à fabriquer les vidéos des tests.
+
+00:03:29.962 --> 00:03:32.880
+Avant d'écrire le test, repérons les fichiers.
+
+00:03:32.880 --> 00:03:36.507
+Une question utile pour chacun : est-ce que je l'enregistre dans Git ?
+
+00:03:37.107 --> 00:03:39.260
+Le dossier tests contient ton travail.
+
+00:03:39.260 --> 00:03:43.780
+Un fichier de test se termine toujours par point spec point ts.
+
+00:03:43.780 --> 00:03:45.919
+Sinon, Playwright ne le trouve pas.
+
+00:03:46.519 --> 00:03:51.980
+Le fichier de configuration et le fichier des versions exactes sont aussi à garder.
+
+00:03:51.980 --> 00:03:55.276
+Grâce au second, toute l'équipe installe la même chose.
+
+00:03:55.876 --> 00:03:58.720
+Les trois derniers dossiers se recréent tout seuls.
+
+00:03:58.720 --> 00:04:01.080
+On les met dans le fichier git ignore.
+
+00:04:01.080 --> 00:04:04.878
+En plus, les résultats peuvent contenir des données qu'on ne veut pas publier.
+
+00:04:05.878 --> 00:04:08.860
+Voici une première configuration, courte.
+
+00:04:08.860 --> 00:04:10.880
+Nous la compléterons dans le module six.
+
+00:04:10.880 --> 00:04:12.792
+Pour l'instant, retiens trois idées.
+
+00:04:13.392 --> 00:04:15.920
+La première est l'adresse de base.
+
+00:04:15.920 --> 00:04:19.240
+Grâce à elle, le test écrit seulement une barre oblique,
+
+00:04:19.240 --> 00:04:22.236
+et Playwright complète avec le début de l'adresse.
+
+00:04:22.837 --> 00:04:25.320
+La deuxième est la liste des projets.
+
+00:04:25.320 --> 00:04:27.980
+Ici, un projet égale un navigateur.
+
+00:04:27.980 --> 00:04:30.092
+Chaque test tournera donc trois fois.
+
+00:04:30.692 --> 00:04:32.644
+La troisième est le serveur web.
+
+00:04:32.644 --> 00:04:35.485
+Playwright démarre la boutique avant les tests,
+
+00:04:35.485 --> 00:04:38.540
+attend qu'elle réponde, puis l'arrête à la fin.
+
+00:04:38.540 --> 00:04:39.745
+Tu n'as plus à y penser.
+
+00:04:40.745 --> 00:04:43.320
+La première ligne importe deux outils.
+
+00:04:43.320 --> 00:04:45.508
+Test sert à déclarer un test.
+
+00:04:45.508 --> 00:04:47.096
+Expect sert à vérifier.
+
+00:04:47.696 --> 00:04:51.420
+Ensuite, on donne un titre au test, puis une fonction.
+
+00:04:51.420 --> 00:04:54.100
+Le mot page entre accolades est une demande :
+
+00:04:54.100 --> 00:04:57.798
+je veux un onglet neuf. Playwright le prépare et te le donne.
+
+00:04:58.398 --> 00:05:01.780
+Tu remarques aussi le mot async devant la fonction.
+
+00:05:01.780 --> 00:05:04.940
+Il autorise l'utilisation de await à l'intérieur.
+
+00:05:04.940 --> 00:05:06.840
+Les deux vont toujours ensemble.
+
+00:05:06.840 --> 00:05:10.806
+Si tu oublies async, ton éditeur te le signale tout de suite.
+
+00:05:11.406 --> 00:05:13.400
+On ouvre la page d'accueil.
+
+00:05:13.400 --> 00:05:17.626
+Le mot await veut dire : attends que ce soit fini avant de passer à la suite.
+
+00:05:18.226 --> 00:05:20.079
+On vérifie le titre de l'onglet.
+
+00:05:20.679 --> 00:05:24.886
+Puis on vérifie qu'un titre nommé Connexion est visible dans la page.
+
+00:05:24.886 --> 00:05:27.640
+Heading est le mot anglais pour un titre.
+
+00:05:27.640 --> 00:05:32.640
+Deux vérifications suffisent ici : le but est de prouver que l'installation fonctionne.
+
+00:05:33.640 --> 00:05:36.680
+On lance un seul fichier, dans un seul navigateur,
+
+00:05:36.680 --> 00:05:38.304
+avec l'option project.
+
+00:05:38.904 --> 00:05:41.060
+Playwright annonce ce qu'il va faire :
+
+00:05:41.060 --> 00:05:46.520
+un test, avec un worker. Un worker est un processus qui exécute des tests.
+
+00:05:46.520 --> 00:05:47.665
+Nous en reparlerons.
+
+00:05:48.265 --> 00:05:51.460
+La ligne ok donne le navigateur, le fichier,
+
+00:05:51.460 --> 00:05:53.060
+le numéro de ligne et le titre.
+
+00:05:53.060 --> 00:05:56.569
+Le test a duré deux cent quarante-six millisecondes.
+
+00:05:57.169 --> 00:06:00.940
+Et voici le verdict : one passed, un test réussi.
+
+00:06:00.940 --> 00:06:02.920
+Aucune fenêtre ne s'est ouverte.
+
+00:06:02.920 --> 00:06:06.660
+C'est normal, Playwright travaille par défaut sans affichage.
+
+00:06:06.660 --> 00:06:08.207
+On dit en mode headless.
+
+00:06:09.207 --> 00:06:11.117
+On relance sans choisir de projet.
+
+00:06:11.717 --> 00:06:14.700
+Cette fois, trois exécutions partent en même temps,
+
+00:06:14.700 --> 00:06:19.020
+une par navigateur. L'ordre des lignes peut changer d'une fois à l'autre,
+
+00:06:19.020 --> 00:06:21.131
+puisque les tests tournent en parallèle.
+
+00:06:21.731 --> 00:06:26.060
+Trois réussites. Un seul test écrit, trois navigateurs vérifiés.
+
+00:06:26.060 --> 00:06:29.100
+Cette ligne est la vraie preuve de ton installation,
+
+00:06:29.100 --> 00:06:31.335
+bien plus que le message de npm.
+
+00:06:32.335 --> 00:06:36.100
+Voici la panne la plus fréquente après une mise à jour.
+
+00:06:36.100 --> 00:06:40.879
+Nous l'avons provoquée exprès, en donnant à Playwright un dossier de navigateurs vide.
+
+00:06:41.479 --> 00:06:45.880
+Le message important est : executable doesn't exist.
+
+00:06:45.880 --> 00:06:49.276
+Le fichier du navigateur n'existe pas à l'endroit attendu.
+
+00:06:49.875 --> 00:06:51.980
+Et le cadre donne la solution.
+
+00:06:51.980 --> 00:06:55.038
+Il suffit de relancer l'installation des navigateurs.
+
+00:06:55.038 --> 00:06:58.300
+Retiens la règle : à chaque nouvelle version du paquet,
+
+00:06:58.300 --> 00:07:01.220
+on relance aussi npx playwright install.
+
+00:07:01.220 --> 00:07:02.873
+Les deux vont toujours ensemble.
+
+00:07:03.873 --> 00:07:08.180
+Deuxième panne classique : l'adresse de la boutique est déjà occupée.
+
+00:07:08.180 --> 00:07:11.960
+Un port, c'est comme un numéro de porte sur ton ordinateur.
+
+00:07:11.960 --> 00:07:14.896
+Deux programmes ne peuvent pas écouter à la même porte.
+
+00:07:15.496 --> 00:07:18.560
+Playwright refuse de démarrer et nomme l'adresse occupée.
+
+00:07:18.560 --> 00:07:22.017
+Ici, le site tournait déjà dans une autre fenêtre.
+
+00:07:22.617 --> 00:07:25.280
+Le plus simple est de fermer cette autre fenêtre,
+
+00:07:25.280 --> 00:07:29.440
+avec contrôle C. Sinon, on choisit un autre port.
+
+00:07:29.440 --> 00:07:33.980
+Dans la version complète du projet, le site et la configuration lisent tous les deux
+
+00:07:33.980 --> 00:07:35.114
+la variable PORT.
+
+00:07:36.114 --> 00:07:38.560
+Face à une erreur, lis toujours la première,
+
+00:07:38.560 --> 00:07:42.551
+pas la dernière. Les suivantes en sont souvent la conséquence.
+
+00:07:43.151 --> 00:07:47.260
+Si aucun test n'est trouvé, vérifie que tu es dans le bon dossier,
+
+00:07:47.260 --> 00:07:50.691
+et que le fichier finit bien par point spec point ts.
+
+00:07:51.291 --> 00:07:54.780
+Si l'exécutable manque, on installe les navigateurs.
+
+00:07:54.780 --> 00:07:57.877
+Si l'adresse est déjà utilisée, on libère le port.
+
+00:07:58.477 --> 00:08:03.460
+Si un module est introuvable, les paquets ne sont pas installés dans ce dossier.
+
+00:08:03.460 --> 00:08:07.160
+Lance npm install. Et ne supprime pas tout au hasard :
+
+00:08:07.160 --> 00:08:08.991
+une cause, une correction.
+
+00:08:09.991 --> 00:08:13.597
+Avant l'exercice, trois compléments qui te feront gagner du temps.
+
+00:08:14.197 --> 00:08:19.760
+L'extension officielle ajoute un triangle vert à côté de chaque test dans VS Code.
+
+00:08:19.760 --> 00:08:22.220
+Un clic, et le test se lance.
+
+00:08:22.220 --> 00:08:24.989
+Vérifie que l'éditeur est bien Microsoft.
+
+00:08:25.589 --> 00:08:31.100
+Pour un nouveau projet, l'assistant crée la configuration et un exemple en une commande.
+
+00:08:31.100 --> 00:08:35.247
+Je t'ai fait passer par la méthode manuelle pour que tu comprennes chaque fichier.
+
+00:08:35.847 --> 00:08:38.080
+Enfin, un point souvent oublié.
+
+00:08:38.080 --> 00:08:41.820
+Playwright exécute le TypeScript, mais il ne contrôle pas les types.
+
+00:08:41.820 --> 00:08:44.480
+La commande tsc s'en occupe.
+
+00:08:44.480 --> 00:08:46.282
+Nous la mettrons aussi dans la CI.
+
+00:08:47.282 --> 00:08:51.620
+Voici un exercice que je te conseille de faire à chaque nouveau test :
+
+00:08:51.620 --> 00:08:56.211
+le voir échouer. Un test qui n'a jamais été rouge n'a encore rien prouvé.
+
+00:08:56.811 --> 00:09:01.960
+Change le titre attendu, relance, et cherche les mots expected et received.
+
+00:09:01.960 --> 00:09:04.360
+Expected est ce que ton test attend.
+
+00:09:04.360 --> 00:09:06.740
+Received est ce que la page affiche vraiment.
+
+00:09:06.740 --> 00:09:07.965
+Ensuite, répare.
+
+00:09:08.565 --> 00:09:11.615
+Mets la vidéo en pause, et fais cet essai maintenant.
+
+00:09:16.615 --> 00:09:20.000
+Petite question. Tu viens de mettre à jour le paquet Playwright,
+
+00:09:20.000 --> 00:09:24.760
+et tous les tests échouent avec le message executable doesn't exist.
+
+00:09:24.760 --> 00:09:29.520
+Tu supprimes le dossier node modules, tu relances l'installation des navigateurs,
+
+00:09:29.520 --> 00:09:31.582
+ou tu augmentes le délai des tests ?
+
+00:09:32.182 --> 00:09:35.254
+Rappelle-toi le lien entre le paquet et les navigateurs.
+
+00:09:41.854 --> 00:09:46.180
+C'est la réponse B. La nouvelle version attend de nouveaux navigateurs.
+
+00:09:46.180 --> 00:09:49.640
+Supprimer node modules ne télécharge aucun navigateur,
+
+00:09:49.640 --> 00:09:51.720
+donc la réponse A ne règle rien.
+
+00:09:51.720 --> 00:09:55.172
+Et un délai plus long ne fera pas apparaître un fichier absent.
+
+00:09:56.172 --> 00:09:58.952
+Voici ce que je veux que tu gardes de ce module.
+
+00:09:59.552 --> 00:10:04.640
+Playwright, c'est un paquet dans ton projet et des navigateurs dans un dossier partagé.
+
+00:10:04.640 --> 00:10:06.535
+Les deux versions vont ensemble.
+
+00:10:07.135 --> 00:10:11.159
+L'installation n'est finie que lorsque le premier test est vert partout.
+
+00:10:11.759 --> 00:10:14.760
+Et les messages de Playwright sont bien écrits :
+
+00:10:14.760 --> 00:10:16.540
+ils donnent souvent la solution.
+
+00:10:16.540 --> 00:10:21.518
+Dans le prochain module, on apprend la compétence la plus importante de tout le cours
+
+00:10:21.518 --> 00:10:24.771
+: trouver un élément de façon solide, avec les locators.

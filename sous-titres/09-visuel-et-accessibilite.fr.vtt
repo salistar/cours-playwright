@@ -1,0 +1,583 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.420
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.420 --> 00:00:07.680
+Imagine que le bouton de paiement devienne blanc sur fond blanc.
+
+00:00:07.680 --> 00:00:12.060
+Tous nos tests restent verts, car Playwright trouve toujours le bouton par son nom.
+
+00:00:12.060 --> 00:00:13.710
+Le client, lui, ne voit rien.
+
+00:00:14.310 --> 00:00:17.280
+Dans ce module, on ajoute deux regards.
+
+00:00:17.280 --> 00:00:19.540
+Le test visuel compare l'apparence.
+
+00:00:19.540 --> 00:00:25.260
+Et le test d'accessibilité vérifie que la page reste utilisable avec un clavier ou un
+
+00:00:25.260 --> 00:00:26.152
+lecteur d'écran.
+
+00:00:27.152 --> 00:00:29.340
+Avant de coder, comparons les outils.
+
+00:00:29.340 --> 00:00:31.008
+Aucun ne remplace les autres.
+
+00:00:31.608 --> 00:00:34.940
+L'assertion classique vérifie une valeur précise.
+
+00:00:34.940 --> 00:00:36.389
+Elle ne sait rien des couleurs.
+
+00:00:36.989 --> 00:00:40.640
+La capture comparée voit le moindre changement d'apparence.
+
+00:00:40.640 --> 00:00:42.440
+Mais elle ne sait pas s'il est voulu.
+
+00:00:42.440 --> 00:00:44.356
+Il faut une personne pour en juger.
+
+00:00:44.956 --> 00:00:47.740
+L'instantané ARIA regarde la structure :
+
+00:00:47.740 --> 00:00:49.460
+les liens, les titres, leur nom.
+
+00:00:49.460 --> 00:00:50.662
+Il ignore le style.
+
+00:00:51.262 --> 00:00:55.740
+Et axe, un moteur libre, cherche des défauts d'accessibilité connus.
+
+00:00:55.740 --> 00:00:57.764
+Il ne comprend pas le sens d'une phrase.
+
+00:00:58.764 --> 00:01:01.020
+On garde une image de référence.
+
+00:01:01.020 --> 00:01:03.133
+C'est l'apparence que l'équipe a validée.
+
+00:01:03.733 --> 00:01:07.580
+À chaque exécution, Playwright prend une nouvelle image et la compare,
+
+00:01:07.580 --> 00:01:09.300
+pixel par pixel.
+
+00:01:09.900 --> 00:01:12.438
+Si elles sont identiques, le test est vert.
+
+00:01:13.038 --> 00:01:16.760
+Sinon, il fabrique une troisième image qui montre les différences.
+
+00:01:16.760 --> 00:01:18.960
+Et là, une personne décide.
+
+00:01:18.960 --> 00:01:21.400
+Soit c'est un défaut, et on le corrige.
+
+00:01:21.400 --> 00:01:24.800
+Soit le changement est voulu, et on met à jour la référence.
+
+00:01:24.800 --> 00:01:26.903
+L'outil signale, l'humain juge.
+
+00:01:27.903 --> 00:01:30.944
+Le code est très court. Tu connais déjà presque tout.
+
+00:01:31.544 --> 00:01:34.400
+On trouve la carte du clavier avec un filtre,
+
+00:01:34.400 --> 00:01:35.826
+comme dans le module trois.
+
+00:01:36.426 --> 00:01:40.445
+Et une seule ligne compare son apparence avec l'image de référence.
+
+00:01:40.445 --> 00:01:43.500
+Playwright attend que les polices soient chargées,
+
+00:01:43.500 --> 00:01:48.719
+arrête les animations, et prend des images jusqu'à en obtenir deux identiques à la suite.
+
+00:01:49.319 --> 00:01:52.100
+Remarque le choix : on capture une carte,
+
+00:01:52.100 --> 00:01:54.700
+pas toute la page. Si on capture tout,
+
+00:01:54.700 --> 00:01:57.440
+le moindre changement en bas de page fait échouer le test,
+
+00:01:57.440 --> 00:02:00.220
+et la différence est difficile à trouver.
+
+00:02:00.220 --> 00:02:02.463
+Un petit cadre donne un message clair.
+
+00:02:03.463 --> 00:02:08.169
+Lançons ce test. Surprise : la première exécution échoue. C'est normal.
+
+00:02:08.769 --> 00:02:12.888
+A snapshot doesn't exist : il n'y a pas encore d'image de référence.
+
+00:02:12.888 --> 00:02:15.560
+Playwright vient donc de l'écrire.
+
+00:02:15.560 --> 00:02:17.660
+Ouvre cette image et regarde-la vraiment,
+
+00:02:17.660 --> 00:02:19.560
+avant de l'ajouter dans Git.
+
+00:02:19.560 --> 00:02:23.814
+Si la page était cassée ce jour-là, tu enregistrerais une panne comme modèle.
+
+00:02:24.414 --> 00:02:26.320
+Lis aussi le nom du fichier.
+
+00:02:26.320 --> 00:02:30.008
+Il contient le nom du projet, visuel, et celui du système,
+
+00:02:30.008 --> 00:02:31.852
+win trente-deux pour Windows.
+
+00:02:32.452 --> 00:02:35.460
+À la deuxième exécution, la référence existe,
+
+00:02:35.460 --> 00:02:36.673
+et tout est vert.
+
+00:02:37.673 --> 00:02:41.000
+Pour l'essai, nous avons changé la couleur des boutons de la boutique,
+
+00:02:41.000 --> 00:02:43.300
+du bleu vers le rouge foncé.
+
+00:02:43.300 --> 00:02:45.104
+Voici ce que montre le rapport.
+
+00:02:45.704 --> 00:02:50.340
+La carte apparaît presque effacée, et la zone différente est en rouge vif.
+
+00:02:50.340 --> 00:02:52.680
+C'est le bouton, et seulement le bouton.
+
+00:02:52.680 --> 00:02:54.667
+Le texte et le prix n'ont pas bougé.
+
+00:02:55.267 --> 00:02:58.160
+Au-dessus, tu peux afficher l'image actuelle,
+
+00:02:58.160 --> 00:03:00.500
+l'image attendue, les deux côte à côte,
+
+00:03:00.500 --> 00:03:04.218
+ou avec un curseur. En dix secondes, tu sais ce qui a changé.
+
+00:03:05.218 --> 00:03:08.842
+Le terminal donne la même information avec des nombres.
+
+00:03:09.442 --> 00:03:12.400
+Plus de trois mille six cents pixels sont différents,
+
+00:03:12.400 --> 00:03:14.800
+soit environ six pour cent de l'image.
+
+00:03:14.800 --> 00:03:16.820
+Ce pourcentage aide à juger.
+
+00:03:16.820 --> 00:03:20.363
+Une différence de quelques pixels vient souvent du lissage des lettres.
+
+00:03:20.363 --> 00:03:22.615
+Six pour cent, c'est un vrai changement.
+
+00:03:23.215 --> 00:03:28.240
+On peut accepter une petite marge, avec l'option max diff pixel ratio.
+
+00:03:28.240 --> 00:03:31.300
+Garde-la très basse. Avec une marge de dix pour cent,
+
+00:03:31.300 --> 00:03:34.292
+notre changement de couleur serait passé inaperçu.
+
+00:03:35.292 --> 00:03:37.060
+Et si le changement est voulu ?
+
+00:03:37.060 --> 00:03:39.526
+L'équipe a vraiment choisi une nouvelle couleur.
+
+00:03:40.126 --> 00:03:42.580
+Commence par regarder les différences.
+
+00:03:42.580 --> 00:03:44.320
+Y a-t-il seulement le changement prévu,
+
+00:03:44.320 --> 00:03:45.898
+ou aussi autre chose ?
+
+00:03:46.498 --> 00:03:50.374
+En cas de doute, demande à la personne qui a décidé du design.
+
+00:03:50.974 --> 00:03:55.357
+Ensuite, l'option update snapshots réécrit les images de référence.
+
+00:03:55.957 --> 00:03:59.520
+Enfin, relis chaque nouvelle image dans la demande de fusion,
+
+00:03:59.520 --> 00:04:04.220
+comme tu relis du code. Le piège est de lancer cette commande par réflexe dès que c'est
+
+00:04:04.220 --> 00:04:08.177
+rouge. Dans ce cas, tes tests visuels ne servent plus à rien.
+
+00:04:09.177 --> 00:04:11.680
+Beaucoup d'équipes abandonnent les tests visuels,
+
+00:04:11.680 --> 00:04:13.460
+car ils échouent sans raison.
+
+00:04:13.460 --> 00:04:15.814
+En réalité, il y a toujours une raison.
+
+00:04:16.414 --> 00:04:19.100
+Une heure ou un compteur change à chaque fois.
+
+00:04:19.100 --> 00:04:22.199
+L'option mask pose un rectangle de couleur par-dessus.
+
+00:04:22.799 --> 00:04:25.360
+Un carrousel tourne pendant la capture.
+
+00:04:25.360 --> 00:04:27.855
+On l'arrête, ou on capture un autre élément.
+
+00:04:28.455 --> 00:04:30.480
+Une photo arrive en retard.
+
+00:04:30.480 --> 00:04:32.910
+On attend qu'elle soit visible avant de comparer.
+
+00:04:33.510 --> 00:04:36.720
+Et le plus fréquent : l'image de référence vient de Windows,
+
+00:04:36.720 --> 00:04:39.100
+mais la CI tourne sur Linux.
+
+00:04:39.100 --> 00:04:41.980
+Les lettres n'y sont pas dessinées de la même façon.
+
+00:04:41.980 --> 00:04:45.700
+Il faut donc créer les références dans le même environnement que la CI.
+
+00:04:45.700 --> 00:04:50.045
+C'est pour cette raison que notre projet visuel ne tourne pas dans la CI du cours.
+
+00:04:51.045 --> 00:04:53.860
+Passons au second regard. L'accessibilité,
+
+00:04:53.860 --> 00:04:56.700
+c'est permettre à tout le monde d'utiliser le site.
+
+00:04:56.700 --> 00:04:59.760
+Une personne aveugle, une personne qui tremble,
+
+00:04:59.760 --> 00:05:02.000
+une personne avec un bras dans le plâtre,
+
+00:05:02.000 --> 00:05:04.312
+ou simplement quelqu'un en plein soleil.
+
+00:05:04.912 --> 00:05:09.260
+Dans beaucoup de pays, c'est aussi une obligation pour une partie des sites.
+
+00:05:09.260 --> 00:05:11.820
+Et tu as déjà commencé sans le savoir.
+
+00:05:11.820 --> 00:05:14.400
+Chaque fois que tu utilises get by role,
+
+00:05:14.400 --> 00:05:16.771
+tu vérifies qu'un élément a un rôle et un nom.
+
+00:05:17.771 --> 00:05:20.980
+Voici un outil moins connu, et très utile.
+
+00:05:20.980 --> 00:05:24.380
+L'instantané ARIA photographie la structure de la page,
+
+00:05:24.380 --> 00:05:28.750
+pas son image. ARIA est le nom d'une norme du web pour l'accessibilité.
+
+00:05:29.350 --> 00:05:32.180
+On lit : une navigation, qui contient trois liens,
+
+00:05:32.180 --> 00:05:36.412
+avec leur nom exact. C'est presque ce que dirait un lecteur d'écran.
+
+00:05:37.012 --> 00:05:40.420
+Si le style change complètement, ce test reste vert.
+
+00:05:40.420 --> 00:05:42.580
+Si un lien disparaît ou change de nom,
+
+00:05:42.580 --> 00:05:44.880
+il échoue. Il est donc plus stable qu'une image,
+
+00:05:44.880 --> 00:05:48.718
+et il convient bien aux menus, aux formulaires et aux tableaux.
+
+00:05:49.718 --> 00:05:53.620
+Pour voir un échec, nous avons demandé exprès un lien Commandes,
+
+00:05:53.620 --> 00:05:55.480
+qui n'existe pas dans ce menu.
+
+00:05:55.480 --> 00:05:57.668
+La sortie est raccourcie pour l'écran.
+
+00:05:58.267 --> 00:06:01.465
+Les lignes avec un moins montrent ce que le test attendait.
+
+00:06:02.065 --> 00:06:05.960
+Les lignes avec un plus montrent ce que la page contient vraiment.
+
+00:06:05.960 --> 00:06:08.900
+On voit tout de suite qu'il n'y a pas de lien Commandes.
+
+00:06:08.900 --> 00:06:11.780
+C'est la même présentation que les différences dans Git,
+
+00:06:11.780 --> 00:06:13.426
+donc tu seras vite à l'aise.
+
+00:06:14.426 --> 00:06:17.660
+Aucun outil automatique ne remplace ce test :
+
+00:06:17.660 --> 00:06:19.959
+peut-on se connecter sans toucher la souris ?
+
+00:06:20.559 --> 00:06:23.600
+On appuie quatre fois sur la touche tabulation.
+
+00:06:23.600 --> 00:06:27.060
+Elle passe d'un élément au suivant : les trois liens du menu,
+
+00:06:27.060 --> 00:06:30.860
+puis le champ e-mail. On vérifie que le champ a bien le focus,
+
+00:06:30.860 --> 00:06:33.309
+c'est-à-dire qu'il est prêt à recevoir du texte.
+
+00:06:33.909 --> 00:06:36.580
+On tape l'adresse, tabulation, le mot de passe,
+
+00:06:36.580 --> 00:06:37.629
+puis la touche Entrée.
+
+00:06:38.229 --> 00:06:39.740
+Et on arrive sur les produits.
+
+00:06:39.740 --> 00:06:43.720
+Ce test est dans le projet du cours, et il est vert.
+
+00:06:43.720 --> 00:06:45.860
+Écris-en un pour chaque parcours vital.
+
+00:06:45.860 --> 00:06:50.042
+S'il est impossible à écrire, c'est que le parcours est impossible au clavier.
+
+00:06:51.042 --> 00:06:54.620
+Dernier outil, axe. Il demande un paquet en plus,
+
+00:06:54.620 --> 00:06:58.480
+axe core playwright. Il n'est pas installé dans le projet du cours,
+
+00:06:58.480 --> 00:07:01.180
+donc ce code est un exemple à essayer chez toi,
+
+00:07:01.180 --> 00:07:02.679
+nous ne l'avons pas exécuté.
+
+00:07:03.279 --> 00:07:06.140
+On lance l'analyse sur la page ouverte.
+
+00:07:06.140 --> 00:07:08.360
+Les étiquettes choisissent les règles à appliquer.
+
+00:07:08.360 --> 00:07:13.626
+Elles viennent de WCAG, les règles internationales d'accessibilité du web,
+
+00:07:13.626 --> 00:07:14.997
+niveaux A et double A.
+
+00:07:15.597 --> 00:07:18.740
+Puis on demande une liste de défauts vide.
+
+00:07:18.740 --> 00:07:22.840
+Chaque défaut trouvé contient une explication et l'élément concerné.
+
+00:07:22.840 --> 00:07:25.280
+Par exemple, un contraste trop faible,
+
+00:07:25.280 --> 00:07:27.123
+ou un champ sans étiquette.
+
+00:07:28.123 --> 00:07:30.760
+Un outil trouve très bien les défauts techniques.
+
+00:07:30.760 --> 00:07:33.198
+Il est rapide, et il ne se fatigue pas.
+
+00:07:33.798 --> 00:07:38.340
+Mais il ne comprend pas. Une image avec le texte image un passe le contrôle,
+
+00:07:38.340 --> 00:07:40.360
+alors qu'elle n'aide personne.
+
+00:07:40.360 --> 00:07:43.600
+Zéro défaut trouvé ne veut donc pas dire accessible.
+
+00:07:43.600 --> 00:07:45.780
+Complète toujours avec un essai au clavier,
+
+00:07:45.780 --> 00:07:48.766
+et si possible avec de vrais utilisateurs.
+
+00:07:49.766 --> 00:07:52.624
+Avec autant d'outils, il est facile d'en faire trop.
+
+00:07:52.624 --> 00:07:53.919
+Pars toujours du risque.
+
+00:07:54.519 --> 00:07:57.706
+Un total faux se vérifie avec une assertion simple.
+
+00:07:58.306 --> 00:08:01.990
+Un bouton qui glisse sous le pied de page se voit sur une capture.
+
+00:08:02.590 --> 00:08:05.707
+Un lien qui disparaît du menu se voit dans la structure.
+
+00:08:06.307 --> 00:08:09.320
+Et un gris trop pâle sera signalé par axe.
+
+00:08:09.320 --> 00:08:12.740
+Un risque, un outil. Tu gardes ainsi une suite courte,
+
+00:08:12.740 --> 00:08:14.717
+que l'équipe prend le temps de regarder.
+
+00:08:15.717 --> 00:08:19.220
+Voici une situation inventée, mais très réaliste.
+
+00:08:19.220 --> 00:08:22.280
+Tu lances axe pour la première fois sur un site ancien.
+
+00:08:22.280 --> 00:08:24.460
+Résultat : cent quarante défauts.
+
+00:08:24.460 --> 00:08:26.900
+La direction, pleine de bonne volonté,
+
+00:08:26.900 --> 00:08:28.150
+veut tout bloquer dès demain.
+
+00:08:28.750 --> 00:08:32.160
+Que proposes-tu, pour avancer sans arrêter toute l'équipe ?
+
+00:08:32.160 --> 00:08:33.557
+Mets la vidéo en pause.
+
+00:08:38.557 --> 00:08:40.980
+Bloquer tout de suite créerait un mur rouge,
+
+00:08:40.980 --> 00:08:44.340
+et l'équipe finirait par désactiver le contrôle.
+
+00:08:44.340 --> 00:08:46.126
+Voici un plan plus réaliste.
+
+00:08:46.726 --> 00:08:48.780
+On enregistre l'état actuel.
+
+00:08:48.780 --> 00:08:50.861
+C'est notre point de départ, honnête.
+
+00:08:51.461 --> 00:08:54.160
+Dès demain, la CI bloque tout nouveau défaut.
+
+00:08:54.160 --> 00:08:56.417
+La situation ne peut donc plus empirer.
+
+00:08:57.016 --> 00:09:01.270
+On corrige d'abord ce qui empêche une personne de se connecter ou de payer.
+
+00:09:01.870 --> 00:09:05.400
+Et on fixe un petit objectif à chaque livraison.
+
+00:09:05.400 --> 00:09:08.440
+Cette méthode fonctionne pour toutes les dettes techniques,
+
+00:09:08.440 --> 00:09:10.321
+pas seulement pour l'accessibilité.
+
+00:09:11.321 --> 00:09:14.180
+Une capture est verte sur ton ordinateur Windows,
+
+00:09:14.180 --> 00:09:16.920
+mais rouge sur le serveur Linux.
+
+00:09:16.920 --> 00:09:18.504
+Seul le dessin des lettres change un peu.
+
+00:09:18.504 --> 00:09:20.974
+Acceptes-tu vingt pour cent de différence,
+
+00:09:20.974 --> 00:09:23.940
+crées-tu les références dans l'environnement de la CI,
+
+00:09:23.940 --> 00:09:26.146
+ou supprimes-tu les tests visuels ?
+
+00:09:26.746 --> 00:09:29.334
+Cherche ce qui est différent entre les deux machines.
+
+00:09:35.934 --> 00:09:41.040
+La réponse est la B. On compare alors deux images faites dans les mêmes conditions.
+
+00:09:41.040 --> 00:09:44.340
+La A cacherait de vrais défauts, comme notre bouton rouge.
+
+00:09:44.340 --> 00:09:48.799
+Et la C abandonne un outil utile, pour un problème qui a une solution simple.
+
+00:09:49.799 --> 00:09:51.552
+Ce que je veux que tu retiennes.
+
+00:09:52.152 --> 00:09:55.220
+Un test visuel ne dit pas si c'est beau ou laid.
+
+00:09:55.220 --> 00:09:57.039
+Il dit que quelque chose a changé.
+
+00:09:57.639 --> 00:10:01.393
+Capture de petites zones, toujours sur le même type de machine.
+
+00:10:01.993 --> 00:10:05.540
+Et n'oublie jamais les personnes qui n'utilisent pas la souris.
+
+00:10:05.540 --> 00:10:08.100
+Dans le prochain module, on accélère :
+
+00:10:08.100 --> 00:10:13.018
+on lance les tests en parallèle, et on découvre ce qui casse quand ils se marchent sur les pieds.

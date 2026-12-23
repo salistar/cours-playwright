@@ -1,0 +1,562 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.140
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.140 --> 00:00:06.860
+Un test est rouge. Que fais-tu en premier ?
+
+00:00:06.860 --> 00:00:09.600
+Beaucoup de gens relancent, puis changent une ligne au hasard,
+
+00:00:09.600 --> 00:00:13.828
+puis relancent encore. C'est long, et on finit par casser autre chose.
+
+00:00:14.428 --> 00:00:17.640
+Dans ce module, on travaille comme un enquêteur.
+
+00:00:17.640 --> 00:00:21.260
+On lit les indices dans le bon ordre, on ouvre l'enregistrement du test,
+
+00:00:21.260 --> 00:00:24.997
+et on décide qui a tort : le test, ou l'application.
+
+00:00:25.997 --> 00:00:28.880
+D'abord, on lit le message d'erreur, en entier.
+
+00:00:28.880 --> 00:00:30.450
+Il suffit une fois sur deux.
+
+00:00:31.050 --> 00:00:33.460
+Si ce n'est pas clair, on ouvre la trace,
+
+00:00:33.460 --> 00:00:35.374
+l'enregistrement complet du test.
+
+00:00:35.974 --> 00:00:40.240
+On cherche le premier moment où la réalité s'éloigne de ce qu'on attendait.
+
+00:00:40.240 --> 00:00:41.710
+Pas le dernier, le premier.
+
+00:00:42.310 --> 00:00:44.940
+Puis on répond à une question : qui a tort ?
+
+00:00:44.940 --> 00:00:47.320
+Si c'est le test, on le corrige.
+
+00:00:47.320 --> 00:00:50.620
+Si c'est l'application, on ne touche surtout pas au test.
+
+00:00:50.620 --> 00:00:53.007
+On déclare un défaut, avec la preuve.
+
+00:00:54.007 --> 00:00:55.980
+Commençons par un message réel.
+
+00:00:55.980 --> 00:00:58.460
+Ce test met deux claviers dans le panier,
+
+00:00:58.460 --> 00:00:59.926
+puis vérifie le total.
+
+00:01:00.526 --> 00:01:03.120
+La première ligne dit où : le navigateur,
+
+00:01:03.120 --> 00:01:04.856
+le fichier, la ligne et le titre.
+
+00:01:05.456 --> 00:01:08.440
+Ensuite, quoi : la vérification du texte a échoué,
+
+00:01:08.440 --> 00:01:09.842
+sur l'élément total.
+
+00:01:10.442 --> 00:01:13.430
+Voici le cœur. Expected, ce que le test attend :
+
+00:01:13.430 --> 00:01:15.382
+quarante-neuf quatre-vingt-dix.
+
+00:01:15.382 --> 00:01:19.712
+Received, ce que la page affiche : quatre-vingt-dix-neuf quatre-vingts.
+
+00:01:20.312 --> 00:01:23.540
+La vérification a insisté cinq secondes.
+
+00:01:23.540 --> 00:01:25.575
+Ce n'est donc pas un simple retard.
+
+00:01:26.175 --> 00:01:28.700
+Et enfin, la ligne exacte dans le code.
+
+00:01:28.700 --> 00:01:31.938
+Avant d'aller plus loin, réfléchis : à ton avis, qui a tort ?
+
+00:01:32.938 --> 00:01:35.360
+Pour trancher, on ne regarde ni le test,
+
+00:01:35.360 --> 00:01:38.107
+ni la page. On revient à la règle du produit.
+
+00:01:38.707 --> 00:01:41.768
+Le prix d'un clavier est affiché dans le catalogue.
+
+00:01:42.368 --> 00:01:46.320
+Deux fois ce prix, cela fait quatre-vingt-dix-neuf euros quatre-vingts.
+
+00:01:46.320 --> 00:01:48.357
+C'est un calcul que je fais moi-même.
+
+00:01:48.957 --> 00:01:51.597
+La page donne ce montant. Elle a donc raison.
+
+00:01:52.197 --> 00:01:53.880
+C'est le test qui est faux.
+
+00:01:53.880 --> 00:01:59.020
+Attention au réflexe dangereux : copier la valeur reçue dans le test pour qu'il passe.
+
+00:01:59.020 --> 00:02:02.500
+Ici, cela donnerait le bon résultat, mais par chance.
+
+00:02:02.500 --> 00:02:07.351
+Si la page avait été fausse, tu aurais transformé un défaut en vérité officielle.
+
+00:02:08.351 --> 00:02:11.800
+Presque tous les échecs entrent dans l'une de ces six familles.
+
+00:02:11.800 --> 00:02:15.003
+Avec un peu d'habitude, tu les reconnaîtras d'un coup d'œil.
+
+00:02:15.603 --> 00:02:18.157
+Une valeur différente : on relit la règle.
+
+00:02:18.757 --> 00:02:21.360
+Waiting for, sans rien trouver : le nom est faux,
+
+00:02:21.360 --> 00:02:23.037
+ou la page n'est pas la bonne.
+
+00:02:23.637 --> 00:02:25.434
+Plusieurs éléments : on précise.
+
+00:02:26.034 --> 00:02:28.540
+Désactivé, ou recouvert par autre chose,
+
+00:02:28.540 --> 00:02:30.380
+comme une bannière de cookies.
+
+00:02:30.380 --> 00:02:32.994
+L'utilisateur est peut-être bloqué lui aussi.
+
+00:02:33.594 --> 00:02:36.520
+Et si tout le test a dépassé trente secondes,
+
+00:02:36.520 --> 00:02:38.260
+une étape prend trop de temps.
+
+00:02:38.260 --> 00:02:39.672
+La trace dira laquelle.
+
+00:02:40.672 --> 00:02:44.653
+Un deuxième échec réel. Le délai est dépassé pendant un clic.
+
+00:02:45.253 --> 00:02:47.720
+Le journal s'arrête à waiting for.
+
+00:02:47.720 --> 00:02:51.473
+Il n'y a rien après. Playwright n'a donc jamais trouvé ce bouton.
+
+00:02:51.473 --> 00:02:54.240
+Compare avec le casque du module quatre :
+
+00:02:54.240 --> 00:02:56.708
+là, l'élément était trouvé, mais désactivé.
+
+00:02:57.308 --> 00:03:00.280
+Dans la boutique, le bouton s'appelle Ajouter Clavier,
+
+00:03:00.280 --> 00:03:04.540
+sans le mot le. Beaucoup de personnes augmentent le délai dans ce cas.
+
+00:03:04.540 --> 00:03:09.847
+Cela ne sert à rien. Attendre une minute ne fera pas apparaître un bouton qui n'existe pas.
+
+00:03:10.847 --> 00:03:14.240
+Quand le message ne suffit pas, ouvre la trace.
+
+00:03:14.240 --> 00:03:16.180
+Pense à la boîte noire d'un avion.
+
+00:03:16.180 --> 00:03:19.688
+Tout est enregistré, et on peut rejouer le vol après l'accident.
+
+00:03:20.288 --> 00:03:22.120
+C'est plus riche qu'une vidéo.
+
+00:03:22.120 --> 00:03:24.360
+Dans une vidéo, tu vois des images.
+
+00:03:24.360 --> 00:03:27.660
+Dans la trace, tu peux inspecter la page à chaque instant,
+
+00:03:27.660 --> 00:03:31.780
+lire les échanges avec le serveur, et voir la ligne de code en cause.
+
+00:03:31.780 --> 00:03:35.140
+Et le plus beau, c'est que tu peux l'ouvrir sur ton ordinateur,
+
+00:03:35.140 --> 00:03:37.931
+même si l'échec a eu lieu sur un serveur, la nuit.
+
+00:03:38.931 --> 00:03:41.737
+La configuration décide de ce qui est gardé.
+
+00:03:42.337 --> 00:03:43.980
+On garde tout. C'est lourd.
+
+00:03:43.980 --> 00:03:46.053
+À réserver à une séance de recherche.
+
+00:03:46.653 --> 00:03:48.760
+On garde seulement les échecs.
+
+00:03:48.760 --> 00:03:52.131
+C'est le choix de notre projet, et un très bon point de départ.
+
+00:03:52.731 --> 00:03:56.060
+On enregistre seulement pendant la première relance.
+
+00:03:56.060 --> 00:03:59.340
+C'est économique, mais le premier échec n'a pas de trace.
+
+00:03:59.340 --> 00:04:03.854
+Pour un test instable, tu risques d'enregistrer la fois où tout va bien.
+
+00:04:04.454 --> 00:04:07.335
+Et rien du tout. Dans ce cas, prépare-toi à deviner.
+
+00:04:08.335 --> 00:04:11.320
+Voici la vraie trace de notre premier échec.
+
+00:04:11.320 --> 00:04:14.960
+L'écran est chargé, mais il se lit très bien zone par zone.
+
+00:04:15.560 --> 00:04:18.320
+À gauche, la liste des actions, dans l'ordre.
+
+00:04:18.320 --> 00:04:20.740
+Ouvrir les produits, cliquer, cliquer,
+
+00:04:20.740 --> 00:04:22.365
+ouvrir le panier, vérifier.
+
+00:04:22.965 --> 00:04:25.340
+L'action en échec est en rouge.
+
+00:04:25.340 --> 00:04:29.216
+Elle a duré cinq secondes, le temps que la vérification renonce.
+
+00:04:29.816 --> 00:04:32.800
+En haut, la frise du temps, avec des petites images.
+
+00:04:32.800 --> 00:04:35.253
+En passant dessus, tu vois la page changer.
+
+00:04:35.853 --> 00:04:38.380
+Au centre, la page à cet instant.
+
+00:04:38.380 --> 00:04:41.180
+Ce n'est pas une photo, c'est une vraie copie de la page,
+
+00:04:41.180 --> 00:04:44.019
+que tu peux inspecter. Le total est surligné :
+
+00:04:44.019 --> 00:04:46.133
+quatre-vingt-dix-neuf quatre-vingts.
+
+00:04:46.733 --> 00:04:49.420
+En bas, les détails : les erreurs, la console,
+
+00:04:49.420 --> 00:04:50.524
+le réseau, le code.
+
+00:04:51.524 --> 00:04:54.680
+Face à tant d'informations, il faut un ordre.
+
+00:04:54.680 --> 00:04:56.251
+Voici le mien pour ce cours.
+
+00:04:56.851 --> 00:04:59.523
+D'abord l'erreur, pour savoir ce que l'on cherche.
+
+00:05:00.123 --> 00:05:02.687
+Ensuite, la dernière action qui a réussi.
+
+00:05:02.687 --> 00:05:04.820
+Compare la page avant et après.
+
+00:05:04.820 --> 00:05:07.512
+Le clic a-t-il vraiment produit quelque chose ?
+
+00:05:08.112 --> 00:05:11.020
+Puis le réseau. La demande est-elle partie ?
+
+00:05:11.020 --> 00:05:13.766
+Le serveur a-t-il répondu, et avec quel code ?
+
+00:05:14.366 --> 00:05:18.823
+Puis la console. Une erreur dans le code de la page peut bloquer tout le reste.
+
+00:05:19.423 --> 00:05:23.420
+Et si le test passe parfois, ouvre aussi la trace d'un essai réussi.
+
+00:05:23.420 --> 00:05:27.136
+La différence entre les deux te donnera souvent la réponse.
+
+00:05:28.136 --> 00:05:31.764
+Associe chaque question à un onglet, et tu iras droit au but.
+
+00:05:32.364 --> 00:05:35.220
+Le clic a-t-il agi ? Compare Before et After,
+
+00:05:35.220 --> 00:05:36.176
+avant et après.
+
+00:05:36.776 --> 00:05:38.680
+Le serveur a-t-il répondu ?
+
+00:05:38.680 --> 00:05:40.331
+Ouvre Network, le réseau.
+
+00:05:40.931 --> 00:05:43.755
+La page a-t-elle planté ? Regarde la console.
+
+00:05:44.355 --> 00:05:46.180
+Quelle ligne a lancé cette action ?
+
+00:05:46.180 --> 00:05:47.759
+L'onglet Source te la montre.
+
+00:05:48.759 --> 00:05:52.220
+Tu n'es pas obligé de chercher le fichier de trace dans les dossiers.
+
+00:05:52.220 --> 00:05:56.032
+Le rapport HTML te donne tout au même endroit.
+
+00:05:56.632 --> 00:06:00.315
+Tu retrouves la valeur attendue et la valeur reçue, en couleur.
+
+00:06:00.915 --> 00:06:03.316
+En dessous, le code, avec la ligne en cause.
+
+00:06:03.916 --> 00:06:07.880
+Et en haut à droite, le lien View Trace ouvre la visionneuse.
+
+00:06:07.880 --> 00:06:10.020
+Quand tu demandes de l'aide à un collègue,
+
+00:06:10.020 --> 00:06:12.980
+envoie-lui ce rapport, plutôt qu'une phrase comme :
+
+00:06:12.980 --> 00:06:13.825
+ça ne marche pas.
+
+00:06:14.825 --> 00:06:16.860
+La trace sert après l'échec.
+
+00:06:16.860 --> 00:06:19.620
+Pendant que tu écris un test, il y a encore mieux :
+
+00:06:19.620 --> 00:06:23.912
+le mode interactif. On l'ouvre avec l'option tiret tiret u i.
+
+00:06:24.512 --> 00:06:27.300
+À gauche, tous tes tests. Un clic sur le triangle,
+
+00:06:27.300 --> 00:06:29.016
+et le test se lance.
+
+00:06:29.616 --> 00:06:32.045
+Au milieu, les étapes, comme dans une trace.
+
+00:06:32.644 --> 00:06:34.660
+Puis la page à l'étape choisie.
+
+00:06:34.660 --> 00:06:37.436
+Le point rouge montre l'endroit exact du clic.
+
+00:06:38.036 --> 00:06:43.240
+En bas, le code. La petite icône en forme d'œil relance le test à chaque enregistrement
+
+00:06:43.240 --> 00:06:46.140
+du fichier. Tu corriges, tu enregistres,
+
+00:06:46.140 --> 00:06:49.850
+tu vois le résultat. C'est la façon la plus agréable de travailler.
+
+00:06:50.850 --> 00:06:52.700
+Tu as maintenant cinq outils.
+
+00:06:52.700 --> 00:06:54.910
+Le secret est de choisir selon le moment.
+
+00:06:55.510 --> 00:06:58.400
+Pendant l'écriture, le mode interactif.
+
+00:06:58.400 --> 00:07:01.500
+Pour comprendre une action précise, l'inspecteur,
+
+00:07:01.500 --> 00:07:05.764
+avec l'option debug. Il s'arrête avant chaque action et attend ton clic.
+
+00:07:06.364 --> 00:07:11.145
+Pour découvrir une page inconnue, codegen écrit un brouillon pendant que tu cliques.
+
+00:07:11.745 --> 00:07:14.118
+Pour un échec sur le serveur, la trace.
+
+00:07:14.718 --> 00:07:17.400
+Et pour un test instable, la répétition,
+
+00:07:17.400 --> 00:07:20.038
+que nous avons utilisée dans le module dix.
+
+00:07:21.038 --> 00:07:22.980
+Une boîte noire enregistre tout.
+
+00:07:22.980 --> 00:07:25.262
+C'est sa force, et c'est aussi un risque.
+
+00:07:25.862 --> 00:07:28.360
+Les textes tapés dans les champs sont dedans,
+
+00:07:28.360 --> 00:07:29.803
+y compris les mots de passe.
+
+00:07:30.403 --> 00:07:33.040
+Les réponses du serveur aussi, avec des noms,
+
+00:07:33.040 --> 00:07:35.377
+des adresses, ou des jetons de session.
+
+00:07:35.977 --> 00:07:38.260
+La meilleure protection est en amont :
+
+00:07:38.260 --> 00:07:41.233
+n'utilise que des comptes d'essai et des données inventées.
+
+00:07:41.832 --> 00:07:44.760
+Et dans la CI, garde les traces quelques jours,
+
+00:07:44.760 --> 00:07:49.220
+pas un an. Ne publie jamais une trace d'une vraie application sur un forum,
+
+00:07:49.220 --> 00:07:50.893
+même pour demander de l'aide.
+
+00:07:51.893 --> 00:07:53.880
+Voici une enquête d'entraînement.
+
+00:07:53.880 --> 00:07:57.020
+Un test valide une commande, puis attend le mot Merci,
+
+00:07:57.020 --> 00:08:00.860
+qui ne vient jamais. Dans la trace, le clic a bien eu lieu.
+
+00:08:00.860 --> 00:08:03.720
+L'onglet Network montre une réponse quatre cent vingt-deux.
+
+00:08:03.720 --> 00:08:06.665
+Et la demande contient une quantité de zéro.
+
+00:08:07.265 --> 00:08:09.260
+Qui a tort ? Et que regardes-tu encore,
+
+00:08:09.260 --> 00:08:12.079
+avant de conclure ? Mets la vidéo en pause.
+
+00:08:17.079 --> 00:08:18.535
+Reprenons les indices.
+
+00:08:19.135 --> 00:08:22.400
+La quantité doit être comprise entre un et dix.
+
+00:08:22.400 --> 00:08:25.066
+Le serveur a donc raison de refuser zéro.
+
+00:08:25.666 --> 00:08:28.080
+Le test a préparé une mauvaise donnée.
+
+00:08:28.080 --> 00:08:29.363
+On corrige le test.
+
+00:08:29.963 --> 00:08:31.740
+Mais l'enquête n'est pas finie.
+
+00:08:31.740 --> 00:08:33.820
+Regarde la page après le clic.
+
+00:08:33.820 --> 00:08:36.676
+Le client voit-il pourquoi sa commande est refusée ?
+
+00:08:37.276 --> 00:08:40.020
+Si l'écran reste muet, c'est un vrai défaut,
+
+00:08:40.020 --> 00:08:43.560
+et tu viens de le trouver grâce à un test mal écrit.
+
+00:08:43.560 --> 00:08:46.825
+Un bon testeur ne s'arrête pas à la première explication.
+
+00:08:47.825 --> 00:08:50.960
+Un test attendait quatre produits, et il en lit zéro.
+
+00:08:50.960 --> 00:08:53.640
+Est-ce que tu remplaces quatre par zéro,
+
+00:08:53.640 --> 00:08:56.400
+est-ce que tu ajoutes une pause de cinq secondes,
+
+00:08:56.400 --> 00:08:59.537
+ou est-ce que tu regardes dans la trace si la liste est arrivée ?
+
+00:09:00.137 --> 00:09:02.798
+Souviens-toi de la méthode : comprendre d'abord.
+
+00:09:09.398 --> 00:09:13.400
+La réponse est la C. L'onglet réseau dira si la demande est partie,
+
+00:09:13.400 --> 00:09:15.620
+et quand la réponse est arrivée.
+
+00:09:15.620 --> 00:09:18.220
+La A transforme peut-être une panne en vérité.
+
+00:09:18.220 --> 00:09:22.222
+La B cache peut-être un retard, et ralentit toute la suite.
+
+00:09:23.222 --> 00:09:25.037
+Résumons ta nouvelle méthode.
+
+00:09:25.637 --> 00:09:28.240
+Le message d'abord, la trace ensuite.
+
+00:09:28.240 --> 00:09:30.042
+Pas de modification au hasard.
+
+00:09:30.642 --> 00:09:33.905
+On remonte jusqu'au premier moment où quelque chose diffère.
+
+00:09:34.505 --> 00:09:38.740
+Et c'est la règle du produit qui dit si le test ou l'application a tort.
+
+00:09:38.740 --> 00:09:42.780
+Il nous reste une dernière étape : faire tourner tout cela sans nous,
+
+00:09:42.780 --> 00:09:44.420
+à chaque changement de code.
+
+00:09:44.420 --> 00:09:48.064
+Rendez-vous dans le dernier module, avec l'intégration continue.

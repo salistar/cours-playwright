@@ -1,0 +1,547 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.240
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.240 --> 00:00:05.860
+Tu sais trouver un élément.
+
+00:00:05.860 --> 00:00:09.886
+Maintenant, on va agir dessus, et surtout prouver que le résultat est bon.
+
+00:00:10.486 --> 00:00:14.380
+Ce module répond à une question que tous les testeurs se posent :
+
+00:00:14.380 --> 00:00:18.640
+comment attendre le bon moment, sans mettre des pauses de trois secondes partout ?
+
+00:00:18.640 --> 00:00:21.262
+À la fin, tu n'en utiliseras plus une seule.
+
+00:00:22.262 --> 00:00:25.560
+Quand tu écris un clic, Playwright ne clique pas tout de suite.
+
+00:00:25.560 --> 00:00:28.600
+Il fait d'abord une série de contrôles.
+
+00:00:28.600 --> 00:00:30.746
+On appelle cela l'attente automatique.
+
+00:00:31.346 --> 00:00:34.140
+Premier contrôle : y a-t-il un seul élément ?
+
+00:00:34.140 --> 00:00:38.739
+S'il y en a plusieurs, il s'arrête avec l'erreur d'ambiguïté du module précédent.
+
+00:00:39.339 --> 00:00:43.580
+Deuxième contrôle : est-il visible, immobile et actif ?
+
+00:00:43.580 --> 00:00:46.139
+Un bouton encore en mouvement ou grisé n'est pas prêt.
+
+00:00:46.139 --> 00:00:48.712
+Playwright attend un peu, puis recommence.
+
+00:00:49.312 --> 00:00:52.780
+Troisième contrôle : est-ce bien lui qui recevra le clic ?
+
+00:00:52.780 --> 00:00:55.660
+Une bannière de cookies peut être posée par-dessus.
+
+00:00:55.660 --> 00:00:57.720
+Si tout est bon, il clique.
+
+00:00:57.720 --> 00:01:00.129
+Un humain fait la même chose sans y penser.
+
+00:01:01.129 --> 00:01:04.494
+Voici les actions que tu utiliseras presque tous les jours.
+
+00:01:05.094 --> 00:01:09.025
+Fill remplit un champ. Il remplace la valeur existante d'un coup.
+
+00:01:09.625 --> 00:01:11.420
+Press appuie sur une touche.
+
+00:01:11.420 --> 00:01:13.732
+Ici, la touche Entrée dans le mot de passe.
+
+00:01:13.732 --> 00:01:17.277
+Teste ce cas : beaucoup de personnes n'utilisent pas la souris.
+
+00:01:17.877 --> 00:01:19.420
+Click, que tu connais déjà.
+
+00:01:20.020 --> 00:01:23.809
+Select option choisit dans une liste, check coche une case,
+
+00:01:23.809 --> 00:01:27.380
+hover survole un élément, et clear vide un champ.
+
+00:01:27.380 --> 00:01:30.944
+Pour chacune, Playwright fait les contrôles adaptés à l'action.
+
+00:01:31.944 --> 00:01:34.240
+Regardons ce qui arrive avec le casque,
+
+00:01:34.240 --> 00:01:38.621
+qui est épuisé. Le test essaie de cliquer sur son bouton désactivé.
+
+00:01:39.221 --> 00:01:43.080
+Playwright a attendu trois secondes, notre limite pour cet essai,
+
+00:01:43.080 --> 00:01:44.291
+puis il a abandonné.
+
+00:01:44.891 --> 00:01:47.740
+Le journal raconte tout. L'élément a été trouvé,
+
+00:01:47.740 --> 00:01:50.058
+et il porte l'attribut disabled.
+
+00:01:50.658 --> 00:01:54.220
+Element is not enabled : il n'est pas actif.
+
+00:01:54.220 --> 00:01:56.500
+Playwright a réessayé plusieurs fois.
+
+00:01:56.500 --> 00:02:00.020
+Donc le locator est bon, mais le clic est impossible.
+
+00:02:00.020 --> 00:02:02.515
+Et c'est normal, car c'est la règle du produit.
+
+00:02:03.515 --> 00:02:06.060
+Pour tester cette règle, on ne clique pas.
+
+00:02:06.060 --> 00:02:07.569
+On vérifie l'état du bouton.
+
+00:02:08.169 --> 00:02:09.768
+Il doit être désactivé.
+
+00:02:10.368 --> 00:02:14.331
+Et son texte doit dire épuisé, pour que le client comprenne pourquoi.
+
+00:02:14.931 --> 00:02:20.620
+Il existe une option nommée force, qui oblige Playwright à cliquer sans tous ses contrôles.
+
+00:02:20.620 --> 00:02:23.040
+Évite-la. Si une bannière cache le bouton,
+
+00:02:23.040 --> 00:02:25.700
+ton utilisateur ne peut pas cliquer non plus.
+
+00:02:25.700 --> 00:02:28.286
+Avec force, tu masquerais un vrai problème.
+
+00:02:29.286 --> 00:02:31.100
+Passons aux vérifications.
+
+00:02:31.100 --> 00:02:33.020
+En anglais, on dit une assertion.
+
+00:02:33.020 --> 00:02:37.180
+Avec Playwright, une assertion sur la page réessaie toute seule.
+
+00:02:37.180 --> 00:02:40.054
+Par défaut, elle insiste pendant cinq secondes.
+
+00:02:40.654 --> 00:02:43.720
+Si la bonne valeur arrive après cent millisecondes,
+
+00:02:43.720 --> 00:02:46.500
+le test continue après cent millisecondes.
+
+00:02:46.500 --> 00:02:49.980
+Si elle n'arrive jamais, il échoue avec un message clair.
+
+00:02:49.980 --> 00:02:53.160
+Une pause fixe, elle, fait toujours perdre la même durée,
+
+00:02:53.160 --> 00:02:54.775
+et elle n'est même pas sûre.
+
+00:02:55.775 --> 00:02:58.080
+Regarde bien ces deux écritures.
+
+00:02:58.080 --> 00:03:01.653
+Elles se ressemblent, mais elles n'ont pas du tout le même comportement.
+
+00:03:02.253 --> 00:03:05.020
+À gauche, le mot await est à l'intérieur.
+
+00:03:05.020 --> 00:03:08.040
+On lit le nombre une seule fois, puis on le compare.
+
+00:03:08.040 --> 00:03:10.942
+Si la liste arrive un instant plus tard, c'est perdu.
+
+00:03:11.542 --> 00:03:14.320
+À droite, le mot await est devant expect.
+
+00:03:14.320 --> 00:03:17.620
+On donne le locator à expect, et c'est lui qui relit.
+
+00:03:17.620 --> 00:03:21.640
+Quand tu relis le code d'un collègue, cherche la position du mot await.
+
+00:03:21.640 --> 00:03:24.538
+Tu trouveras beaucoup de tests instables de cette façon.
+
+00:03:25.538 --> 00:03:28.710
+Six assertions couvrent une grande partie de tes tests.
+
+00:03:29.310 --> 00:03:32.704
+To be visible vérifie que l'utilisateur voit l'élément.
+
+00:03:33.304 --> 00:03:38.500
+To have text compare le texte entier, alors que to contain text cherche seulement un
+
+00:03:38.500 --> 00:03:41.340
+morceau. Choisis la version stricte pour un prix,
+
+00:03:41.340 --> 00:03:44.005
+et la version souple pour une phrase longue.
+
+00:03:44.605 --> 00:03:47.640
+To have count vérifie un nombre d'éléments.
+
+00:03:47.640 --> 00:03:50.376
+Elle sert aussi à attendre la fin d'un chargement.
+
+00:03:50.976 --> 00:03:54.914
+Et les deux dernières vérifient l'adresse de la page et l'état d'un bouton.
+
+00:03:55.914 --> 00:03:58.140
+Assemblons tout avec un cas très courant :
+
+00:03:58.140 --> 00:03:59.316
+un mauvais mot de passe.
+
+00:03:59.916 --> 00:04:02.981
+On ouvre la page, on remplit les deux champs, on clique.
+
+00:04:03.581 --> 00:04:07.360
+On vérifie le message d'erreur, avec son texte entier.
+
+00:04:07.360 --> 00:04:09.800
+Le rôle alert désigne un message important,
+
+00:04:09.800 --> 00:04:12.383
+qu'un lecteur d'écran annonce tout de suite.
+
+00:04:12.983 --> 00:04:15.720
+Et la dernière ligne est essentielle.
+
+00:04:15.720 --> 00:04:18.840
+On vérifie que l'on est resté sur la page de connexion.
+
+00:04:18.840 --> 00:04:22.481
+Un message d'erreur seul ne prouve pas que l'accès a été refusé.
+
+00:04:23.481 --> 00:04:26.072
+Voici ce que voit l'utilisateur dans ce cas.
+
+00:04:26.672 --> 00:04:29.951
+Le message rouge, que notre test compare mot pour mot.
+
+00:04:30.551 --> 00:04:33.080
+L'adresse e-mail est conservée.
+
+00:04:33.080 --> 00:04:36.900
+Est-ce voulu ? C'est une bonne question pour le responsable du produit.
+
+00:04:36.900 --> 00:04:39.780
+Écrire des tests fait souvent naître ce genre de question,
+
+00:04:39.780 --> 00:04:42.692
+et c'est une vraie valeur du travail de testeur.
+
+00:04:43.692 --> 00:04:46.460
+Et si tu as plusieurs mots de passe à refuser ?
+
+00:04:46.460 --> 00:04:49.119
+Ne recopie pas le test. Utilise des données.
+
+00:04:49.719 --> 00:04:53.469
+On écrit une liste. Chaque ligne a un nom clair et un seul défaut.
+
+00:04:54.069 --> 00:04:56.480
+Une boucle crée un test par ligne.
+
+00:04:56.480 --> 00:05:00.113
+Le titre contient le nom du cas, et chaque titre doit être unique.
+
+00:05:00.713 --> 00:05:03.580
+Le contenu du test ne change pas.
+
+00:05:03.580 --> 00:05:06.580
+Avantage : si le cas de l'espace en trop échoue,
+
+00:05:06.580 --> 00:05:08.960
+tu vois quand même le résultat des autres.
+
+00:05:08.960 --> 00:05:12.080
+Avec une boucle placée à l'intérieur d'un seul test,
+
+00:05:12.080 --> 00:05:13.901
+le premier échec arrêterait tout.
+
+00:05:14.901 --> 00:05:17.880
+Le pire test n'est pas le test rouge.
+
+00:05:17.880 --> 00:05:20.100
+C'est celui qui est vert sans rien prouver.
+
+00:05:20.100 --> 00:05:23.280
+En voici deux, que nous avons exécutés sur un panier vide,
+
+00:05:23.280 --> 00:05:25.420
+où le mot Total n'existe pas.
+
+00:05:26.020 --> 00:05:30.160
+Le premier est passé au vert, alors que le total est absent.
+
+00:05:30.160 --> 00:05:33.120
+La réponse est faux, mais faux est une valeur définie,
+
+00:05:33.120 --> 00:05:35.394
+donc la vérification est toujours vraie.
+
+00:05:35.994 --> 00:05:38.360
+Dans le second, il manque le mot await.
+
+00:05:38.360 --> 00:05:40.440
+Le test n'attend pas la vérification.
+
+00:05:40.440 --> 00:05:43.940
+Dans notre essai, il a échoué avec la mention test ended.
+
+00:05:43.940 --> 00:05:46.960
+Placé ailleurs, il pourrait se comporter autrement.
+
+00:05:46.960 --> 00:05:49.940
+Un test dont le résultat dépend du hasard ne vaut rien.
+
+00:05:49.940 --> 00:05:53.600
+Il existe une règle ESLint, nommée no floating promises,
+
+00:05:53.600 --> 00:05:54.858
+qui repère cet oubli.
+
+00:05:55.858 --> 00:05:59.260
+Normalement, un test s'arrête à la première erreur.
+
+00:05:59.260 --> 00:06:03.880
+Mais parfois, tu veux contrôler dix champs d'un récapitulatif et connaître toutes les
+
+00:06:03.880 --> 00:06:05.034
+erreurs en une fois.
+
+00:06:05.634 --> 00:06:08.000
+C'est le rôle de expect point soft.
+
+00:06:08.000 --> 00:06:10.880
+L'erreur est notée, et le test continue.
+
+00:06:10.880 --> 00:06:14.687
+Ici, nous avons mis exprès deux valeurs fausses sur la carte de l'écran.
+
+00:06:15.287 --> 00:06:20.020
+Le rapport montre les deux erreurs, avec à chaque fois la valeur attendue et la valeur
+
+00:06:20.020 --> 00:06:23.280
+reçue. Et le test finit bien en échec.
+
+00:06:23.280 --> 00:06:27.440
+Attention à la durée : chaque vérification a insisté cinq secondes,
+
+00:06:27.440 --> 00:06:29.700
+donc le test en a pris plus de dix.
+
+00:06:30.300 --> 00:06:33.340
+Garde cette forme pour des contrôles indépendants.
+
+00:06:33.340 --> 00:06:36.340
+Si la première erreur rend la suite absurde,
+
+00:06:36.340 --> 00:06:38.820
+par exemple une page qui ne s'ouvre pas,
+
+00:06:38.820 --> 00:06:40.992
+une assertion normale est préférable.
+
+00:06:41.992 --> 00:06:45.572
+Un mot sur les délais, car ils expliquent beaucoup de messages d'erreur.
+
+00:06:46.171 --> 00:06:48.480
+Un test entier a trente secondes.
+
+00:06:48.480 --> 00:06:50.350
+Une assertion a cinq secondes.
+
+00:06:50.950 --> 00:06:53.300
+Une action n'a pas de limite à elle.
+
+00:06:53.300 --> 00:06:56.040
+Elle peut donc attendre jusqu'à la fin du test.
+
+00:06:56.040 --> 00:06:58.900
+Beaucoup d'équipes fixent une limite de dix secondes,
+
+00:06:58.900 --> 00:07:00.800
+pour obtenir un message plus précis.
+
+00:07:00.800 --> 00:07:05.156
+Et si un test est trop lent, cherche la cause avant d'augmenter le délai.
+
+00:07:06.156 --> 00:07:09.060
+Parfois, tu veux attendre une réponse du serveur,
+
+00:07:09.060 --> 00:07:11.640
+un nouvel onglet ou un téléchargement.
+
+00:07:11.640 --> 00:07:13.896
+L'ordre des lignes est alors capital.
+
+00:07:14.496 --> 00:07:16.644
+On commence par écouter. Et cette fois,
+
+00:07:16.644 --> 00:07:18.523
+c'est voulu, il n'y a pas de await.
+
+00:07:19.123 --> 00:07:20.381
+Ensuite, on clique.
+
+00:07:20.981 --> 00:07:23.761
+Enfin, on attend la réponse et on la vérifie.
+
+00:07:23.761 --> 00:07:26.179
+Quatre cent un veut dire : non autorisé.
+
+00:07:26.779 --> 00:07:31.800
+Si tu écris l'attente après le clic, la réponse peut arriver avant que tu écoutes.
+
+00:07:31.800 --> 00:07:34.380
+Le test se bloque alors une fois de temps en temps,
+
+00:07:34.380 --> 00:07:36.560
+et tu cherches longtemps pourquoi.
+
+00:07:36.560 --> 00:07:39.117
+C'est comme brancher un répondeur après l'appel.
+
+00:07:40.117 --> 00:07:44.043
+Pour ne plus jamais hésiter, voici la carte complète des attentes.
+
+00:07:44.643 --> 00:07:46.460
+Tu attends qu'un bouton soit prêt ?
+
+00:07:46.460 --> 00:07:48.186
+Ne fais rien, c'est automatique.
+
+00:07:48.786 --> 00:07:50.820
+Tu attends un résultat à l'écran ?
+
+00:07:50.820 --> 00:07:52.777
+Une assertion avec await expect.
+
+00:07:53.377 --> 00:07:56.020
+Tu attends une réponse ou un nouvel onglet ?
+
+00:07:56.020 --> 00:07:57.613
+Prépare l'attente avant l'action.
+
+00:07:58.213 --> 00:08:02.249
+Et pour une donnée hors de la page, comme un statut lu dans une API,
+
+00:08:02.249 --> 00:08:05.380
+expect point poll répète la lecture pour toi.
+
+00:08:05.380 --> 00:08:08.332
+Tu remarques qu'il n'y a aucune pause fixe dans ce schéma.
+
+00:08:09.332 --> 00:08:12.340
+Un collègue te confie ce test de recherche.
+
+00:08:12.340 --> 00:08:14.700
+Il ouvre la page, tape quatre lettres,
+
+00:08:14.700 --> 00:08:17.240
+attend trois secondes, puis compte les produits.
+
+00:08:17.240 --> 00:08:20.065
+Il est lent, et il échoue quand le serveur est chargé.
+
+00:08:20.665 --> 00:08:25.540
+Réécris-le. Un indice : au début, il faut aussi être sûr que les quatre produits sont
+
+00:08:25.540 --> 00:08:27.948
+arrivés. Mets la vidéo en pause.
+
+00:08:32.948 --> 00:08:35.460
+D'abord, on attend les quatre produits.
+
+00:08:35.460 --> 00:08:40.420
+Sans cette ligne, un test qui cherche un produit absent pourrait être vert pour une mauvaise
+
+00:08:40.420 --> 00:08:42.846
+raison : la liste n'était pas encore là.
+
+00:08:43.446 --> 00:08:45.351
+Ensuite, on tape la recherche.
+
+00:08:45.951 --> 00:08:49.002
+Enfin, un seul produit reste, et c'est bien le clavier.
+
+00:08:49.002 --> 00:08:52.460
+Compter ne suffit pas : il pourrait rester un seul produit,
+
+00:08:52.460 --> 00:08:53.143
+mais le mauvais.
+
+00:08:54.143 --> 00:08:58.620
+Une question rapide. Quelle ligne attend vraiment que le compteur affiche un ?
+
+00:08:58.620 --> 00:09:02.440
+Celle qui lit le texte puis compare, celle qui attend deux secondes,
+
+00:09:02.440 --> 00:09:04.663
+ou celle qui met await devant expect ?
+
+00:09:05.263 --> 00:09:07.196
+Regarde la place du mot await.
+
+00:09:13.796 --> 00:09:18.140
+La réponse est la C. Elle relit le compteur jusqu'à la bonne valeur.
+
+00:09:18.140 --> 00:09:21.700
+La A lit une seule fois. La B attend toujours deux secondes,
+
+00:09:21.700 --> 00:09:24.730
+même quand tout est prêt, et elle ne vérifie rien du tout.
+
+00:09:25.730 --> 00:09:28.260
+Quatre réflexes à garder pour toute la suite.
+
+00:09:28.860 --> 00:09:30.620
+Playwright attend avant de cliquer.
+
+00:09:30.620 --> 00:09:33.476
+À toi de vérifier ce que le clic a produit.
+
+00:09:34.076 --> 00:09:37.642
+Mets await devant expect pour que la vérification réessaie.
+
+00:09:38.242 --> 00:09:40.973
+Pour un événement, prépare l'attente avant l'action.
+
+00:09:41.573 --> 00:09:45.960
+Et fais échouer chaque test une fois, pour être sûr qu'il sait dire non.
+
+00:09:45.960 --> 00:09:48.620
+Dans le prochain module, nous allons ranger tout ce code,
+
+00:09:48.620 --> 00:09:51.790
+avec les fixtures et les objets de page.

@@ -1,0 +1,559 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.440
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.440 --> 00:00:08.200
+Dans une vraie application, presque tout se passe après la connexion.
+
+00:00:08.200 --> 00:00:11.100
+Si chaque test remplit le formulaire de connexion,
+
+00:00:11.100 --> 00:00:15.347
+ta suite devient lente, et une seule panne de cet écran met tout au rouge.
+
+00:00:15.947 --> 00:00:19.440
+Dans ce module, on se connecte une seule fois par rôle.
+
+00:00:19.440 --> 00:00:22.620
+Ensuite, on répond à une question très sérieuse :
+
+00:00:22.620 --> 00:00:25.498
+est-ce qu'un simple client peut entrer dans l'administration ?
+
+00:00:26.498 --> 00:00:28.670
+À gauche, la méthode naïve.
+
+00:00:28.670 --> 00:00:32.630
+Avec deux cents tests, on remplit deux cents fois le même formulaire.
+
+00:00:32.630 --> 00:00:35.746
+Le temps s'additionne. Et si le formulaire tombe en panne,
+
+00:00:35.746 --> 00:00:38.456
+deux cents tests échouent pour la même raison.
+
+00:00:39.056 --> 00:00:41.070
+À droite, la bonne méthode.
+
+00:00:41.070 --> 00:00:43.690
+On se connecte une fois, on enregistre la session,
+
+00:00:43.690 --> 00:00:45.870
+et on la prête à tous les tests.
+
+00:00:45.870 --> 00:00:50.850
+Bien sûr, on garde un ou deux tests qui vérifient l'écran de connexion lui-même.
+
+00:00:50.850 --> 00:00:53.930
+On ne supprime pas ce contrôle, on évite de le répéter.
+
+00:00:54.930 --> 00:00:57.360
+Comment un site sait-il que tu es connecté ?
+
+00:00:57.360 --> 00:01:00.040
+Le plus souvent, grâce à un cookie.
+
+00:01:00.040 --> 00:01:02.096
+Le navigateur le renvoie à chaque visite,
+
+00:01:02.096 --> 00:01:05.009
+comme on montre un badge à l'entrée d'un bâtiment.
+
+00:01:05.609 --> 00:01:08.760
+Playwright sait copier ces cookies, et le stockage local,
+
+00:01:08.760 --> 00:01:12.240
+dans un fichier. On appelle cela le storage state,
+
+00:01:12.240 --> 00:01:16.960
+l'état du stockage. Plus tard, il ouvre un nouveau contexte avec ce fichier.
+
+00:01:16.960 --> 00:01:19.683
+Le site voit le badge, et la porte s'ouvre.
+
+00:01:20.683 --> 00:01:23.063
+Voici le déroulement complet, dans l'ordre.
+
+00:01:23.663 --> 00:01:29.420
+Avant les tests, le projet setup ouvre la page de connexion et entre avec un compte d'essai.
+
+00:01:29.420 --> 00:01:32.097
+L'application répond avec un cookie de session.
+
+00:01:32.697 --> 00:01:35.400
+Setup enregistre ce cookie dans un fichier.
+
+00:01:35.400 --> 00:01:36.630
+Son travail est fini.
+
+00:01:37.230 --> 00:01:42.160
+Ensuite, chaque test lit ce fichier et ouvre directement la page des commandes.
+
+00:01:42.160 --> 00:01:44.338
+Chaque test garde un contexte neuf.
+
+00:01:44.338 --> 00:01:49.178
+Ils ne partagent pas le navigateur, ils partagent seulement une copie du badge.
+
+00:01:50.178 --> 00:01:54.000
+Pour ce module, la Boutique TP possède un espace client.
+
+00:01:54.000 --> 00:01:57.010
+Il a deux comptes : un client et un administrateur.
+
+00:01:57.610 --> 00:01:59.698
+Deux champs avec des étiquettes claires.
+
+00:02:00.298 --> 00:02:02.180
+Et un bouton nommé Entrer.
+
+00:02:02.180 --> 00:02:04.760
+Tu connais déjà tous les locators nécessaires.
+
+00:02:04.760 --> 00:02:06.320
+Seule la suite est nouvelle.
+
+00:02:07.320 --> 00:02:11.720
+Voici le cœur du fichier connexion point setup point ts.
+
+00:02:11.720 --> 00:02:14.040
+Setup est simplement le test de Playwright,
+
+00:02:14.040 --> 00:02:15.988
+renommé pour être plus clair.
+
+00:02:16.588 --> 00:02:18.840
+Une boucle crée une connexion par rôle :
+
+00:02:18.840 --> 00:02:20.217
+client, puis admin.
+
+00:02:20.817 --> 00:02:23.250
+On remplit le formulaire, comme d'habitude.
+
+00:02:23.850 --> 00:02:26.000
+Cette partie est la plus importante.
+
+00:02:26.000 --> 00:02:29.760
+Avant d'enregistrer, on attend la preuve que la connexion a réussi.
+
+00:02:29.760 --> 00:02:31.740
+Ici, le titre Mes commandes.
+
+00:02:31.740 --> 00:02:34.600
+Si tu l'oublies, tu risques d'enregistrer un fichier vide,
+
+00:02:34.600 --> 00:02:36.780
+juste avant l'arrivée du cookie.
+
+00:02:36.780 --> 00:02:39.981
+Tous les tests suivants échoueraient, sans explication claire.
+
+00:02:40.581 --> 00:02:43.870
+Enfin, on écrit la session dans un fichier, un par rôle.
+
+00:02:44.870 --> 00:02:46.940
+Arrêtons-nous sur la sécurité.
+
+00:02:46.940 --> 00:02:49.703
+C'est un point que beaucoup d'équipes découvrent trop tard.
+
+00:02:50.303 --> 00:02:53.200
+Le fichier de session vaut un mot de passe.
+
+00:02:53.200 --> 00:02:56.953
+Celui qui le possède peut entrer, tant que la session est valable.
+
+00:02:57.553 --> 00:03:00.800
+Ajoute donc le dossier point auth au fichier git ignore,
+
+00:03:00.800 --> 00:03:03.228
+avant ta première connexion, pas après.
+
+00:03:03.828 --> 00:03:06.918
+Ne le joins pas non plus aux fichiers publiés par la CI.
+
+00:03:07.518 --> 00:03:10.260
+Et utilise des comptes créés pour les tests.
+
+00:03:10.260 --> 00:03:12.960
+Les mots de passe viennent de variables secrètes.
+
+00:03:12.960 --> 00:03:16.440
+Dans notre boutique d'essai, ils ont une valeur par défaut,
+
+00:03:16.440 --> 00:03:18.180
+car tout est faux et local.
+
+00:03:18.180 --> 00:03:20.469
+Ne fais pas cela avec une vraie application.
+
+00:03:21.469 --> 00:03:23.649
+On demande seulement le projet espace.
+
+00:03:24.249 --> 00:03:26.940
+Pourtant, Playwright lance d'abord le projet setup,
+
+00:03:26.940 --> 00:03:30.628
+grâce à la dépendance. Deux connexions, une par rôle.
+
+00:03:31.228 --> 00:03:34.202
+Ensuite, les tests de l'espace client démarrent.
+
+00:03:34.202 --> 00:03:36.940
+Regarde leur durée : moins d'une seconde.
+
+00:03:36.940 --> 00:03:38.632
+Aucun ne remplit le formulaire.
+
+00:03:39.232 --> 00:03:42.520
+Quinze réussites : deux préparations et treize tests.
+
+00:03:42.520 --> 00:03:45.020
+C'est la sortie réelle du projet du cours,
+
+00:03:45.020 --> 00:03:46.596
+un peu raccourcie pour l'écran.
+
+00:03:47.596 --> 00:03:50.740
+Passons aux droits. On teste toujours les deux côtés :
+
+00:03:50.740 --> 00:03:53.789
+celui qui doit entrer, et celui qui doit être refusé.
+
+00:03:54.389 --> 00:03:58.620
+D'abord, le client. Il essaie d'ouvrir l'adresse de l'administration.
+
+00:03:58.620 --> 00:04:01.540
+On vérifie deux choses : le code quatre cent trois,
+
+00:04:01.540 --> 00:04:04.459
+qui veut dire interdit, et le message affiché.
+
+00:04:05.059 --> 00:04:07.200
+Ensuite, l'administrateur.
+
+00:04:07.200 --> 00:04:10.180
+Test point use change la session pour ce groupe seulement.
+
+00:04:10.180 --> 00:04:11.147
+Une ligne suffit.
+
+00:04:11.747 --> 00:04:15.080
+Et lui voit bien la page. Sans ce second test,
+
+00:04:15.080 --> 00:04:18.527
+une page en panne pour tout le monde passerait pour une bonne protection.
+
+00:04:19.527 --> 00:04:21.940
+Voici la page que reçoit le client.
+
+00:04:21.940 --> 00:04:26.257
+Un titre simple, Accès réservé, et aucune donnée de l'administration.
+
+00:04:26.857 --> 00:04:29.960
+Quand tu testes un refus, regarde aussi ce qui fuit.
+
+00:04:29.960 --> 00:04:34.780
+Un message trop bavard peut donner des informations utiles à un attaquant.
+
+00:04:34.780 --> 00:04:37.680
+Et cacher un lien dans le menu ne protège rien.
+
+00:04:37.680 --> 00:04:40.320
+La protection doit être faite par le serveur,
+
+00:04:40.320 --> 00:04:42.606
+car n'importe qui peut taper une adresse.
+
+00:04:43.606 --> 00:04:47.749
+Il reste un troisième profil : la personne qui n'est pas connectée du tout.
+
+00:04:48.349 --> 00:04:50.240
+On lui donne une session vide.
+
+00:04:50.240 --> 00:04:53.240
+Sans cette ligne, il hériterait de la session du client,
+
+00:04:53.240 --> 00:04:54.567
+et le test serait faux.
+
+00:04:55.167 --> 00:04:59.212
+Dans le navigateur, il doit être renvoyé vers la page de connexion.
+
+00:04:59.812 --> 00:05:01.900
+Et on vérifie aussi l'API.
+
+00:05:01.900 --> 00:05:05.120
+C'est essentiel. Une page peut être bien protégée,
+
+00:05:05.120 --> 00:05:07.239
+alors que l'API derrière donne toutes les données.
+
+00:05:07.239 --> 00:05:10.232
+Quatre cent un signifie : je ne sais pas qui tu es.
+
+00:05:10.232 --> 00:05:13.120
+Quatre cent trois signifie : je sais qui tu es,
+
+00:05:13.120 --> 00:05:14.377
+et tu n'as pas le droit.
+
+00:05:15.377 --> 00:05:18.760
+Avant d'écrire ces tests, dessine toujours ce tableau.
+
+00:05:18.760 --> 00:05:20.580
+On l'appelle une matrice des droits.
+
+00:05:20.580 --> 00:05:23.109
+Les pages d'un côté, les rôles de l'autre.
+
+00:05:23.709 --> 00:05:26.684
+Les commandes sont ouvertes à toute personne connectée.
+
+00:05:27.284 --> 00:05:30.340
+L'administration a trois réponses différentes.
+
+00:05:30.340 --> 00:05:32.838
+C'est la ligne la plus intéressante à tester.
+
+00:05:33.438 --> 00:05:36.615
+Et l'API doit suivre les mêmes règles que les pages.
+
+00:05:36.615 --> 00:05:40.060
+Fais valider ce tableau par le responsable du produit.
+
+00:05:40.060 --> 00:05:43.988
+Une case vide est souvent une règle que personne n'a encore décidée.
+
+00:05:44.988 --> 00:05:47.860
+Parfois, deux personnes doivent agir ensemble.
+
+00:05:47.860 --> 00:05:49.873
+Un client écrit, le support répond.
+
+00:05:50.473 --> 00:05:54.020
+On demande alors le navigateur, et on ouvre deux contextes,
+
+00:05:54.020 --> 00:05:55.710
+chacun avec sa session.
+
+00:05:56.310 --> 00:05:58.300
+Puis une page dans chacun.
+
+00:05:58.300 --> 00:06:00.980
+Les deux utilisateurs sont connectés en même temps,
+
+00:06:00.980 --> 00:06:02.423
+dans un seul test.
+
+00:06:03.023 --> 00:06:05.960
+Et comme nous avons créé ces contextes nous-mêmes,
+
+00:06:05.960 --> 00:06:10.740
+nous devons les fermer. Le bloc finally s'exécute même après un échec.
+
+00:06:10.740 --> 00:06:13.580
+Pour la fixture page, Playwright s'en occupe.
+
+00:06:13.580 --> 00:06:14.643
+Ici, c'est à nous.
+
+00:06:15.643 --> 00:06:18.360
+Voici un défaut classique, et souvent grave.
+
+00:06:18.360 --> 00:06:22.400
+Un client est bien connecté, mais il change le numéro dans l'adresse,
+
+00:06:22.400 --> 00:06:24.943
+et il lit la commande d'une autre personne.
+
+00:06:25.543 --> 00:06:28.920
+Pour le tester, on crée une commande avec un autre compte.
+
+00:06:28.920 --> 00:06:33.589
+Ici, celui de l'administrateur, grâce à un second contexte d'API.
+
+00:06:34.189 --> 00:06:36.560
+Puis notre client essaie de la lire.
+
+00:06:36.560 --> 00:06:39.860
+Le serveur répond quatre cent quatre, introuvable.
+
+00:06:39.860 --> 00:06:43.933
+C'est un bon choix : il ne confirme même pas que cette commande existe.
+
+00:06:44.533 --> 00:06:47.680
+Enfin, on nettoie. Dans une banque ou une boutique,
+
+00:06:47.680 --> 00:06:51.195
+ce petit test vaut bien plus que dix vérifications de couleur.
+
+00:06:52.195 --> 00:06:55.540
+Ta propre application sera peut-être différente.
+
+00:06:55.540 --> 00:06:57.257
+Voici trois cas à connaître.
+
+00:06:57.857 --> 00:07:01.928
+Certaines applications rangent leur jeton dans le session storage.
+
+00:07:01.928 --> 00:07:04.580
+Playwright ne le copie pas dans le fichier.
+
+00:07:04.580 --> 00:07:08.916
+Il faut alors le remettre soi-même, avec un script lancé avant la page.
+
+00:07:09.516 --> 00:07:14.980
+Pour un code reçu sur le téléphone, demande à l'équipe un moyen officiel de test,
+
+00:07:14.980 --> 00:07:17.500
+par exemple un code fixe en recette.
+
+00:07:17.500 --> 00:07:19.915
+Ne cherche pas à contourner la sécurité.
+
+00:07:20.515 --> 00:07:25.120
+Et si la session expire trop tôt, demande une durée plus longue en recette,
+
+00:07:25.120 --> 00:07:26.936
+ou recrée la session plus souvent.
+
+00:07:27.936 --> 00:07:31.909
+Provoquons une panne : nous avons mis un mauvais mot de passe pour le client.
+
+00:07:32.509 --> 00:07:36.438
+La préparation échoue. Le titre Mes commandes n'est jamais apparu.
+
+00:07:36.438 --> 00:07:40.015
+L'erreur est au bon endroit, et elle est facile à comprendre.
+
+00:07:40.615 --> 00:07:43.395
+Et regarde cette ligne : thirteen did not run,
+
+00:07:43.395 --> 00:07:45.780
+treize tests n'ont pas été lancés.
+
+00:07:45.780 --> 00:07:47.780
+Ils ne sont ni verts, ni rouges.
+
+00:07:47.780 --> 00:07:52.040
+Si tu lis un rapport trop vite, tu peux croire qu'un seul test a un problème.
+
+00:07:52.040 --> 00:07:55.163
+En réalité, tout l'espace client n'a pas été vérifié.
+
+00:07:56.163 --> 00:08:00.651
+Une dernière décision. Peut-on partager le même compte entre tous les tests ?
+
+00:08:01.251 --> 00:08:05.100
+Si les tests lisent seulement, ou s'ils créent des données bien séparées,
+
+00:08:05.100 --> 00:08:09.176
+oui. C'est notre cas : chaque test cherche sa commande par son numéro.
+
+00:08:09.776 --> 00:08:13.160
+Mais si un test change la langue ou l'adresse du compte,
+
+00:08:13.160 --> 00:08:16.708
+il gêne les autres. Il faut alors un compte par worker.
+
+00:08:16.708 --> 00:08:19.900
+Playwright donne à chacun un numéro, parallel index,
+
+00:08:19.900 --> 00:08:21.738
+qui sert à choisir le compte.
+
+00:08:22.738 --> 00:08:25.700
+Cas d'école. On ajoute un rôle finance.
+
+00:08:25.700 --> 00:08:28.180
+Il doit pouvoir ouvrir la page des remboursements,
+
+00:08:28.180 --> 00:08:32.853
+comme l'administrateur. Le client et le visiteur doivent être refusés.
+
+00:08:33.453 --> 00:08:36.460
+Dessine la matrice, puis écris la liste de tes tests,
+
+00:08:36.460 --> 00:08:38.800
+avec leur niveau : page ou API.
+
+00:08:38.800 --> 00:08:40.338
+Mets la vidéo en pause.
+
+00:08:45.338 --> 00:08:47.068
+Voici une réponse solide.
+
+00:08:47.668 --> 00:08:50.570
+Quatre rôles existent maintenant : visiteur,
+
+00:08:50.570 --> 00:08:53.080
+client, finance et administrateur.
+
+00:08:53.080 --> 00:08:57.146
+On écrit donc quatre tests de page, deux autorisés et deux refusés.
+
+00:08:57.746 --> 00:09:01.659
+Et quatre tests de l'API, car c'est elle qui protège vraiment l'argent.
+
+00:09:02.260 --> 00:09:04.500
+Une liste de données suffit : le rôle,
+
+00:09:04.500 --> 00:09:07.782
+et le code attendu. Le corps du test ne change pas.
+
+00:09:08.382 --> 00:09:11.920
+Dans le fichier setup, on ajoute un compte finance.
+
+00:09:11.920 --> 00:09:15.000
+Tu vois l'intérêt de la structure : un nouveau rôle,
+
+00:09:15.000 --> 00:09:17.290
+c'est quelques lignes, pas un nouveau chantier.
+
+00:09:18.290 --> 00:09:21.740
+Dernière question. Où garder le fichier client point json,
+
+00:09:21.740 --> 00:09:25.040
+qui contient la session ? Dans Git pour toute l'équipe,
+
+00:09:25.040 --> 00:09:27.280
+hors de Git et recréé à chaque exécution,
+
+00:09:27.280 --> 00:09:28.676
+ou dans le rapport ?
+
+00:09:29.276 --> 00:09:31.661
+Pense à ce que ce fichier permet de faire.
+
+00:09:38.261 --> 00:09:41.420
+La réponse est la B. Ce fichier ouvre un compte,
+
+00:09:41.420 --> 00:09:45.020
+donc il reste privé. De plus, une session expire :
+
+00:09:45.020 --> 00:09:50.232
+même sans parler de sécurité, un fichier enregistré dans Git finirait par ne plus fonctionner.
+
+00:09:51.232 --> 00:09:52.116
+Résumons.
+
+00:09:52.716 --> 00:09:56.670
+Le projet setup se connecte, et les tests profitent de la session.
+
+00:09:57.270 --> 00:10:01.433
+On attend toujours un signe visible de réussite avant d'écrire le fichier.
+
+00:10:02.033 --> 00:10:05.960
+Et un droit se teste des deux côtés, à l'écran et sur l'API.
+
+00:10:05.960 --> 00:10:10.080
+Justement, le prochain module est consacré à l'API et au réseau.
+
+00:10:10.080 --> 00:10:12.700
+On y apprendra à provoquer une panne du serveur,
+
+00:10:12.700 --> 00:10:14.185
+sans toucher au serveur.

@@ -1,0 +1,568 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.440
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.440 --> 00:00:07.620
+Jusqu'ici, nous avons surtout testé ce qui se voit.
+
+00:00:07.620 --> 00:00:11.300
+Mais derrière chaque écran, il y a des échanges avec un serveur,
+
+00:00:11.300 --> 00:00:13.364
+et c'est là que se cachent beaucoup de défauts.
+
+00:00:13.964 --> 00:00:16.960
+Ce module contient deux idées différentes.
+
+00:00:16.960 --> 00:00:20.560
+D'abord, appeler l'API directement, sans navigateur.
+
+00:00:20.560 --> 00:00:23.240
+Ensuite, intercepter les échanges de la page,
+
+00:00:23.240 --> 00:00:25.666
+pour simuler une panne ou une lenteur.
+
+00:00:26.666 --> 00:00:29.260
+Premier geste : ton test parle au serveur.
+
+00:00:29.260 --> 00:00:32.260
+Il envoie une demande et contrôle la réponse.
+
+00:00:32.260 --> 00:00:34.300
+L'écran n'existe pas dans ce test.
+
+00:00:34.300 --> 00:00:35.678
+C'est rapide et précis.
+
+00:00:36.279 --> 00:00:40.300
+Second geste : ton test se place entre la page et le serveur.
+
+00:00:40.300 --> 00:00:43.660
+Il attrape la demande et fabrique lui-même la réponse.
+
+00:00:43.660 --> 00:00:45.460
+Là, c'est l'écran que l'on teste.
+
+00:00:45.460 --> 00:00:49.400
+Avec le premier geste, tu prouves que le serveur respecte la règle.
+
+00:00:49.400 --> 00:00:52.673
+Avec le second, tu prouves que l'application réagit bien.
+
+00:00:53.673 --> 00:00:56.500
+Chaque réponse du serveur porte un code.
+
+00:00:56.500 --> 00:00:59.937
+Pas besoin de tous les connaître, sept suffisent pour commencer.
+
+00:01:00.537 --> 00:01:03.125
+Ceux qui commencent par deux sont des réussites.
+
+00:01:03.125 --> 00:01:06.294
+Deux cents pour une lecture, deux cent un pour une création.
+
+00:01:06.894 --> 00:01:11.040
+Ceux qui commencent par quatre signalent un problème dans la demande.
+
+00:01:11.040 --> 00:01:14.160
+Elle est illisible, la personne n'est pas connectée,
+
+00:01:14.160 --> 00:01:17.489
+elle n'a pas le droit, ou la donnée ne respecte pas une règle.
+
+00:01:18.089 --> 00:01:22.020
+Ceux qui commencent par cinq signalent un problème du serveur.
+
+00:01:22.020 --> 00:01:25.320
+Une donnée invalide doit donner un code quatre cents quelque chose.
+
+00:01:25.320 --> 00:01:28.542
+Si tu obtiens cinq cents, tu as trouvé un défaut.
+
+00:01:29.542 --> 00:01:33.240
+Ce test demande la fixture request au lieu de page.
+
+00:01:33.240 --> 00:01:34.977
+Aucun navigateur ne s'ouvre.
+
+00:01:35.577 --> 00:01:37.120
+On envoie une demande de lecture.
+
+00:01:37.120 --> 00:01:38.597
+En anglais, get.
+
+00:01:39.197 --> 00:01:44.680
+Puis on vérifie le code. Attention, Playwright ne fait pas échouer le test tout seul
+
+00:01:44.680 --> 00:01:47.440
+si le serveur répond quatre cents ou cinq cents.
+
+00:01:47.440 --> 00:01:49.327
+C'est ton assertion qui décide.
+
+00:01:49.927 --> 00:01:54.820
+On lit le contenu, au format JSON, un format de texte pour échanger des données.
+
+00:01:54.820 --> 00:01:57.094
+Il doit y avoir quatre produits.
+
+00:01:57.694 --> 00:02:01.060
+To match object vérifie seulement les champs cités.
+
+00:02:01.060 --> 00:02:04.476
+Si l'équipe ajoute un champ, le test ne casse pas.
+
+00:02:04.476 --> 00:02:06.847
+To equal, lui, exige l'objet entier.
+
+00:02:07.447 --> 00:02:10.400
+Tu remarques qu'il n'y a pas de await devant expect.
+
+00:02:10.400 --> 00:02:13.760
+C'est normal ici : la réponse est déjà arrivée,
+
+00:02:13.760 --> 00:02:14.828
+elle ne changera plus.
+
+00:02:15.828 --> 00:02:18.760
+Une question revient souvent : quand j'appelle l'API,
+
+00:02:18.760 --> 00:02:20.080
+est-ce que je suis connecté ?
+
+00:02:20.680 --> 00:02:25.400
+La fixture request démarre avec la session indiquée dans la configuration,
+
+00:02:25.400 --> 00:02:27.936
+puis elle vit sa vie, à côté de la page.
+
+00:02:28.536 --> 00:02:31.980
+Page point request, lui, partage les cookies de la page,
+
+00:02:31.980 --> 00:02:35.180
+dans les deux sens. Si tu te connectes à l'écran,
+
+00:02:35.180 --> 00:02:36.848
+tes appels sont connectés aussi.
+
+00:02:37.448 --> 00:02:40.020
+Et pour agir au nom d'une autre personne,
+
+00:02:40.020 --> 00:02:43.420
+on crée un nouveau contexte, comme dans le module précédent.
+
+00:02:44.420 --> 00:02:47.963
+Un bon test d'API suit souvent la vie complète d'une donnée.
+
+00:02:48.563 --> 00:02:51.880
+On crée une commande. Le serveur doit répondre deux cent un,
+
+00:02:51.880 --> 00:02:53.452
+puis donner un numéro.
+
+00:02:54.052 --> 00:02:58.920
+On la relit. C'est important : une réponse positive à la création ne prouve pas que la
+
+00:02:58.920 --> 00:03:01.243
+commande est vraiment enregistrée.
+
+00:03:01.243 --> 00:03:03.836
+To be OK accepte tous les codes de réussite.
+
+00:03:04.436 --> 00:03:07.020
+On la supprime. Deux cent quatre veut dire :
+
+00:03:07.020 --> 00:03:09.355
+c'est fait, et je n'ai rien à te renvoyer.
+
+00:03:09.955 --> 00:03:12.520
+Et on vérifie qu'elle a bien disparu.
+
+00:03:12.520 --> 00:03:15.020
+Combien de suppressions, dans de vraies applications,
+
+00:03:15.020 --> 00:03:17.260
+répondent oui sans rien supprimer ?
+
+00:03:17.260 --> 00:03:19.876
+Ce dernier contrôle est celui que l'on oublie.
+
+00:03:20.876 --> 00:03:24.300
+L'API est l'endroit idéal pour vérifier une règle.
+
+00:03:24.300 --> 00:03:27.004
+Ici, on peut commander de un à dix articles.
+
+00:03:27.604 --> 00:03:30.780
+On teste autour des deux limites : zéro et un,
+
+00:03:30.780 --> 00:03:34.400
+puis dix et onze. C'est la technique des valeurs limites.
+
+00:03:34.400 --> 00:03:38.080
+Les défauts aiment les bords, par exemple quand quelqu'un écrit plus grand que,
+
+00:03:38.080 --> 00:03:40.080
+au lieu de plus grand ou égal.
+
+00:03:40.680 --> 00:03:43.220
+Une boucle crée quatre tests indépendants.
+
+00:03:43.220 --> 00:03:46.880
+Dans le vrai projet, on supprime aussi la commande créée,
+
+00:03:46.880 --> 00:03:48.807
+comme on l'a appris avec les fixtures.
+
+00:03:49.407 --> 00:03:54.580
+Dans notre exécution, ces quatre tests ont pris environ trente millisecondes chacun.
+
+00:03:54.580 --> 00:03:58.240
+À l'écran, le même contrôle aurait demandé plusieurs secondes.
+
+00:03:59.240 --> 00:04:02.620
+Passons au second geste. Le serveur marche bien.
+
+00:04:02.620 --> 00:04:05.700
+Comment vérifier ce que voit le client pendant une panne ?
+
+00:04:05.700 --> 00:04:08.390
+On ne va pas éteindre le serveur de toute l'équipe.
+
+00:04:08.990 --> 00:04:13.720
+Le test pose d'abord une règle : si la page demande la liste des produits,
+
+00:04:13.720 --> 00:04:14.728
+c'est moi qui réponds.
+
+00:04:15.328 --> 00:04:17.420
+Ensuite, il ouvre la page.
+
+00:04:17.420 --> 00:04:19.580
+Elle envoie sa demande, comme d'habitude,
+
+00:04:19.580 --> 00:04:21.380
+mais c'est le test qui l'attrape.
+
+00:04:21.380 --> 00:04:23.139
+Il renvoie une erreur cinq cents.
+
+00:04:23.739 --> 00:04:25.620
+Le vrai serveur ne reçoit rien.
+
+00:04:25.620 --> 00:04:28.880
+Et la page, elle, ne voit pas la différence.
+
+00:04:28.880 --> 00:04:31.247
+On peut alors vérifier le message affiché.
+
+00:04:32.247 --> 00:04:34.045
+Voici le code de ce scénario.
+
+00:04:34.645 --> 00:04:37.320
+Page point route prend un modèle d'adresse.
+
+00:04:37.320 --> 00:04:40.198
+Les deux étoiles veulent dire : n'importe quel début.
+
+00:04:40.798 --> 00:04:42.600
+Fulfill fabrique la réponse.
+
+00:04:42.600 --> 00:04:45.326
+Ici, le code cinq cents et un petit contenu.
+
+00:04:45.926 --> 00:04:47.345
+Puis on ouvre la page.
+
+00:04:47.945 --> 00:04:51.020
+Et on vérifie que le client reçoit un message clair,
+
+00:04:51.020 --> 00:04:55.140
+et pas une page blanche. C'est un test très rentable :
+
+00:04:55.140 --> 00:04:57.660
+ces écrans d'erreur sont rarement vérifiés à la main,
+
+00:04:57.660 --> 00:05:00.022
+et ils apparaissent toujours au pire moment.
+
+00:05:01.022 --> 00:05:04.020
+Voici l'erreur que tout le monde fait au moins une fois.
+
+00:05:04.020 --> 00:05:05.336
+Nous l'avons reproduite.
+
+00:05:05.936 --> 00:05:09.080
+Le message d'erreur attendu n'apparaît jamais.
+
+00:05:09.080 --> 00:05:11.566
+On pourrait croire que l'application est en faute.
+
+00:05:12.166 --> 00:05:14.440
+Mais regarde l'ordre des lignes.
+
+00:05:14.440 --> 00:05:18.420
+La page est ouverte d'abord, et la règle est posée ensuite.
+
+00:05:18.420 --> 00:05:22.240
+La demande était déjà partie, et le vrai serveur a répondu.
+
+00:05:22.240 --> 00:05:25.275
+Retiens la règle : on installe le filet avant le saut.
+
+00:05:26.275 --> 00:05:29.462
+Quand une demande est attrapée, tu as quatre possibilités.
+
+00:05:30.062 --> 00:05:32.460
+Fulfill répond à la place du serveur.
+
+00:05:32.460 --> 00:05:33.864
+C'est la plus utilisée.
+
+00:05:34.464 --> 00:05:38.520
+Abort coupe la connexion, comme un téléphone dans un tunnel.
+
+00:05:38.520 --> 00:05:40.780
+Ce n'est pas pareil qu'une erreur cinq cents :
+
+00:05:40.780 --> 00:05:44.040
+dans un cas, le serveur répond mal, et dans l'autre,
+
+00:05:44.040 --> 00:05:47.150
+il ne répond pas du tout. L'application doit gérer les deux.
+
+00:05:47.750 --> 00:05:50.780
+Fetch appelle le vrai serveur, puis te donne sa réponse,
+
+00:05:50.780 --> 00:05:52.195
+pour que tu la modifies.
+
+00:05:52.795 --> 00:05:55.400
+Et continue laisse partir la demande normalement,
+
+00:05:55.400 --> 00:05:56.994
+au moment que tu choisis.
+
+00:05:57.994 --> 00:06:02.060
+Un cas très pratique. Tu veux voir l'écran avec un clavier épuisé,
+
+00:06:02.060 --> 00:06:04.034
+sans modifier la base de données.
+
+00:06:04.634 --> 00:06:06.683
+On demande la vraie liste au serveur.
+
+00:06:07.283 --> 00:06:11.281
+On change une seule valeur : le stock du premier produit passe à zéro.
+
+00:06:11.881 --> 00:06:14.359
+Et on renvoie cette liste modifiée à la page.
+
+00:06:14.959 --> 00:06:17.880
+Le bouton du clavier doit alors être désactivé.
+
+00:06:17.880 --> 00:06:21.100
+L'avantage sur une liste entièrement inventée :
+
+00:06:21.100 --> 00:06:24.880
+si le serveur ajoute un champ demain, ton test l'aura aussi.
+
+00:06:24.880 --> 00:06:27.400
+Nous avons exécuté ce code, il passe.
+
+00:06:28.400 --> 00:06:32.340
+Comment vérifier un message qui reste affiché moins d'une seconde ?
+
+00:06:32.340 --> 00:06:34.720
+Avec une pause, ce serait un pari.
+
+00:06:34.720 --> 00:06:36.443
+Avec une barrière, c'est sûr.
+
+00:06:37.043 --> 00:06:40.620
+On prépare un feu de circulation, rouge au départ.
+
+00:06:40.620 --> 00:06:43.054
+La fonction libérer le fait passer au vert.
+
+00:06:43.654 --> 00:06:46.669
+La règle retient la demande tant que le feu est rouge.
+
+00:06:47.269 --> 00:06:50.100
+On ouvre la page. La liste est bloquée,
+
+00:06:50.100 --> 00:06:53.220
+donc le message chargement est forcément visible.
+
+00:06:53.220 --> 00:06:54.847
+On a tout le temps de le vérifier.
+
+00:06:55.447 --> 00:06:58.300
+Puis on libère. Les quatre produits arrivent,
+
+00:06:58.300 --> 00:07:01.980
+et le message disparaît. Le test décide du moment,
+
+00:07:01.980 --> 00:07:06.425
+donc il est stable sur un ordinateur lent comme sur un ordinateur rapide.
+
+00:07:07.425 --> 00:07:11.884
+La simulation est puissante, et c'est justement pour cela qu'elle est dangereuse.
+
+00:07:12.484 --> 00:07:16.872
+Quand tu fabriques une réponse, tu écris ce que tu crois que le serveur renvoie.
+
+00:07:17.472 --> 00:07:20.260
+Si demain le serveur renomme le champ prix,
+
+00:07:20.260 --> 00:07:24.204
+tes tests simulés resteront verts, alors que la boutique sera cassée.
+
+00:07:24.804 --> 00:07:28.340
+Garde donc quelques parcours complets avec le vrai serveur.
+
+00:07:28.340 --> 00:07:30.156
+Se connecter, acheter, payer.
+
+00:07:30.757 --> 00:07:34.840
+Et ajoute des tests d'API qui vérifient la forme des réponses.
+
+00:07:34.840 --> 00:07:38.615
+Les deux ensemble donnent confiance, un seul des deux ne suffit pas.
+
+00:07:39.615 --> 00:07:42.440
+Voici comment je te propose de décider.
+
+00:07:42.440 --> 00:07:44.819
+Pose-toi une seule question : que veux-tu prouver ?
+
+00:07:45.419 --> 00:07:47.920
+Que le parcours d'achat marche de bout en bout ?
+
+00:07:47.920 --> 00:07:49.724
+Navigateur et vrai serveur.
+
+00:07:50.324 --> 00:07:54.536
+Qu'une règle est bien appliquée, comme la quantité maximale ? Test d'API.
+
+00:07:55.136 --> 00:07:59.360
+Que l'écran réagit bien à une panne, à une liste vide ou à une lenteur ?
+
+00:07:59.360 --> 00:08:02.600
+Réseau simulé. Et pour un service extérieur,
+
+00:08:02.600 --> 00:08:04.780
+comme une banque, on simule presque toujours,
+
+00:08:04.780 --> 00:08:07.686
+car on ne contrôle pas ses pannes, ni ses tarifs.
+
+00:08:08.686 --> 00:08:11.260
+Trois situations pour la page des produits.
+
+00:08:11.260 --> 00:08:14.040
+La liste est vide. Le serveur est indisponible,
+
+00:08:14.040 --> 00:08:16.060
+avec le code cinq cent trois.
+
+00:08:16.060 --> 00:08:17.745
+Et le réseau est coupé.
+
+00:08:18.345 --> 00:08:21.360
+Pour chaque situation, choisis la méthode de la route,
+
+00:08:21.360 --> 00:08:23.660
+puis dis ce que tu vérifies à l'écran.
+
+00:08:23.660 --> 00:08:25.151
+Mets la vidéo en pause.
+
+00:08:30.151 --> 00:08:32.100
+Voici l'essentiel des trois tests.
+
+00:08:32.100 --> 00:08:36.900
+Entre la route et la vérification, il y a bien sûr l'ouverture de la page,
+
+00:08:36.900 --> 00:08:38.240
+que je n'ai pas répétée.
+
+00:08:38.840 --> 00:08:41.380
+Pour la liste vide, on répond normalement,
+
+00:08:41.380 --> 00:08:43.400
+avec une liste sans élément.
+
+00:08:43.400 --> 00:08:46.997
+Ce n'est pas une erreur, donc il ne faut pas de message d'alerte.
+
+00:08:47.597 --> 00:08:51.793
+Pour le serveur indisponible, on répond avec le code cinq cent trois.
+
+00:08:52.393 --> 00:08:54.800
+Pour la coupure, on utilise abort.
+
+00:08:54.800 --> 00:08:58.500
+Dans la boutique, les deux dernières situations donnent le même message.
+
+00:08:58.500 --> 00:09:03.580
+Est-ce suffisant ? Dire vérifiez votre connexion serait plus utile au client.
+
+00:09:03.580 --> 00:09:06.137
+Voilà une bonne remarque à remonter à l'équipe.
+
+00:09:07.137 --> 00:09:11.340
+Dernière question. L'équipe renomme le champ prix sur le serveur.
+
+00:09:11.340 --> 00:09:15.420
+La boutique affiche des prix vides, mais tous tes tests simulés sont verts.
+
+00:09:15.420 --> 00:09:18.560
+Pourquoi ? Parce que Playwright garde les réponses en mémoire,
+
+00:09:18.560 --> 00:09:21.340
+parce que tes tests utilisent ta réponse inventée,
+
+00:09:21.340 --> 00:09:23.981
+ou parce que les tests d'API ont corrigé le champ ?
+
+00:09:24.581 --> 00:09:27.195
+Demande-toi d'où vient la liste dans ces tests.
+
+00:09:33.795 --> 00:09:38.280
+C'est la réponse B. Ta réponse inventée contient toujours l'ancien champ.
+
+00:09:38.280 --> 00:09:41.180
+La A est fausse, rien n'est gardé entre deux tests.
+
+00:09:41.180 --> 00:09:45.500
+Et la C est impossible, car un test d'API signale un problème,
+
+00:09:45.500 --> 00:09:46.681
+il ne le répare jamais.
+
+00:09:47.681 --> 00:09:49.213
+Quatre idées pour conclure.
+
+00:09:49.813 --> 00:09:53.780
+Appeler l'API et intercepter le réseau sont deux gestes différents,
+
+00:09:53.780 --> 00:09:55.114
+avec deux buts différents.
+
+00:09:55.714 --> 00:09:58.930
+La règle se pose toujours avant l'ouverture de la page.
+
+00:09:59.530 --> 00:10:03.447
+Pour un état très court, retiens la réponse au lieu de faire une pause.
+
+00:10:04.047 --> 00:10:07.140
+Et ne simule que ce qui est difficile à provoquer.
+
+00:10:07.140 --> 00:10:10.680
+Dans le prochain module, on regarde enfin l'apparence de la page,
+
+00:10:10.680 --> 00:10:13.923
+et on vérifie qu'elle reste utilisable par tous.

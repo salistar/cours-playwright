@@ -1,0 +1,547 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.320
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.320 --> 00:00:07.160
+Quand tu arrives dans une équipe qui utilise Playwright,
+
+00:00:07.160 --> 00:00:10.040
+ouvre d'abord un fichier : la configuration.
+
+00:00:10.040 --> 00:00:12.100
+En deux minutes, tu sais où sont les tests,
+
+00:00:12.100 --> 00:00:16.440
+dans quels navigateurs ils tournent, et ce qui est gardé après un échec.
+
+00:00:17.040 --> 00:00:19.680
+Dans ce module, on la lit ligne par ligne.
+
+00:00:19.680 --> 00:00:23.080
+Puis on apprend à lancer exactement les tests que l'on veut,
+
+00:00:23.080 --> 00:00:24.149
+ni plus, ni moins.
+
+00:00:25.149 --> 00:00:27.580
+Le fichier répond à cinq questions simples.
+
+00:00:28.180 --> 00:00:31.264
+Où chercher les tests, et combien en lancer en même temps.
+
+00:00:31.864 --> 00:00:34.500
+Quelles preuves garder quand un test échoue :
+
+00:00:34.500 --> 00:00:35.646
+image, vidéo, trace.
+
+00:00:36.246 --> 00:00:40.900
+Dans quels navigateurs les lancer, et quel site démarrer avant de commencer.
+
+00:00:40.900 --> 00:00:45.146
+Garde ces cinq questions en tête, et le fichier ne te fera plus peur.
+
+00:00:46.146 --> 00:00:49.500
+Voici le début de la configuration de notre projet.
+
+00:00:50.100 --> 00:00:52.980
+Le dossier des tests, puis fully parallel,
+
+00:00:52.980 --> 00:00:56.058
+qui autorise les tests d'un même fichier à tourner en même temps.
+
+00:00:56.658 --> 00:00:59.200
+Forbid only est une sécurité.
+
+00:00:59.200 --> 00:01:04.020
+Pendant ton travail, tu peux écrire test point only pour lancer un seul test.
+
+00:01:04.020 --> 00:01:07.360
+Si tu oublies de l'enlever, la CI refusera de démarrer.
+
+00:01:07.360 --> 00:01:10.898
+Sans cela, elle lancerait un seul test et afficherait du vert.
+
+00:01:11.498 --> 00:01:15.220
+Les relances et le nombre de workers changent selon l'endroit.
+
+00:01:15.220 --> 00:01:19.395
+Sur ton poste, aucune relance, pour voir les problèmes tout de suite.
+
+00:01:19.995 --> 00:01:22.500
+Enfin, deux rapports : une liste dans le terminal,
+
+00:01:22.500 --> 00:01:24.592
+et une page HTML.
+
+00:01:25.592 --> 00:01:28.780
+Tu as vu plusieurs fois process point env point CI.
+
+00:01:28.780 --> 00:01:33.602
+C'est une variable d'environnement, une valeur que la machine donne au programme.
+
+00:01:33.602 --> 00:01:37.726
+CI veut dire intégration continue, en anglais continuous integration.
+
+00:01:38.326 --> 00:01:41.240
+GitHub et GitLab la définissent pour toi.
+
+00:01:41.240 --> 00:01:45.580
+Un même fichier peut donc s'adapter : souple et rapide sur ton poste,
+
+00:01:45.580 --> 00:01:47.300
+plus prudent sur le serveur.
+
+00:01:47.300 --> 00:01:49.260
+Mais garde peu de différences.
+
+00:01:49.260 --> 00:01:53.510
+Plus les deux se ressemblent, plus il est facile de reproduire un échec chez toi.
+
+00:01:54.510 --> 00:01:57.437
+La partie use règle ce que les tests reçoivent.
+
+00:01:58.037 --> 00:02:02.240
+L'adresse de base. Un test écrit seulement la fin de l'adresse.
+
+00:02:02.240 --> 00:02:04.320
+Pour passer sur un autre environnement,
+
+00:02:04.320 --> 00:02:05.822
+on change une seule valeur.
+
+00:02:06.422 --> 00:02:09.540
+La langue du navigateur. Fixe-la toujours.
+
+00:02:09.540 --> 00:02:12.440
+Sinon, une date peut s'afficher à la française chez toi,
+
+00:02:12.440 --> 00:02:14.800
+et à l'américaine sur le serveur.
+
+00:02:14.800 --> 00:02:17.632
+Ton test échouerait sans que personne n'ait rien cassé.
+
+00:02:18.232 --> 00:02:21.560
+Et les preuves. En cas d'échec, on garde une image,
+
+00:02:21.560 --> 00:02:24.300
+la trace et la vidéo. En cas de réussite,
+
+00:02:24.300 --> 00:02:26.858
+on ne garde rien, pour économiser de la place.
+
+00:02:27.858 --> 00:02:32.120
+Un projet, c'est un groupe de tests lancés avec les mêmes réglages.
+
+00:02:32.120 --> 00:02:35.209
+Le même test peut appartenir à plusieurs projets.
+
+00:02:35.810 --> 00:02:38.618
+Le plus courant est un projet par navigateur.
+
+00:02:38.618 --> 00:02:42.600
+Devices est une liste d'appareils fournie par Playwright.
+
+00:02:42.600 --> 00:02:45.821
+Elle contient la taille d'écran et l'identité du navigateur.
+
+00:02:46.421 --> 00:02:48.900
+On peut ajouter un projet mobile.
+
+00:02:48.900 --> 00:02:54.340
+Ici, il simule un téléphone, et il ne prend que les tests marqués avec l'étiquette mobile.
+
+00:02:54.340 --> 00:02:57.520
+Ce projet est un exemple, il n'est pas dans le TP.
+
+00:02:57.520 --> 00:02:59.880
+Et souviens-toi : c'est une simulation,
+
+00:02:59.880 --> 00:03:02.022
+elle ne remplace pas un vrai téléphone.
+
+00:03:03.022 --> 00:03:07.147
+Dans la version de base du projet, nous avons écrit trente-six tests.
+
+00:03:07.747 --> 00:03:10.238
+Avec trois projets, chacun tourne trois fois.
+
+00:03:10.838 --> 00:03:12.750
+Cela fait cent huit exécutions.
+
+00:03:12.750 --> 00:03:16.240
+Ajouter un navigateur, c'est une ligne de code,
+
+00:03:16.240 --> 00:03:19.220
+mais c'est aussi trente-six exécutions de plus.
+
+00:03:19.220 --> 00:03:23.580
+Pose-toi toujours la question : est-ce que ce navigateur apporte une information utile
+
+00:03:23.580 --> 00:03:24.523
+pour ce test ?
+
+00:03:25.523 --> 00:03:29.320
+Voici le rapport HTML de cette exécution.
+
+00:03:29.320 --> 00:03:33.662
+La commande npx playwright show-report l'ouvre dans ton navigateur.
+
+00:03:34.262 --> 00:03:36.793
+En haut, les compteurs : cent huit tests,
+
+00:03:36.793 --> 00:03:39.506
+cent huit réussis. Flaky veut dire instable,
+
+00:03:39.506 --> 00:03:41.380
+et skipped veut dire ignoré.
+
+00:03:41.380 --> 00:03:43.664
+Un clic sur un compteur filtre la liste.
+
+00:03:44.264 --> 00:03:48.471
+Le même test apparaît trois fois, avec une étiquette par navigateur.
+
+00:03:49.071 --> 00:03:51.320
+Et tu vois aussi l'étiquette smoke.
+
+00:03:51.320 --> 00:03:52.860
+C'est nous qui l'avons posée.
+
+00:03:52.860 --> 00:03:54.241
+Voyons à quoi elle sert.
+
+00:03:55.241 --> 00:03:59.768
+Une étiquette, en anglais un tag, est un mot qui commence par un arobase.
+
+00:04:00.368 --> 00:04:02.280
+On peut la poser sur un groupe.
+
+00:04:02.280 --> 00:04:05.534
+Ici, tous les tests du panier portent l'étiquette panier.
+
+00:04:06.134 --> 00:04:08.840
+On peut aussi l'ajouter à un seul test.
+
+00:04:08.840 --> 00:04:10.850
+Smoke désigne les contrôles essentiels,
+
+00:04:10.850 --> 00:04:14.940
+ceux qui disent en quelques secondes si l'application tient debout.
+
+00:04:14.940 --> 00:04:16.960
+L'expression vient de l'électronique :
+
+00:04:16.960 --> 00:04:19.929
+on branche l'appareil, et on regarde s'il fume.
+
+00:04:20.929 --> 00:04:25.820
+L'option moins g garde les tests dont le titre ou l'étiquette contient ce texte.
+
+00:04:25.820 --> 00:04:28.420
+Garde les guillemets : dans PowerShell,
+
+00:04:28.420 --> 00:04:30.176
+l'arobase a un sens spécial.
+
+00:04:30.776 --> 00:04:33.516
+Trois tests sortent, dans trois fichiers différents.
+
+00:04:34.116 --> 00:04:38.580
+Trois secondes. C'est le premier contrôle à lancer après une modification.
+
+00:04:38.580 --> 00:04:41.789
+Si l'un d'eux est rouge, inutile de lancer le reste.
+
+00:04:42.789 --> 00:04:46.620
+Toutes ces options se placent après npx playwright test.
+
+00:04:46.620 --> 00:04:47.756
+Tu peux les combiner.
+
+00:04:48.356 --> 00:04:50.740
+Une partie du nom du fichier suffit.
+
+00:04:50.740 --> 00:04:54.586
+Et avec deux points et un numéro, on vise le test écrit à cette ligne.
+
+00:04:55.186 --> 00:04:57.431
+L'option project choisit le navigateur.
+
+00:04:57.431 --> 00:05:01.300
+Last failed relance seulement les tests qui viennent d'échouer.
+
+00:05:01.300 --> 00:05:03.100
+C'est parfait pendant une correction.
+
+00:05:03.700 --> 00:05:05.505
+Headed affiche le navigateur.
+
+00:05:06.105 --> 00:05:08.906
+Et list montre la sélection sans rien exécuter.
+
+00:05:08.906 --> 00:05:12.920
+Prends l'habitude de l'utiliser avant une longue exécution.
+
+00:05:12.920 --> 00:05:16.260
+Une faute dans un filtre peut te faire croire que tout est vert,
+
+00:05:16.260 --> 00:05:18.185
+alors que presque rien n'a tourné.
+
+00:05:19.185 --> 00:05:22.640
+Un projet peut aussi attendre la réussite d'un autre.
+
+00:05:22.640 --> 00:05:24.496
+On appelle cela une dépendance.
+
+00:05:25.096 --> 00:05:29.100
+Dans la version complète, le projet espace teste l'espace client.
+
+00:05:29.100 --> 00:05:31.200
+Il a besoin d'une session.
+
+00:05:31.200 --> 00:05:34.874
+Il dépend donc du projet setup, qui se connecte une seule fois.
+
+00:05:35.474 --> 00:05:37.820
+Les autres projets n'en ont pas besoin,
+
+00:05:37.820 --> 00:05:39.880
+donc ils démarrent tout de suite.
+
+00:05:39.880 --> 00:05:43.800
+Si setup échoue, Playwright ne lance pas le projet espace.
+
+00:05:43.800 --> 00:05:47.280
+C'est une bonne chose : au lieu de treize échecs identiques,
+
+00:05:47.280 --> 00:05:49.098
+tu vois une seule erreur, la vraie.
+
+00:05:50.098 --> 00:05:54.965
+Le premier projet ne prend que les fichiers qui finissent par point setup point ts.
+
+00:05:55.565 --> 00:05:58.531
+Le second ne prend que les tests du dossier espace.
+
+00:05:59.131 --> 00:06:02.332
+Et cette ligne crée le lien : ce projet dépend de setup.
+
+00:06:02.932 --> 00:06:06.620
+Enfin, il démarre avec une session enregistrée dans un fichier.
+
+00:06:06.620 --> 00:06:09.360
+Nous verrons comment la créer dans le prochain module.
+
+00:06:09.360 --> 00:06:12.280
+N'oublie pas l'autre côté : les projets chromium,
+
+00:06:12.280 --> 00:06:15.880
+firefox et webkit doivent ignorer le dossier espace,
+
+00:06:15.880 --> 00:06:18.249
+sinon ses tests tourneraient sans session.
+
+00:06:19.249 --> 00:06:22.420
+Voici la suite complète, avec un affichage court :
+
+00:06:22.420 --> 00:06:23.934
+un point par test réussi.
+
+00:06:24.534 --> 00:06:26.620
+Cent vingt-six exécutions.
+
+00:06:26.620 --> 00:06:27.712
+Faisons le compte ensemble.
+
+00:06:27.712 --> 00:06:31.294
+Cent huit pour les trois navigateurs, deux pour la connexion,
+
+00:06:31.294 --> 00:06:35.569
+treize pour l'espace client, et trois pour l'apparence et l'accessibilité.
+
+00:06:36.169 --> 00:06:38.260
+Quarante secondes environ.
+
+00:06:38.260 --> 00:06:41.080
+Sais-tu refaire ce calcul pour ton propre projet ?
+
+00:06:41.080 --> 00:06:44.909
+Si le total te surprend, c'est qu'un filtre ne fait pas ce que tu crois.
+
+00:06:45.909 --> 00:06:49.280
+Un même test doit pouvoir tourner sur ton poste,
+
+00:06:49.280 --> 00:06:53.354
+puis sur l'environnement de recette, qui sert aux essais avant la livraison.
+
+00:06:53.954 --> 00:06:56.140
+La solution tient en une ligne.
+
+00:06:56.140 --> 00:06:58.860
+On lit une variable nommée base URL.
+
+00:06:58.860 --> 00:07:02.240
+Si elle n'existe pas, on utilise l'adresse locale.
+
+00:07:02.240 --> 00:07:04.560
+Les deux points d'interrogation veulent dire :
+
+00:07:04.560 --> 00:07:05.879
+sinon, prends cette valeur.
+
+00:07:06.479 --> 00:07:10.420
+Deux conseils. N'écris jamais un mot de passe dans ce fichier,
+
+00:07:10.420 --> 00:07:12.700
+il vient toujours d'une variable secrète.
+
+00:07:12.700 --> 00:07:17.025
+Et ne lance pas des tests qui créent ou suppriment des données sur la production.
+
+00:07:18.025 --> 00:07:21.220
+La configuration donne les réglages communs.
+
+00:07:21.220 --> 00:07:23.960
+Mais parfois, un groupe a besoin d'autre chose,
+
+00:07:23.960 --> 00:07:25.679
+par exemple d'un petit écran.
+
+00:07:26.279 --> 00:07:29.800
+Test point use change un réglage pour ce groupe seulement.
+
+00:07:29.800 --> 00:07:31.880
+Ici, la taille de la fenêtre.
+
+00:07:31.880 --> 00:07:36.415
+Les autres tests ne sont pas touchés, et on n'a pas besoin de créer un projet de plus.
+
+00:07:37.015 --> 00:07:39.540
+Voici la règle que je te propose.
+
+00:07:39.540 --> 00:07:42.360
+Un réglage valable pour tous va dans la configuration.
+
+00:07:42.360 --> 00:07:45.980
+Un réglage pour quelques tests va dans test point use.
+
+00:07:45.980 --> 00:07:50.740
+Et quand une valeur est inhabituelle, écris la raison en commentaire.
+
+00:07:50.740 --> 00:07:52.518
+Dans six mois, tu te remercieras.
+
+00:07:53.518 --> 00:07:56.617
+Quatre problèmes viennent presque toujours de ce fichier.
+
+00:07:57.217 --> 00:08:01.343
+Aucun test trouvé : le dossier ou le nom ne correspond pas au filtre.
+
+00:08:01.943 --> 00:08:06.220
+Le site ne répond pas à temps : lance sa commande toi-même dans un terminal,
+
+00:08:06.220 --> 00:08:09.128
+et lis l'erreur. Elle est souvent très claire.
+
+00:08:09.728 --> 00:08:13.917
+Connexion refusée : l'adresse de base ne correspond pas au port du site.
+
+00:08:14.517 --> 00:08:19.340
+Et si trop de tests partent, un projet prend un dossier qu'il devrait ignorer.
+
+00:08:19.340 --> 00:08:22.159
+L'option list te le montrera en deux secondes.
+
+00:08:23.159 --> 00:08:26.780
+Un petit calcul, pour vérifier que les projets sont clairs.
+
+00:08:26.780 --> 00:08:30.236
+Tu as vingt tests, et quatre portent l'étiquette mobile.
+
+00:08:30.236 --> 00:08:32.760
+Trois projets : chromium, firefox, et mobile,
+
+00:08:32.760 --> 00:08:34.894
+qui filtre sur cette étiquette.
+
+00:08:35.494 --> 00:08:37.930
+Combien d'exécutions partent au total ?
+
+00:08:37.930 --> 00:08:40.428
+Mets la vidéo en pause et fais le calcul.
+
+00:08:45.428 --> 00:08:48.280
+Chromium et firefox n'ont pas de filtre.
+
+00:08:48.280 --> 00:08:50.520
+Ils prennent donc les vingt tests chacun,
+
+00:08:50.520 --> 00:08:52.486
+y compris les quatre marqués mobile.
+
+00:08:53.086 --> 00:08:55.460
+Le projet mobile en prend quatre.
+
+00:08:55.460 --> 00:09:00.280
+Total : quarante-quatre. L'erreur fréquente est de croire que l'étiquette retire ces
+
+00:09:00.280 --> 00:09:04.820
+tests des autres projets. Pour cela, il faudrait ajouter un filtre inverse,
+
+00:09:04.820 --> 00:09:06.400
+nommé grep invert.
+
+00:09:07.400 --> 00:09:11.120
+Un cas d'école. D'habitude, ta CI lance deux cents tests.
+
+00:09:11.120 --> 00:09:14.220
+Ce matin, elle en lance un seul, et tout est vert.
+
+00:09:14.220 --> 00:09:17.130
+Quel réglage aurait empêché cela : les relances,
+
+00:09:17.130 --> 00:09:19.101
+forbid only, ou fully parallel ?
+
+00:09:19.701 --> 00:09:22.825
+Quelqu'un a sans doute oublié quelque chose dans un fichier.
+
+00:09:29.425 --> 00:09:33.200
+La réponse est la B. Un test point only est resté dans le code.
+
+00:09:33.200 --> 00:09:36.860
+Forbid only fait échouer l'exécution dans ce cas.
+
+00:09:36.860 --> 00:09:40.780
+Les relances et le parallélisme ne changent pas le nombre de tests choisis.
+
+00:09:40.780 --> 00:09:44.228
+Et regarde toujours ce nombre, pas seulement la couleur.
+
+00:09:45.228 --> 00:09:46.204
+Pour finir.
+
+00:09:46.804 --> 00:09:51.140
+Les projets te permettent d'utiliser les mêmes tests dans plusieurs navigateurs,
+
+00:09:51.140 --> 00:09:52.958
+ou avec plusieurs profils.
+
+00:09:53.558 --> 00:09:56.640
+Les étiquettes et les options te donnent un retour rapide,
+
+00:09:56.640 --> 00:09:58.039
+sans tout relancer.
+
+00:09:58.639 --> 00:10:04.560
+Et le nombre de tests exécutés est une information aussi importante que leur résultat.
+
+00:10:04.560 --> 00:10:07.420
+Dans le prochain module, on crée cette fameuse session,
+
+00:10:07.420 --> 00:10:11.811
+et on teste plusieurs rôles sans jamais repasser par l'écran de connexion.

@@ -1,0 +1,535 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.120
+Bienvenue dans ce cours sur Playwright avec TypeScript.
+
+00:00:04.120 --> 00:00:08.713
+En douze modules, tu vas partir de zéro et arriver à une vraie suite de tests,
+
+00:00:08.713 --> 00:00:11.778
+lancée automatiquement à chaque changement de code.
+
+00:00:12.378 --> 00:00:15.320
+Dans ce premier module, on n'installe rien.
+
+00:00:15.320 --> 00:00:17.500
+On prend le temps de comprendre l'outil.
+
+00:00:17.500 --> 00:00:22.000
+Ce temps est vite regagné, car la plupart des tests fragiles viennent d'une idée fausse
+
+00:00:22.000 --> 00:00:24.130
+sur ce que Playwright fait à ta place.
+
+00:00:25.130 --> 00:00:28.400
+Je suis Idriss Kriouile, ingénieur QA senior,
+
+00:00:28.400 --> 00:00:33.040
+spécialisé en automatisation des tests et en qualité dans la CI/CD.
+
+00:00:33.040 --> 00:00:36.608
+Je suis aujourd'hui Tech Lead Automation et QA chez ALTEN.
+
+00:00:37.208 --> 00:00:40.060
+J'ai plus de huit ans d'expérience, dans la banque,
+
+00:00:40.060 --> 00:00:43.640
+la monétique, l'ERP industriel et le retail.
+
+00:00:43.640 --> 00:00:48.920
+J'y ai écrit des tests automatisés et je les ai intégrés dans Jenkins et GitLab CI,
+
+00:00:48.920 --> 00:00:52.552
+exactement le chemin que tu vas suivre ici avec Playwright.
+
+00:00:53.552 --> 00:00:59.180
+Voici où tu vas arriver. Je te demande seulement de savoir ouvrir un terminal et de lire
+
+00:00:59.180 --> 00:01:02.838
+un peu de code. Le reste, on le construit ensemble.
+
+00:01:03.438 --> 00:01:07.380
+D'abord, tu écriras des tests qu'un collègue peut lire comme une phrase :
+
+00:01:07.380 --> 00:01:10.776
+ouvrir la page, remplir le champ, cliquer, vérifier.
+
+00:01:11.376 --> 00:01:16.020
+Ensuite, tu sauras désigner un bouton ou un champ d'une façon qui résiste aux changements
+
+00:01:16.020 --> 00:01:18.351
+de couleur, d'ordre ou de structure.
+
+00:01:18.951 --> 00:01:20.940
+Tu iras plus loin que l'écran.
+
+00:01:20.940 --> 00:01:23.740
+Tu enverras des requêtes directement au serveur,
+
+00:01:23.740 --> 00:01:29.732
+tu simuleras une panne, et tu vérifieras qu'un client ne peut pas ouvrir la page de l'administrateur.
+
+00:01:30.332 --> 00:01:33.660
+Quand un test sera rouge, tu ne devineras pas.
+
+00:01:33.660 --> 00:01:36.000
+Tu ouvriras un enregistrement complet du test,
+
+00:01:36.000 --> 00:01:38.073
+et tu verras ce qui s'est passé.
+
+00:01:38.673 --> 00:01:43.320
+Enfin, tes tests tourneront tout seuls sur un serveur d'intégration continue.
+
+00:01:43.320 --> 00:01:45.480
+C'est là qu'ils prennent toute leur valeur.
+
+00:01:46.480 --> 00:01:49.060
+Playwright est un outil gratuit et libre,
+
+00:01:49.060 --> 00:01:52.600
+créé par Microsoft. Il ouvre un vrai navigateur,
+
+00:01:52.600 --> 00:01:56.840
+il clique, il écrit dans les champs, puis il vérifie ce qui s'affiche.
+
+00:01:56.840 --> 00:02:00.845
+En fait, il joue le rôle d'un utilisateur très patient et très rapide.
+
+00:02:01.445 --> 00:02:05.210
+Il existe pour plusieurs langages : TypeScript et JavaScript,
+
+00:02:05.210 --> 00:02:07.580
+Python, Java et point net.
+
+00:02:07.580 --> 00:02:12.020
+Nous utilisons TypeScript, qui est du JavaScript avec des types contrôlés.
+
+00:02:12.020 --> 00:02:14.660
+Avec cette version, le lanceur de tests,
+
+00:02:14.660 --> 00:02:17.901
+les vérifications et les rapports sont fournis dans la même boîte.
+
+00:02:18.901 --> 00:02:21.220
+Tu écris ton test une seule fois.
+
+00:02:21.220 --> 00:02:24.094
+Playwright se charge de parler à chaque navigateur.
+
+00:02:24.694 --> 00:02:28.000
+Chromium est la base libre de Chrome et de Edge.
+
+00:02:28.000 --> 00:02:30.813
+C'est souvent le premier navigateur que l'on teste.
+
+00:02:31.413 --> 00:02:33.960
+Firefox a son propre moteur.
+
+00:02:33.960 --> 00:02:39.129
+Il permet de trouver des différences d'affichage ou de comportement que Chromium ne montre pas.
+
+00:02:39.729 --> 00:02:42.200
+WebKit est le moteur de Safari.
+
+00:02:42.200 --> 00:02:46.860
+Sur Windows, il n'y a pas de Safari, donc c'est une bonne approximation.
+
+00:02:46.860 --> 00:02:49.240
+Mais attention, ce n'est pas un vrai iPhone.
+
+00:02:49.240 --> 00:02:52.580
+Pour une application très utilisée sur mobile,
+
+00:02:52.580 --> 00:02:55.288
+garde quelques essais sur un appareil réel.
+
+00:02:56.288 --> 00:03:00.520
+Voici un point important. Ton test ne tourne pas dans la page.
+
+00:03:00.520 --> 00:03:05.980
+Il tourne dans Node.js, un programme qui exécute du JavaScript sur ton ordinateur,
+
+00:03:05.980 --> 00:03:07.570
+en dehors du navigateur.
+
+00:03:08.170 --> 00:03:13.040
+Le test envoie des ordres au navigateur par une connexion qui reste ouverte.
+
+00:03:13.040 --> 00:03:15.440
+Ouvre cette page. Clique ici.
+
+00:03:15.440 --> 00:03:17.980
+Donne-moi ce texte. Le navigateur répond,
+
+00:03:17.980 --> 00:03:20.880
+et il prévient aussi quand quelque chose arrive,
+
+00:03:20.880 --> 00:03:22.675
+par exemple une requête qui part.
+
+00:03:23.275 --> 00:03:25.180
+Deux conséquences pratiques.
+
+00:03:25.180 --> 00:03:27.100
+Un, chaque ordre prend un peu de temps,
+
+00:03:27.100 --> 00:03:29.240
+donc il faut attendre sa réponse.
+
+00:03:29.240 --> 00:03:32.360
+C'est le rôle du mot await, que tu verras partout.
+
+00:03:32.360 --> 00:03:35.360
+Deux, une variable de ton test n'existe pas dans la page,
+
+00:03:35.360 --> 00:03:36.415
+et inversement.
+
+00:03:37.415 --> 00:03:39.560
+Playwright utilise trois niveaux.
+
+00:03:39.560 --> 00:03:43.375
+Si tu les distingues bien, l'isolation des tests devient très simple.
+
+00:03:43.975 --> 00:03:46.880
+Le navigateur est le programme lui-même,
+
+00:03:46.880 --> 00:03:50.360
+par exemple Chromium. Le démarrer coûte cher en temps,
+
+00:03:50.360 --> 00:03:53.276
+donc Playwright le réutilise pour plusieurs tests.
+
+00:03:53.876 --> 00:03:57.640
+Le contexte ressemble à une fenêtre de navigation privée.
+
+00:03:57.640 --> 00:04:00.540
+Il a ses propres cookies, son propre stockage,
+
+00:04:00.540 --> 00:04:03.080
+ses propres permissions. Il se crée très vite,
+
+00:04:03.080 --> 00:04:05.988
+et Playwright en ouvre un neuf pour chaque test.
+
+00:04:06.588 --> 00:04:11.500
+La page est un onglet. Deux pages du même contexte partagent la session.
+
+00:04:11.500 --> 00:04:13.900
+Donc si tu es connecté dans la première,
+
+00:04:13.900 --> 00:04:15.298
+tu l'es aussi dans la seconde.
+
+00:04:16.298 --> 00:04:20.500
+Prenons un exemple. Sara a ouvert son panier et sa facture.
+
+00:04:20.500 --> 00:04:22.940
+Ces deux onglets sont dans le même contexte,
+
+00:04:22.940 --> 00:04:24.649
+donc ils partagent ses cookies.
+
+00:04:25.248 --> 00:04:27.620
+Omar est dans un autre contexte.
+
+00:04:27.620 --> 00:04:29.780
+Il ne voit rien de la session de Sara.
+
+00:04:29.780 --> 00:04:33.160
+On peut donc tester une discussion entre un client et le support,
+
+00:04:33.160 --> 00:04:36.502
+dans un seul test, avec un seul navigateur.
+
+00:04:37.102 --> 00:04:41.380
+Retiens aussi la limite. L'isolation concerne le navigateur,
+
+00:04:41.380 --> 00:04:46.300
+pas le serveur. Si Sara et Omar modifient le même stock dans la base de données,
+
+00:04:46.300 --> 00:04:50.204
+ils peuvent se gêner. Nous verrons cette panne en vrai dans le module dix.
+
+00:04:51.204 --> 00:04:54.280
+Tout au long du cours, on teste ce petit site,
+
+00:04:54.280 --> 00:04:59.780
+la Boutique TP. Il est fourni avec les travaux pratiques et il tourne sur ton ordinateur,
+
+00:04:59.780 --> 00:05:01.449
+sans connexion à Internet.
+
+00:05:02.048 --> 00:05:05.580
+En haut, un menu avec la connexion, les produits et le panier.
+
+00:05:05.580 --> 00:05:09.372
+Le compteur du panier passe à un quand on ajoute un produit.
+
+00:05:09.972 --> 00:05:12.840
+Au centre, des cartes de produits avec un nom,
+
+00:05:12.840 --> 00:05:18.040
+un prix et un bouton. La liste arrive après environ quatre dixièmes de seconde.
+
+00:05:18.040 --> 00:05:21.980
+Ce petit retard est volontaire : il va nous apprendre à bien attendre.
+
+00:05:22.580 --> 00:05:26.860
+Et en bas, le casque est épuisé, avec un bouton désactivé.
+
+00:05:26.860 --> 00:05:30.104
+Un bon testeur regarde aussi ce qui doit être impossible.
+
+00:05:31.104 --> 00:05:33.260
+Voici un vrai test de cette boutique.
+
+00:05:33.260 --> 00:05:36.260
+Tu n'as pas besoin de tout comprendre aujourd'hui.
+
+00:05:36.260 --> 00:05:38.693
+Essaie simplement de le lire à voix haute.
+
+00:05:39.293 --> 00:05:41.940
+La ligne trois donne un titre au test.
+
+00:05:41.940 --> 00:05:45.540
+Ce titre décrit le résultat attendu, pas la technique.
+
+00:05:45.540 --> 00:05:47.772
+Il apparaîtra tel quel dans le rapport.
+
+00:05:48.372 --> 00:05:51.411
+D'abord, on prépare : on ouvre la page des produits.
+
+00:05:52.011 --> 00:05:55.960
+Ensuite, on agit : on trouve le bouton qui s'appelle Ajouter Clavier,
+
+00:05:55.960 --> 00:06:00.140
+et on clique. Playwright attend tout seul que ce bouton soit là,
+
+00:06:00.140 --> 00:06:01.503
+visible et actif.
+
+00:06:02.103 --> 00:06:05.560
+Enfin, on vérifie : le compteur doit afficher un.
+
+00:06:05.560 --> 00:06:10.273
+Si ce n'est pas encore vrai, Playwright réessaie pendant cinq secondes au maximum.
+
+00:06:10.273 --> 00:06:14.019
+Préparer, agir, vérifier : tous tes tests auront cette forme.
+
+00:06:15.019 --> 00:06:16.940
+Aucun outil n'est magique.
+
+00:06:16.940 --> 00:06:20.140
+Regardons chaque force avec la limite qui va avec.
+
+00:06:20.140 --> 00:06:24.069
+En entretien, savoir citer les limites fait souvent la différence.
+
+00:06:24.669 --> 00:06:28.040
+Playwright attend que le bouton soit prêt avant de cliquer.
+
+00:06:28.040 --> 00:06:30.720
+Mais il ne sait pas ce que ton clic devait produire.
+
+00:06:30.720 --> 00:06:33.133
+C'est à toi de vérifier le résultat.
+
+00:06:33.733 --> 00:06:36.200
+Chaque test reçoit une session neuve.
+
+00:06:36.200 --> 00:06:40.346
+En revanche, la base de données du serveur est commune à tous les tests.
+
+00:06:40.946 --> 00:06:45.346
+Trois moteurs sont fournis, avec la réserve que nous avons vue sur WebKit.
+
+00:06:45.946 --> 00:06:51.020
+La trace enregistre tout, y compris les textes saisis et les réponses du serveur.
+
+00:06:51.020 --> 00:06:53.113
+On ne la partage donc pas n'importe où.
+
+00:06:53.712 --> 00:06:57.140
+Playwright peut simuler la taille et le tactile d'un téléphone.
+
+00:06:57.140 --> 00:07:02.080
+Il ne teste pas une application installée sur Android ou sur iOS.
+
+00:07:02.080 --> 00:07:04.155
+Pour cela, il existe d'autres outils.
+
+00:07:05.155 --> 00:07:07.860
+Tu connais peut-être la pyramide des tests.
+
+00:07:07.860 --> 00:07:11.240
+L'idée est simple. Plus un test traverse de couches,
+
+00:07:11.240 --> 00:07:13.640
+plus il est lent et coûteux à entretenir.
+
+00:07:13.640 --> 00:07:14.943
+On en écrit donc moins.
+
+00:07:15.543 --> 00:07:18.000
+Tout en haut, les tests de bout en bout.
+
+00:07:18.000 --> 00:07:20.600
+Un vrai navigateur, un vrai serveur.
+
+00:07:20.600 --> 00:07:22.660
+On les garde pour les parcours vitaux :
+
+00:07:22.660 --> 00:07:24.266
+se connecter, acheter, payer.
+
+00:07:24.866 --> 00:07:28.860
+Juste en dessous, on peut tester un écran avec un réseau simulé,
+
+00:07:28.860 --> 00:07:31.380
+ou tester l'API sans navigateur.
+
+00:07:31.380 --> 00:07:34.791
+L'API, c'est la porte d'entrée d'un programme pour un autre programme.
+
+00:07:34.791 --> 00:07:37.140
+Playwright sait faire ces trois niveaux.
+
+00:07:37.740 --> 00:07:42.165
+À la base, les tests unitaires, écrits le plus souvent par les développeurs.
+
+00:07:42.165 --> 00:07:43.946
+Playwright ne les remplace pas.
+
+00:07:44.946 --> 00:07:48.060
+Voici un cas d'école, avec une règle inventée.
+
+00:07:48.060 --> 00:07:51.800
+La livraison est gratuite à partir de cinquante euros.
+
+00:07:51.800 --> 00:07:54.920
+L'équipe veut vérifier quatre montants autour de cette limite,
+
+00:07:54.920 --> 00:07:58.630
+et elle propose quatre parcours complets dans le navigateur.
+
+00:07:59.230 --> 00:08:01.740
+Que lui réponds-tu ? Mets la vidéo en pause,
+
+00:08:01.740 --> 00:08:04.808
+et cherche une réponse avec une raison pour chaque choix.
+
+00:08:09.808 --> 00:08:15.320
+La règle est un calcul. On vérifie donc les quatre montants avec des tests unitaires
+
+00:08:15.320 --> 00:08:20.868
+ou des tests d'API. Ils sont rapides, et un échec montre directement la règle en cause.
+
+00:08:21.468 --> 00:08:24.500
+On garde un seul test dans le navigateur.
+
+00:08:24.500 --> 00:08:28.999
+Il prouve autre chose : que la valeur calculée arrive bien sous les yeux du client.
+
+00:08:28.999 --> 00:08:31.860
+Répéter quatre fois ce parcours coûterait du temps,
+
+00:08:31.860 --> 00:08:33.840
+sans apporter plus de preuve.
+
+00:08:34.840 --> 00:08:37.680
+Playwright est un bon choix pour une application web,
+
+00:08:37.680 --> 00:08:40.480
+avec une équipe qui connaît l'un de ses langages,
+
+00:08:40.480 --> 00:08:45.133
+et qui veut plusieurs navigateurs, le contrôle du réseau et de bonnes traces.
+
+00:08:45.733 --> 00:08:49.420
+À l'inverse, si ton équipe possède une suite Selenium stable,
+
+00:08:49.420 --> 00:08:53.880
+qui répond bien au besoin, changer d'outil n'est pas une urgence.
+
+00:08:53.880 --> 00:08:57.060
+Le bon outil est celui que l'équipe saura entretenir.
+
+00:08:57.060 --> 00:08:59.380
+Réponds toujours en parlant du contexte,
+
+00:08:59.380 --> 00:09:01.294
+jamais en disant que c'est le meilleur.
+
+00:09:02.294 --> 00:09:04.821
+Une question pour vérifier l'essentiel.
+
+00:09:04.821 --> 00:09:08.340
+Sara envoie un message, Omar doit le recevoir.
+
+00:09:08.340 --> 00:09:10.886
+Faut-il ouvrir deux pages dans le même contexte,
+
+00:09:10.886 --> 00:09:13.220
+deux contextes dans le même navigateur,
+
+00:09:13.220 --> 00:09:15.308
+ou utiliser deux ordinateurs ?
+
+00:09:15.908 --> 00:09:18.969
+Pense aux cookies, et prends quelques secondes pour choisir.
+
+00:09:25.569 --> 00:09:27.560
+La bonne réponse est la B.
+
+00:09:27.560 --> 00:09:29.960
+Deux contextes donnent deux sessions séparées.
+
+00:09:29.960 --> 00:09:32.920
+Avec la réponse A, les deux pages partageraient les cookies,
+
+00:09:32.920 --> 00:09:35.140
+donc ce serait deux fois la même personne.
+
+00:09:35.140 --> 00:09:38.919
+La réponse C marcherait, mais elle est inutilement lourde.
+
+00:09:39.919 --> 00:09:42.397
+Résumons ce premier module en quatre idées.
+
+00:09:42.997 --> 00:09:47.420
+Ton test tourne dans Node.js et donne des ordres au navigateur.
+
+00:09:47.420 --> 00:09:49.576
+C'est pour cela qu'on attend chaque réponse.
+
+00:09:50.176 --> 00:09:52.920
+Chaque test démarre dans une session propre.
+
+00:09:52.920 --> 00:09:55.690
+Mais les données du serveur, elles, sont partagées.
+
+00:09:56.290 --> 00:09:58.706
+Un test se lit toujours en trois temps :
+
+00:09:58.706 --> 00:10:00.178
+préparer, agir, vérifier.
+
+00:10:00.778 --> 00:10:04.220
+Et on réserve le navigateur aux parcours qui comptent vraiment.
+
+00:10:04.220 --> 00:10:07.600
+Dans le prochain module, on passe à la pratique :
+
+00:10:07.600 --> 00:10:11.540
+on installe Playwright, on lance le premier test dans trois navigateurs,
+
+00:10:11.540 --> 00:10:14.500
+et on répare les pannes d'installation les plus courantes.
+
+00:10:14.500 --> 00:10:15.645
+À tout de suite.

@@ -1,0 +1,556 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.380
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.380 --> 00:00:08.920
+Un test qui tourne seulement sur ton ordinateur protège une seule personne :
+
+00:00:08.920 --> 00:00:12.340
+toi. Pour protéger toute l'équipe, il doit tourner tout seul,
+
+00:00:12.340 --> 00:00:14.112
+à chaque changement de code.
+
+00:00:14.712 --> 00:00:20.660
+J'ai intégré des tests automatisés dans Jenkins et dans GitLab CI au cours de mon parcours.
+
+00:00:20.660 --> 00:00:23.980
+Les outils changent, mais les principes restent les mêmes.
+
+00:00:23.980 --> 00:00:27.460
+Dans ce dernier module, on les applique à notre suite Playwright,
+
+00:00:27.460 --> 00:00:30.212
+du premier fichier jusqu'à la décision de livrer.
+
+00:00:31.212 --> 00:00:36.480
+L'intégration continue, CI en abrégé, est une habitude avant d'être un outil.
+
+00:00:36.480 --> 00:00:38.520
+Chaque changement est vérifié tout de suite,
+
+00:00:38.520 --> 00:00:40.046
+sur une machine neuve.
+
+00:00:40.646 --> 00:00:45.460
+Pourquoi tout de suite ? Parce qu'un défaut trouvé dix minutes après l'écriture du code
+
+00:00:45.460 --> 00:00:49.300
+se corrige vite. Le développeur a encore tout en tête.
+
+00:00:49.300 --> 00:00:52.740
+Le même défaut trouvé trois semaines plus tard demande une enquête.
+
+00:00:52.740 --> 00:00:55.380
+Et la machine neuve évite la phrase célèbre :
+
+00:00:55.380 --> 00:00:56.903
+chez moi, ça marche.
+
+00:00:57.903 --> 00:01:00.420
+Un développeur propose un changement.
+
+00:01:00.420 --> 00:01:02.560
+On appelle cela une demande de fusion,
+
+00:01:02.560 --> 00:01:04.206
+ou pull request en anglais.
+
+00:01:04.806 --> 00:01:08.700
+Le serveur installe le projet, puis contrôle les types.
+
+00:01:08.700 --> 00:01:12.740
+Ce contrôle prend quelques secondes, donc on le place au début.
+
+00:01:12.740 --> 00:01:17.285
+Inutile de lancer les navigateurs si le code contient une erreur évidente.
+
+00:01:17.885 --> 00:01:19.820
+Ensuite, les tests, puis le rapport.
+
+00:01:19.820 --> 00:01:22.819
+On le publie toujours, surtout quand c'est rouge.
+
+00:01:23.419 --> 00:01:27.060
+Et enfin, le verdict. Vert, la fusion est possible.
+
+00:01:27.060 --> 00:01:31.160
+Rouge, on corrige. Tout ce chemin se décrit dans un fichier texte,
+
+00:01:31.160 --> 00:01:32.997
+rangé dans Git avec le code.
+
+00:01:33.997 --> 00:01:36.820
+Avant d'écrire ce fichier, fais comme le serveur,
+
+00:01:36.820 --> 00:01:38.760
+sur ton propre ordinateur.
+
+00:01:38.760 --> 00:01:40.611
+Tu éviteras beaucoup d'allers-retours.
+
+00:01:41.211 --> 00:01:46.860
+Npm ci efface les paquets, puis réinstalle exactement les versions enregistrées.
+
+00:01:46.860 --> 00:01:51.430
+Avec npm install, tu pourrais obtenir des versions un peu différentes.
+
+00:01:52.029 --> 00:01:55.380
+Le contrôle des types n'affiche rien quand tout va bien.
+
+00:01:55.380 --> 00:01:58.403
+Une erreur donnerait le fichier, la ligne et la colonne.
+
+00:01:59.003 --> 00:02:04.020
+Et avec la variable CI, notre configuration se comporte comme sur le serveur :
+
+00:02:04.020 --> 00:02:08.680
+un seul worker, deux relances, et aucun test point only accepté.
+
+00:02:08.680 --> 00:02:11.081
+Pense à supprimer cette variable après l'essai.
+
+00:02:12.081 --> 00:02:14.680
+Voici le début du fichier pour GitHub Actions.
+
+00:02:14.680 --> 00:02:20.011
+Il est écrit en YAML, un format de texte où les espaces du début de ligne comptent.
+
+00:02:20.611 --> 00:02:24.120
+On dit quand démarrer : à chaque envoi sur la branche principale,
+
+00:02:24.120 --> 00:02:26.037
+et à chaque demande de fusion.
+
+00:02:26.637 --> 00:02:29.140
+On limite les droits. Ce travail lit le code,
+
+00:02:29.140 --> 00:02:31.773
+rien de plus. Donne toujours le minimum.
+
+00:02:32.373 --> 00:02:34.400
+Il tourne sur une machine Linux neuve,
+
+00:02:34.400 --> 00:02:36.720
+avec une limite de vingt minutes.
+
+00:02:36.720 --> 00:02:40.720
+Sans limite, un test bloqué pourrait occuper la machine pendant des heures.
+
+00:02:40.720 --> 00:02:44.180
+Je précise que ce fichier est fourni avec le TP,
+
+00:02:44.180 --> 00:02:46.620
+mais qu'il n'a pas été lancé sur GitHub.
+
+00:02:46.620 --> 00:02:50.230
+Les commandes de test, elles, ont été exécutées en local.
+
+00:02:51.230 --> 00:02:53.560
+Les étapes se lisent de haut en bas.
+
+00:02:53.560 --> 00:02:56.721
+On récupère le code, puis on installe Node.js.
+
+00:02:57.321 --> 00:03:01.782
+On retrouve nos deux commandes : l'installation exacte et le contrôle des types.
+
+00:03:02.382 --> 00:03:07.991
+On installe Chromium. L'option with deps ajoute les bibliothèques Linux dont il a besoin.
+
+00:03:08.591 --> 00:03:09.947
+Et on lance les tests.
+
+00:03:10.547 --> 00:03:14.200
+La dernière étape publie le rapport pendant quatorze jours.
+
+00:03:14.200 --> 00:03:17.640
+Regarde la condition : sauf si le travail est annulé.
+
+00:03:17.640 --> 00:03:22.360
+Elle est essentielle. Sans elle, cette étape serait sautée quand un test échoue.
+
+00:03:22.360 --> 00:03:24.480
+Tu aurais donc un rapport quand tout va bien,
+
+00:03:24.480 --> 00:03:26.248
+et rien quand tu en as besoin.
+
+00:03:27.248 --> 00:03:30.780
+Quand la suite grandit, on la partage entre plusieurs machines,
+
+00:03:30.780 --> 00:03:32.022
+comme au module dix.
+
+00:03:32.622 --> 00:03:35.720
+Chacune produit un rapport partiel, au format blob.
+
+00:03:35.720 --> 00:03:39.026
+Tu ne le lis pas toi-même, il est fait pour la suite.
+
+00:03:39.626 --> 00:03:42.560
+Puis un dernier travail réunit ces morceaux.
+
+00:03:42.560 --> 00:03:46.881
+L'équipe ouvre un seul rapport, sans se demander quelle machine a lancé quoi.
+
+00:03:47.881 --> 00:03:50.880
+Nous avons fait cet essai sur un seul ordinateur,
+
+00:03:50.880 --> 00:03:53.332
+pour vérifier le principe sans serveur.
+
+00:03:53.932 --> 00:03:57.729
+La première part exécute douze tests, le tiers des trente-six.
+
+00:03:58.329 --> 00:04:00.200
+On met son fichier de côté.
+
+00:04:00.200 --> 00:04:04.625
+C'est nécessaire en local, car l'exécution suivante remplace le dossier.
+
+00:04:05.225 --> 00:04:07.260
+On recommence pour les deux autres parts.
+
+00:04:07.860 --> 00:04:11.962
+Et on réunit. Le rapport final contient bien les trente-six tests.
+
+00:04:11.962 --> 00:04:14.540
+Prends l'habitude de vérifier ce total.
+
+00:04:14.540 --> 00:04:17.300
+Si une machine n'a pas envoyé son fichier,
+
+00:04:17.300 --> 00:04:19.800
+le rapport peut être tout vert, et incomplet.
+
+00:04:20.800 --> 00:04:24.720
+Avec GitLab, les mots changent, mais la logique est la même.
+
+00:04:24.720 --> 00:04:28.835
+C'est un exemple à adapter, il n'a pas été exécuté pour ce cours.
+
+00:04:29.435 --> 00:04:33.260
+On part d'une image Docker préparée par Microsoft,
+
+00:04:33.260 --> 00:04:35.400
+qui contient déjà les navigateurs.
+
+00:04:35.400 --> 00:04:38.720
+Sa version doit être exactement celle du paquet Playwright.
+
+00:04:38.720 --> 00:04:41.380
+Sinon, tu retrouves l'erreur du module deux :
+
+00:04:41.380 --> 00:04:43.109
+l'exécutable n'existe pas.
+
+00:04:43.709 --> 00:04:45.468
+Parallel trois crée trois travaux.
+
+00:04:46.068 --> 00:04:49.120
+GitLab donne à chacun son numéro et le total.
+
+00:04:49.120 --> 00:04:50.827
+On les passe à l'option shard.
+
+00:04:51.427 --> 00:04:55.180
+When always garde les fichiers même en cas d'échec.
+
+00:04:55.180 --> 00:04:58.639
+C'est l'équivalent de la condition que nous avons vue sur GitHub.
+
+00:04:59.639 --> 00:05:02.680
+Beaucoup d'entreprises utilisent Jenkins.
+
+00:05:02.680 --> 00:05:06.133
+Il n'y a rien de spécial à apprendre du côté de Playwright.
+
+00:05:06.733 --> 00:05:11.340
+Il faut une machine, un agent, avec Node.js et les navigateurs.
+
+00:05:11.340 --> 00:05:13.952
+L'image Docker de Microsoft convient aussi.
+
+00:05:14.552 --> 00:05:17.020
+Les commandes sont exactement les mêmes :
+
+00:05:17.020 --> 00:05:20.101
+npm ci, le contrôle des types, puis les tests.
+
+00:05:20.701 --> 00:05:24.880
+On ajoute le rapport JUnit, un format que Jenkins sait lire,
+
+00:05:24.880 --> 00:05:27.224
+pour afficher l'historique des résultats.
+
+00:05:27.824 --> 00:05:33.020
+Et on archive le rapport HTML dans une étape qui s'exécute toujours.
+
+00:05:33.020 --> 00:05:36.200
+Tu vois que tout ce que tu as appris est transportable.
+
+00:05:36.200 --> 00:05:38.900
+C'est pour cela qu'on garde la logique dans les commandes,
+
+00:05:38.900 --> 00:05:39.974
+et pas dans l'outil.
+
+00:05:40.974 --> 00:05:44.360
+Un mot de passe dans un dépôt Git y reste pour toujours,
+
+00:05:44.360 --> 00:05:46.400
+même si tu le supprimes ensuite.
+
+00:05:46.400 --> 00:05:47.772
+L'historique le garde.
+
+00:05:48.372 --> 00:05:51.748
+Donc aucun secret dans le code, même pour cinq minutes.
+
+00:05:52.348 --> 00:05:55.120
+On les enregistre dans le coffre de la CI.
+
+00:05:55.120 --> 00:05:59.333
+Le test les lit dans une variable, comme dans notre fichier de connexion.
+
+00:05:59.933 --> 00:06:04.338
+On évite de les écrire à l'écran, car les journaux sont lus par beaucoup de monde.
+
+00:06:04.938 --> 00:06:08.540
+Et on utilise des comptes qui ne peuvent presque rien faire.
+
+00:06:08.540 --> 00:06:11.640
+Si l'un d'eux fuit malgré tout, les dégâts restent limités.
+
+00:06:11.640 --> 00:06:14.350
+Et on change le mot de passe tout de suite.
+
+00:06:15.350 --> 00:06:17.200
+Faut-il tout lancer, tout le temps ?
+
+00:06:17.200 --> 00:06:21.418
+Non. L'équipe attendrait trop, et elle finirait par contourner le système.
+
+00:06:22.018 --> 00:06:25.020
+Sur une demande de fusion, un contrôle court.
+
+00:06:25.020 --> 00:06:27.713
+L'idéal est un résultat en quelques minutes.
+
+00:06:28.313 --> 00:06:31.544
+Après la fusion, la suite complète sur un navigateur.
+
+00:06:32.144 --> 00:06:35.100
+La nuit, tout le reste : Firefox, WebKit,
+
+00:06:35.100 --> 00:06:40.480
+les captures. Mais attention, un résultat de nuit que personne ne lit ne sert à rien.
+
+00:06:40.480 --> 00:06:42.204
+Nomme une personne chaque matin.
+
+00:06:42.804 --> 00:06:48.673
+Et avant une livraison, la suite complète sur la version exacte qui va partir en production.
+
+00:06:49.673 --> 00:06:52.460
+Un même passage peut produire plusieurs rapports,
+
+00:06:52.460 --> 00:06:54.520
+car chaque lecteur a son besoin.
+
+00:06:55.120 --> 00:06:57.100
+Dans le terminal, une liste.
+
+00:06:57.100 --> 00:07:01.075
+Pour comprendre un échec, la page HTML avec les traces.
+
+00:07:01.675 --> 00:07:03.627
+Pour la CI, JUnit et blob.
+
+00:07:04.227 --> 00:07:07.420
+Et pour la direction ? Aucun de ces rapports.
+
+00:07:07.420 --> 00:07:09.300
+Écris-lui une phrase sur le risque.
+
+00:07:09.300 --> 00:07:12.780
+Par exemple : la connexion et l'achat sont vérifiés,
+
+00:07:12.780 --> 00:07:14.120
+l'export ne l'est pas encore.
+
+00:07:14.120 --> 00:07:17.020
+Traduire un résultat technique en décision,
+
+00:07:17.020 --> 00:07:18.171
+c'est aussi ton métier.
+
+00:07:19.171 --> 00:07:21.560
+C'est la situation la plus frustrante.
+
+00:07:21.560 --> 00:07:24.820
+Tout est vert sur ton poste, et rouge sur le serveur.
+
+00:07:24.820 --> 00:07:26.668
+Pas de panique, il y a un chemin.
+
+00:07:27.268 --> 00:07:30.080
+Télécharge le rapport et ouvre la trace.
+
+00:07:30.080 --> 00:07:31.797
+Tu verras ce que le serveur a vu.
+
+00:07:32.397 --> 00:07:35.180
+Vérifie ensuite que tu as les mêmes versions.
+
+00:07:35.180 --> 00:07:37.954
+Npm ci remet ton poste dans le même état.
+
+00:07:38.554 --> 00:07:42.193
+Puis lance avec la variable CI, pour avoir les mêmes réglages.
+
+00:07:42.793 --> 00:07:45.620
+Si c'est toujours vert, compare les machines.
+
+00:07:45.620 --> 00:07:48.080
+La langue, le fuseau horaire, la vitesse,
+
+00:07:48.080 --> 00:07:52.370
+et les données présentes. La réponse est presque toujours dans cette liste.
+
+00:07:53.370 --> 00:07:55.760
+Terminons par une étude de cas inventée,
+
+00:07:55.760 --> 00:07:57.889
+comme en entretien. Trois cents tests,
+
+00:07:57.889 --> 00:08:00.657
+cinquante minutes d'attente à chaque changement.
+
+00:08:00.657 --> 00:08:02.660
+Six pour cent d'échecs sans vrai défaut.
+
+00:08:02.660 --> 00:08:05.480
+L'équipe relance jusqu'à obtenir du vert,
+
+00:08:05.480 --> 00:08:07.436
+et plus personne ne lit les rapports.
+
+00:08:08.036 --> 00:08:10.880
+Tu viens d'arriver comme responsable QA.
+
+00:08:10.880 --> 00:08:13.516
+Que fais-tu pendant tes quatre premières semaines ?
+
+00:08:13.516 --> 00:08:16.344
+Mets la vidéo en pause, et écris un plan simple.
+
+00:08:21.344 --> 00:08:24.119
+Voici un plan défendable. Il y en a d'autres.
+
+00:08:24.719 --> 00:08:27.180
+On commence par mesurer. Sans chiffres,
+
+00:08:27.180 --> 00:08:29.295
+chacun a son avis, et rien n'avance.
+
+00:08:29.895 --> 00:08:34.140
+Ensuite, on redonne vite confiance : un petit groupe de tests essentiels,
+
+00:08:34.140 --> 00:08:36.620
+très fiables, bloque la fusion.
+
+00:08:36.620 --> 00:08:39.180
+Le reste tourne plus tard, mais il tourne.
+
+00:08:39.780 --> 00:08:43.640
+Puis on répare les instables, en commençant par ceux qui échouent le plus.
+
+00:08:43.640 --> 00:08:45.969
+Avec la trace et la répétition.
+
+00:08:46.569 --> 00:08:49.820
+Enfin, on accélère. Des règles descendent vers l'API,
+
+00:08:49.820 --> 00:08:53.000
+et la suite est partagée entre plusieurs machines.
+
+00:08:53.000 --> 00:08:55.640
+Remarque l'ordre : la confiance d'abord,
+
+00:08:55.640 --> 00:08:56.864
+la vitesse ensuite.
+
+00:08:57.864 --> 00:09:01.620
+Dernier quiz du cours. Les tests échouent dans la CI,
+
+00:09:01.620 --> 00:09:04.140
+mais il n'y a aucun rapport à télécharger.
+
+00:09:04.140 --> 00:09:07.580
+Est-ce que l'étape de publication est sautée après un échec,
+
+00:09:07.580 --> 00:09:10.300
+est-ce que Playwright ne crée pas de rapport dans ce cas,
+
+00:09:10.300 --> 00:09:12.642
+ou est-ce que le navigateur est trop ancien ?
+
+00:09:13.242 --> 00:09:15.937
+Repense à la condition de la dernière étape.
+
+00:09:22.537 --> 00:09:27.880
+La réponse est la A. Par défaut, une étape n'est pas lancée si la précédente a échoué.
+
+00:09:27.880 --> 00:09:30.020
+La condition règle le problème.
+
+00:09:30.020 --> 00:09:34.580
+La B est fausse : c'est justement après un échec que le rapport est le plus riche.
+
+00:09:34.580 --> 00:09:36.820
+Et la C donnerait une erreur de lancement,
+
+00:09:36.820 --> 00:09:38.350
+pas une absence de rapport.
+
+00:09:39.350 --> 00:09:42.588
+Regarde le chemin parcouru depuis le premier module.
+
+00:09:43.188 --> 00:09:45.660
+Tu sais trouver un élément comme un utilisateur,
+
+00:09:45.660 --> 00:09:48.292
+agir, et vérifier sans pause fixe.
+
+00:09:48.892 --> 00:09:50.844
+Tu sais tester bien plus que l'écran.
+
+00:09:51.444 --> 00:09:53.640
+Devant un test rouge, tu as une méthode,
+
+00:09:53.640 --> 00:09:55.098
+et tu ne devines plus.
+
+00:09:55.698 --> 00:09:58.760
+Et tu sais mettre tout cela au service d'une équipe.
+
+00:09:58.760 --> 00:10:00.680
+Il ne manque plus que la pratique.
+
+00:10:00.680 --> 00:10:04.580
+Fais les quatre TP, puis choisis un petit site que tu as le droit de tester,
+
+00:10:04.580 --> 00:10:06.760
+et écris dix tests utiles.
+
+00:10:06.760 --> 00:10:09.440
+Montre-les, demande une relecture, et recommence.
+
+00:10:09.440 --> 00:10:11.960
+Merci d'avoir suivi ce cours jusqu'au bout,
+
+00:10:11.960 --> 00:10:13.137
+et bons tests.

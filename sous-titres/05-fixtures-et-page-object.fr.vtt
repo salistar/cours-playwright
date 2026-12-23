@@ -1,0 +1,571 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.360
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.360 --> 00:00:06.480
+Écrire dix tests, c'est facile.
+
+00:00:06.480 --> 00:00:08.640
+En entretenir deux cents pendant trois ans,
+
+00:00:08.640 --> 00:00:09.663
+c'est un autre métier.
+
+00:00:10.263 --> 00:00:12.616
+Dans ce module, on apprend à ranger.
+
+00:00:12.616 --> 00:00:15.320
+Deux outils suffisent : le Page Object,
+
+00:00:15.320 --> 00:00:20.360
+qui décrit une page, et la fixture, qui prépare ce dont le test a besoin.
+
+00:00:20.360 --> 00:00:23.171
+Et tu verras aussi quand il ne faut pas s'en servir.
+
+00:00:24.171 --> 00:00:29.080
+Imagine un cas d'école. La connexion est nécessaire dans beaucoup de tests,
+
+00:00:29.080 --> 00:00:31.723
+alors chacun a recopié les trois mêmes lignes.
+
+00:00:32.323 --> 00:00:36.628
+Le locator du bouton Se connecter se retrouve donc dans quinze fichiers.
+
+00:00:37.228 --> 00:00:40.080
+Un jour, l'équipe produit décide de le renommer.
+
+00:00:40.080 --> 00:00:41.501
+Elle préfère le mot Entrer.
+
+00:00:42.101 --> 00:00:44.800
+Le lendemain matin, quinze tests sont rouges.
+
+00:00:44.800 --> 00:00:47.002
+Pourtant, l'application marche très bien.
+
+00:00:47.602 --> 00:00:50.800
+Et il faut corriger quinze fichiers, sans en oublier un.
+
+00:00:50.800 --> 00:00:55.100
+Ce travail est ennuyeux, et il use la confiance de l'équipe.
+
+00:00:55.100 --> 00:00:58.357
+La solution est de n'écrire cette information qu'une seule fois.
+
+00:00:59.357 --> 00:01:02.380
+Un Page Object, en français un objet de page,
+
+00:01:02.380 --> 00:01:06.268
+est une classe. Elle regroupe tout ce qu'il faut savoir d'une page.
+
+00:01:06.868 --> 00:01:09.900
+D'un côté, les éléments : le champ e-mail,
+
+00:01:09.900 --> 00:01:11.400
+le mot de passe, le bouton.
+
+00:01:11.400 --> 00:01:13.560
+De l'autre, les actions de l'utilisateur :
+
+00:01:13.560 --> 00:01:15.820
+ouvrir la page, se connecter.
+
+00:01:15.820 --> 00:01:18.100
+Le test, lui, parle le langage du métier.
+
+00:01:18.100 --> 00:01:20.320
+Il ne connaît plus les locators.
+
+00:01:20.320 --> 00:01:23.027
+C'est comme conduire une voiture sans ouvrir le capot.
+
+00:01:24.027 --> 00:01:26.420
+Voici la première moitié de cette classe,
+
+00:01:26.420 --> 00:01:28.349
+telle qu'elle est dans le projet du cours.
+
+00:01:28.948 --> 00:01:30.800
+On déclare quatre éléments.
+
+00:01:30.800 --> 00:01:33.680
+Le mot read only indique qu'on ne les remplacera pas.
+
+00:01:33.680 --> 00:01:35.175
+Locator est leur type.
+
+00:01:35.775 --> 00:01:38.220
+Le constructeur reçoit la page.
+
+00:01:38.220 --> 00:01:40.704
+C'est la fonction appelée à la création de l'objet.
+
+00:01:41.304 --> 00:01:43.740
+Puis on décrit chaque élément.
+
+00:01:43.740 --> 00:01:47.640
+Rappelle-toi : un locator ne cherche rien tant qu'on ne l'utilise pas.
+
+00:01:47.640 --> 00:01:52.489
+On peut donc tout déclarer ici, même le message d'erreur qui n'est pas encore affiché.
+
+00:01:53.489 --> 00:01:55.914
+La deuxième moitié contient les actions.
+
+00:01:56.514 --> 00:01:58.660
+Ouvrir va sur la bonne adresse.
+
+00:01:58.660 --> 00:02:01.647
+Si l'adresse change, une seule ligne est à corriger.
+
+00:02:02.247 --> 00:02:05.500
+Se connecter reçoit un e-mail et un mot de passe,
+
+00:02:05.500 --> 00:02:07.180
+remplit les champs et clique.
+
+00:02:07.180 --> 00:02:08.600
+Le nom décrit une intention.
+
+00:02:08.600 --> 00:02:13.518
+Je n'ai pas écrit une méthode nommée remplir les champs puis cliquer sur le bouton bleu.
+
+00:02:14.118 --> 00:02:17.720
+Remarque ce qui est absent : aucune vérification.
+
+00:02:17.720 --> 00:02:21.800
+La page dit ce qu'on peut faire, et le test décide de ce qui est juste.
+
+00:02:21.800 --> 00:02:26.815
+Ainsi, la même méthode sert à tester une connexion réussie et une connexion refusée.
+
+00:02:27.815 --> 00:02:31.340
+Il reste une question : qui crée ces objets de page ?
+
+00:02:31.340 --> 00:02:34.520
+On pourrait écrire new ConnexionPage dans chaque test.
+
+00:02:34.520 --> 00:02:36.521
+Ce serait encore une répétition.
+
+00:02:37.121 --> 00:02:40.000
+Playwright a une meilleure réponse, la fixture.
+
+00:02:40.000 --> 00:02:42.820
+Tu en utilises une depuis le début : page.
+
+00:02:42.820 --> 00:02:45.960
+Tu la demandes entre accolades, et elle arrive toute prête.
+
+00:02:45.960 --> 00:02:48.360
+Après le test, Playwright la nettoie.
+
+00:02:48.360 --> 00:02:50.159
+Eh bien, tu peux fabriquer les tiennes.
+
+00:02:51.159 --> 00:02:54.657
+On importe le test de Playwright, en le renommant base.
+
+00:02:55.257 --> 00:02:57.560
+On décrit le type de nos fixtures.
+
+00:02:57.560 --> 00:03:00.930
+Grâce à lui, l'éditeur proposera les bonnes méthodes.
+
+00:03:01.530 --> 00:03:05.800
+Extend fabrique un nouveau test, qui sait faire tout ce que faisait l'ancien,
+
+00:03:05.800 --> 00:03:06.791
+plus nos ajouts.
+
+00:03:07.391 --> 00:03:10.720
+Pour chaque fixture, on écrit une petite fonction.
+
+00:03:10.720 --> 00:03:15.000
+Elle reçoit la page, crée l'objet, puis le prête au test avec use.
+
+00:03:15.000 --> 00:03:17.417
+Use est le moment où le test s'exécute.
+
+00:03:18.017 --> 00:03:23.280
+Enfin, on exporte aussi expect, pour que les tests n'aient qu'un seul import à écrire.
+
+00:03:23.280 --> 00:03:26.911
+La version complète du projet contient aussi la page du panier.
+
+00:03:27.911 --> 00:03:29.920
+Regarde maintenant le test.
+
+00:03:29.920 --> 00:03:31.867
+Je le raccourcis un peu pour l'écran.
+
+00:03:32.466 --> 00:03:36.040
+Attention à la première ligne : l'import vient de notre fichier,
+
+00:03:36.040 --> 00:03:38.880
+pas de Playwright. C'est l'oubli le plus fréquent.
+
+00:03:38.880 --> 00:03:42.246
+Dans ce cas, le message dit que la fixture est inconnue.
+
+00:03:42.846 --> 00:03:45.366
+On demande les trois pages dont on a besoin.
+
+00:03:45.966 --> 00:03:48.499
+Se connecter, et vérifier qu'on est arrivé.
+
+00:03:49.099 --> 00:03:51.172
+Ajouter un écran, puis trois souris.
+
+00:03:51.772 --> 00:03:54.940
+Et contrôler le total. Cent quatre-vingt-neuf,
+
+00:03:54.940 --> 00:03:57.560
+plus trois fois dix-neuf euros quatre-vingt-dix,
+
+00:03:57.560 --> 00:04:00.600
+cela fait deux cent quarante-huit euros soixante-dix.
+
+00:04:00.600 --> 00:04:03.740
+Je l'ai calculé, je ne l'ai pas recopié de la page.
+
+00:04:03.740 --> 00:04:06.853
+Même une personne qui ne code pas peut relire ce scénario.
+
+00:04:07.853 --> 00:04:11.736
+Un long parcours peut rester difficile à suivre dans un rapport.
+
+00:04:11.736 --> 00:04:16.217
+Playwright propose test point step, qui donne un nom à un groupe d'actions.
+
+00:04:16.817 --> 00:04:19.260
+Voici le rapport de notre parcours complet.
+
+00:04:19.260 --> 00:04:22.340
+On lit : se connecter, remplir le panier,
+
+00:04:22.340 --> 00:04:24.240
+contrôler le total puis vider.
+
+00:04:24.240 --> 00:04:25.609
+Chaque étape a sa durée.
+
+00:04:26.209 --> 00:04:29.180
+Remplir le panier prend presque une seconde.
+
+00:04:29.180 --> 00:04:33.220
+C'est normal, la liste des produits arrive avec un petit retard.
+
+00:04:33.220 --> 00:04:37.860
+Et le jour où ce test échoue, on sait tout de suite quelle étape est en cause,
+
+00:04:37.860 --> 00:04:39.447
+sans lire une ligne de code.
+
+00:04:40.447 --> 00:04:43.440
+Le test demande des fixtures et lit des données.
+
+00:04:43.440 --> 00:04:45.281
+Il ne connaît aucun locator.
+
+00:04:45.881 --> 00:04:47.320
+Les fixtures créent les pages.
+
+00:04:47.320 --> 00:04:49.884
+Et chaque page connaît ses propres éléments.
+
+00:04:50.484 --> 00:04:54.380
+Si la boutique change, seule la page concernée est à corriger.
+
+00:04:54.380 --> 00:04:56.948
+C'est tout l'intérêt : un changement, un endroit.
+
+00:04:57.948 --> 00:05:01.180
+Les fixtures ne servent pas seulement aux pages.
+
+00:05:01.180 --> 00:05:03.620
+Elles sont encore plus utiles pour les données.
+
+00:05:03.620 --> 00:05:07.330
+Ici, chaque test qui en a besoin reçoit sa propre commande.
+
+00:05:07.930 --> 00:05:11.400
+Avant use, on prépare. La commande est créée par l'API,
+
+00:05:11.400 --> 00:05:13.520
+sans passer par l'écran. C'est rapide.
+
+00:05:13.520 --> 00:05:16.060
+Et on vérifie que la création a marché.
+
+00:05:16.060 --> 00:05:19.909
+Sinon, le test échouerait plus loin, avec un message trompeur.
+
+00:05:20.509 --> 00:05:23.040
+Ensuite, on prête la commande au test.
+
+00:05:23.040 --> 00:05:24.815
+Il s'exécute à cet instant.
+
+00:05:25.415 --> 00:05:30.300
+Après use, on nettoie. Ce code s'exécute même si le test a échoué.
+
+00:05:30.300 --> 00:05:33.600
+En revanche, si l'ordinateur s'éteint au milieu,
+
+00:05:33.600 --> 00:05:38.180
+rien n'est supprimé. Une équipe prudente prévoit donc aussi un nettoyage régulier de
+
+00:05:38.180 --> 00:05:39.341
+sa base de test.
+
+00:05:40.341 --> 00:05:42.340
+Suivons cette vie dans l'ordre.
+
+00:05:42.340 --> 00:05:45.160
+Playwright voit que le test demande une commande.
+
+00:05:45.160 --> 00:05:46.776
+Il lance donc la fixture.
+
+00:05:47.376 --> 00:05:50.480
+La fixture crée la commande, puis passe la main au test,
+
+00:05:50.480 --> 00:05:54.077
+avec use. Le test réussit ou échoue, peu importe.
+
+00:05:54.677 --> 00:05:58.160
+La main revient à la fixture, qui supprime la commande.
+
+00:05:58.160 --> 00:06:01.182
+Si un autre test n'en a pas besoin, elle n'est jamais créée.
+
+00:06:01.182 --> 00:06:04.320
+Playwright prépare seulement ce qui est demandé.
+
+00:06:04.320 --> 00:06:06.860
+C'est une grande différence avec un before each,
+
+00:06:06.860 --> 00:06:09.260
+qui s'exécute pour tous les tests du groupe,
+
+00:06:09.260 --> 00:06:10.799
+qu'ils en aient besoin ou non.
+
+00:06:11.799 --> 00:06:13.514
+Voici un guide pour choisir.
+
+00:06:14.114 --> 00:06:18.080
+Une petite préparation commune à quelques tests du même fichier,
+
+00:06:18.080 --> 00:06:20.020
+comme ouvrir la page des produits ?
+
+00:06:20.020 --> 00:06:22.731
+Un before each est parfait. Reste simple.
+
+00:06:23.331 --> 00:06:26.400
+Une donnée ou un objet utile dans plusieurs fichiers ?
+
+00:06:26.400 --> 00:06:29.761
+Une fixture de test. Elle est recréée pour chaque test.
+
+00:06:30.361 --> 00:06:33.880
+Une ressource longue à démarrer, comme un serveur local ?
+
+00:06:33.880 --> 00:06:37.660
+On peut la créer une fois par worker, avec l'option scope.
+
+00:06:37.660 --> 00:06:40.193
+Mais seulement si les tests ne la modifient pas.
+
+00:06:40.793 --> 00:06:43.440
+Et la connexion ? Elle mérite un traitement spécial,
+
+00:06:43.440 --> 00:06:45.804
+que nous verrons dans le module sept.
+
+00:06:46.804 --> 00:06:49.000
+Voici un extrait d'une vraie exécution,
+
+00:06:49.000 --> 00:06:50.969
+avec les tests des commandes.
+
+00:06:51.568 --> 00:06:54.120
+Le premier utilise notre fixture.
+
+00:06:54.120 --> 00:06:56.960
+Il a reçu sa commande, il l'a trouvée dans le tableau,
+
+00:06:56.960 --> 00:06:58.771
+et la fixture l'a supprimée.
+
+00:06:59.371 --> 00:07:01.340
+Les suivants travaillent en même temps,
+
+00:07:01.340 --> 00:07:04.260
+dans d'autres processus. Ils ne se gênent pas,
+
+00:07:04.260 --> 00:07:06.420
+car aucun ne suppose qu'il est seul.
+
+00:07:06.420 --> 00:07:08.841
+Chacun cherche sa commande, par son numéro.
+
+00:07:09.841 --> 00:07:14.459
+Un Page Object peut aussi devenir un problème s'il grossit sans contrôle.
+
+00:07:15.058 --> 00:07:16.860
+Garde des classes petites.
+
+00:07:16.860 --> 00:07:19.540
+Si un menu est présent sur toutes les pages,
+
+00:07:19.540 --> 00:07:22.960
+fais-en un objet à part. Choisis des noms que le métier comprend,
+
+00:07:22.960 --> 00:07:25.393
+et laisse les vérifications dans les tests.
+
+00:07:25.993 --> 00:07:30.020
+Évite la classe géante. Évite de cacher une pause fixe dedans,
+
+00:07:30.020 --> 00:07:31.525
+car plus personne ne la verra.
+
+00:07:31.525 --> 00:07:35.240
+Et méfie-toi d'une méthode qui renvoie faux quand elle échoue :
+
+00:07:35.240 --> 00:07:38.234
+le test peut ignorer cette réponse et rester vert.
+
+00:07:39.234 --> 00:07:44.020
+Un piège technique mérite une minute, car il touche des projets qui marchaient bien avant
+
+00:07:44.020 --> 00:07:45.000
+une mise à jour.
+
+00:07:45.600 --> 00:07:49.060
+Certains écrivent le locator directement à côté du champ.
+
+00:07:49.060 --> 00:07:54.300
+Selon les réglages de TypeScript, ce champ peut être calculé avant que la page soit rangée
+
+00:07:54.300 --> 00:07:59.220
+dans l'objet. Le test s'arrête alors avec une erreur sur une valeur indéfinie.
+
+00:07:59.220 --> 00:08:01.660
+Depuis la version un point soixante-cinq,
+
+00:08:01.660 --> 00:08:03.266
+Playwright suit ce réglage.
+
+00:08:03.866 --> 00:08:06.920
+La forme sûre consiste à déclarer le champ,
+
+00:08:06.920 --> 00:08:09.260
+puis à le remplir dans le constructeur,
+
+00:08:09.260 --> 00:08:11.920
+à partir de la page reçue en paramètre.
+
+00:08:11.920 --> 00:08:14.789
+Elle fonctionne partout. C'est celle de tout le cours.
+
+00:08:15.789 --> 00:08:20.060
+Relisons une classe imaginaire, écrite par un collègue pressé.
+
+00:08:20.060 --> 00:08:22.240
+Sa méthode payer attend deux secondes,
+
+00:08:22.240 --> 00:08:25.680
+clique avec l'option force sur le bouton du troisième bloc,
+
+00:08:25.680 --> 00:08:28.145
+puis renvoie faux si une erreur est visible.
+
+00:08:28.745 --> 00:08:32.805
+Trouve au moins quatre défauts, et propose une correction pour chacun.
+
+00:08:32.805 --> 00:08:34.120
+Mets la vidéo en pause.
+
+00:08:39.120 --> 00:08:40.688
+Comparons avec ta liste.
+
+00:08:41.288 --> 00:08:43.100
+Un, la pause de deux secondes.
+
+00:08:43.100 --> 00:08:46.068
+Elle ralentit tous les tests, et elle ne garantit rien.
+
+00:08:46.668 --> 00:08:48.940
+Deux, le sélecteur par position.
+
+00:08:48.940 --> 00:08:51.496
+On le remplace par le bouton qui s'appelle Payer.
+
+00:08:52.096 --> 00:08:55.460
+Trois, l'option force. Si le bouton est recouvert,
+
+00:08:55.460 --> 00:08:57.380
+l'utilisateur est bloqué aussi.
+
+00:08:57.380 --> 00:08:58.467
+On veut le savoir.
+
+00:08:59.067 --> 00:09:03.460
+Quatre, le résultat vrai ou faux, lu trop tôt et facile à ignorer.
+
+00:09:03.460 --> 00:09:06.240
+La page expose plutôt le locator de l'erreur,
+
+00:09:06.240 --> 00:09:08.623
+et le test écrit une vraie assertion.
+
+00:09:09.623 --> 00:09:14.320
+Où faut-il vérifier que le total vaut deux cent quarante-huit euros soixante-dix ?
+
+00:09:14.320 --> 00:09:17.420
+Dans la méthode ouvrir de la page, dans la fixture,
+
+00:09:17.420 --> 00:09:18.731
+ou dans le test ?
+
+00:09:19.331 --> 00:09:22.367
+Demande-toi qui connaît le contenu attendu du panier.
+
+00:09:28.967 --> 00:09:33.280
+C'est le test, réponse C. Lui seul sait ce qui a été acheté.
+
+00:09:33.280 --> 00:09:36.230
+Si la vérification était dans la page ou dans la fixture,
+
+00:09:36.230 --> 00:09:39.465
+ces outils ne serviraient plus qu'à un seul scénario.
+
+00:09:40.465 --> 00:09:41.382
+En résumé.
+
+00:09:41.982 --> 00:09:45.686
+Le Page Object range les locators à un seul endroit.
+
+00:09:46.286 --> 00:09:50.398
+La page propose des actions, et le test garde les vérifications.
+
+00:09:50.998 --> 00:09:53.980
+La fixture prépare ce que le test demande,
+
+00:09:53.980 --> 00:09:56.300
+le lui prête, et nettoie derrière lui.
+
+00:09:56.300 --> 00:09:58.500
+Notre projet est maintenant bien rangé.
+
+00:09:58.500 --> 00:10:01.660
+Dans le prochain module, on ouvre le fichier de configuration,
+
+00:10:01.660 --> 00:10:03.851
+qui commande toute la suite.

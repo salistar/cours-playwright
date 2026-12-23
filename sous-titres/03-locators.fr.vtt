@@ -1,0 +1,541 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.740
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.740 --> 00:00:08.800
+Pose-toi cette question : pourquoi un test casse-t-il alors que l'application marche
+
+00:00:08.800 --> 00:00:13.097
+très bien ? Très souvent, c'est parce qu'il cherche un élément de la mauvaise façon.
+
+00:00:13.697 --> 00:00:17.260
+Dans ce module, tu vas apprendre à désigner un bouton,
+
+00:00:17.260 --> 00:00:21.060
+un champ ou une ligne de tableau comme le ferait un utilisateur.
+
+00:00:21.060 --> 00:00:23.930
+C'est la compétence qui te fera gagner le plus de temps.
+
+00:00:24.930 --> 00:00:28.140
+Un locator, en français un localisateur,
+
+00:00:28.140 --> 00:00:32.580
+est une description. Par exemple, le bouton qui s'appelle Se connecter.
+
+00:00:32.580 --> 00:00:34.309
+Ce n'est pas l'élément lui-même.
+
+00:00:34.909 --> 00:00:36.260
+Pourquoi est-ce important ?
+
+00:00:36.260 --> 00:00:39.540
+Parce que les pages modernes redessinent sans arrêt leurs éléments.
+
+00:00:39.540 --> 00:00:44.260
+Si tu gardais l'élément en mémoire, il pourrait être périmé une seconde plus tard.
+
+00:00:44.260 --> 00:00:48.280
+Le locator, lui, refait la recherche au moment où tu agis.
+
+00:00:48.280 --> 00:00:50.645
+Il trouve donc toujours l'élément actuel.
+
+00:00:51.645 --> 00:00:55.260
+À gauche, des descriptions liées à la structure ou au style.
+
+00:00:55.260 --> 00:00:57.820
+Un développeur ajoute un bloc, change une couleur,
+
+00:00:57.820 --> 00:01:02.225
+et le test casse. Pourtant, rien n'a changé pour l'utilisateur.
+
+00:01:02.825 --> 00:01:06.294
+À droite, des descriptions liées à ce que l'utilisateur voit.
+
+00:01:06.294 --> 00:01:09.520
+Elles changent seulement quand le produit change vraiment.
+
+00:01:09.520 --> 00:01:11.720
+Et si le bouton Se connecter disparaît,
+
+00:01:11.720 --> 00:01:13.961
+alors oui, on veut que le test échoue.
+
+00:01:14.961 --> 00:01:17.980
+Pour être solide, Playwright s'appuie sur deux informations.
+
+00:01:17.980 --> 00:01:20.860
+Le rôle, c'est la nature de l'élément :
+
+00:01:20.860 --> 00:01:23.860
+bouton, lien, titre, champ, ligne de tableau.
+
+00:01:23.860 --> 00:01:27.553
+Le nom, c'est ce qu'un lecteur d'écran annoncerait à une personne aveugle.
+
+00:01:28.153 --> 00:01:32.440
+C'est très malin. Si ton test ne trouve pas un bouton par son nom,
+
+00:01:32.440 --> 00:01:37.180
+une personne qui utilise un lecteur d'écran ne le trouvera peut-être pas non plus.
+
+00:01:37.180 --> 00:01:40.286
+Ton échec révèle alors un vrai défaut d'accessibilité.
+
+00:01:41.286 --> 00:01:44.840
+Quatre méthodes couvrent la grande majorité des besoins.
+
+00:01:44.840 --> 00:01:47.382
+Regardons-les dans l'ordre où tu dois y penser.
+
+00:01:47.982 --> 00:01:51.160
+La première, get by role. Elle prend un rôle,
+
+00:01:51.160 --> 00:01:55.140
+en anglais, puis un nom. C'est ton premier réflexe pour un bouton,
+
+00:01:55.140 --> 00:01:56.296
+un lien ou un titre.
+
+00:01:56.896 --> 00:02:01.520
+La deuxième, get by label, trouve un champ grâce à son étiquette.
+
+00:02:01.520 --> 00:02:03.248
+C'est parfait pour un formulaire.
+
+00:02:03.848 --> 00:02:07.500
+La troisième, get by text, cherche un texte affiché,
+
+00:02:07.500 --> 00:02:08.960
+par exemple un message.
+
+00:02:09.560 --> 00:02:14.773
+La quatrième, get by test id, cherche un attribut ajouté exprès pour les tests,
+
+00:02:14.773 --> 00:02:18.760
+data test id. Ici, le total change sans arrêt,
+
+00:02:18.760 --> 00:02:21.360
+donc on ne peut pas le chercher par son texte.
+
+00:02:21.360 --> 00:02:23.831
+On demande au développeur de poser un repère.
+
+00:02:24.831 --> 00:02:26.760
+Voici l'arbre de décision.
+
+00:02:26.760 --> 00:02:29.899
+On part du haut, et on s'arrête à la première réponse oui.
+
+00:02:30.499 --> 00:02:32.640
+L'élément a-t-il un rôle et un nom ?
+
+00:02:32.640 --> 00:02:35.004
+Si oui, c'est fini, on prend get by role.
+
+00:02:35.604 --> 00:02:37.760
+Sinon, est-ce un champ avec une étiquette ?
+
+00:02:37.760 --> 00:02:39.367
+Alors, get by label.
+
+00:02:39.966 --> 00:02:42.240
+Sinon, a-t-il un texte qui ne bouge pas ?
+
+00:02:42.240 --> 00:02:43.874
+Alors, get by text.
+
+00:02:44.474 --> 00:02:47.660
+Sinon, peut-on modifier le code de l'application ?
+
+00:02:47.660 --> 00:02:50.540
+Alors, on ajoute un identifiant de test.
+
+00:02:50.540 --> 00:02:52.920
+C'est un petit effort pour le développeur,
+
+00:02:52.920 --> 00:02:54.800
+et un grand gain pour la suite.
+
+00:02:55.400 --> 00:02:58.840
+Le sélecteur CSS reste le dernier recours.
+
+00:02:58.840 --> 00:03:03.705
+S'il faut l'utiliser, garde-le court, et écris en commentaire pourquoi tu n'avais pas mieux.
+
+00:03:04.705 --> 00:03:07.380
+Entraînons-nous sur la vraie page de connexion.
+
+00:03:07.380 --> 00:03:10.790
+Avant de regarder du code, demande-toi ce que tu vois.
+
+00:03:11.390 --> 00:03:14.200
+Un titre, Connexion. Son rôle est heading,
+
+00:03:14.200 --> 00:03:15.306
+son nom est Connexion.
+
+00:03:15.906 --> 00:03:19.280
+Deux champs avec des étiquettes, E-mail et Mot de passe.
+
+00:03:19.280 --> 00:03:21.013
+Get by label est fait pour eux.
+
+00:03:21.613 --> 00:03:25.420
+Un bouton, Se connecter. Rôle button, nom Se connecter.
+
+00:03:25.420 --> 00:03:27.920
+Tu vois, en regardant simplement la page,
+
+00:03:27.920 --> 00:03:29.979
+tu as déjà trouvé tous tes locators.
+
+00:03:30.979 --> 00:03:33.180
+Un détail qui surprend souvent.
+
+00:03:33.180 --> 00:03:35.880
+Par défaut, Playwright cherche une partie du nom,
+
+00:03:35.880 --> 00:03:39.488
+et il ne fait pas de différence entre majuscules et minuscules.
+
+00:03:40.088 --> 00:03:42.580
+Donc cette première ligne trouve le bouton Payer,
+
+00:03:42.580 --> 00:03:44.894
+mais aussi un bouton Payer plus tard.
+
+00:03:45.494 --> 00:03:48.912
+Si tu veux le nom entier, ajoute l'option exact à vrai.
+
+00:03:49.512 --> 00:03:52.800
+Et si une partie change, comme un numéro de commande,
+
+00:03:52.800 --> 00:03:55.000
+utilise une expression régulière.
+
+00:03:55.000 --> 00:03:57.920
+Celle-ci veut dire : le mot commande, une espace,
+
+00:03:57.920 --> 00:03:59.740
+puis un ou plusieurs chiffres.
+
+00:03:59.740 --> 00:04:02.540
+Dans la boutique, chercher le lien Panier suffit,
+
+00:04:02.540 --> 00:04:06.001
+même si le texte contient aussi un compteur entre parenthèses.
+
+00:04:07.001 --> 00:04:10.960
+Que se passe-t-il si ta description correspond à plusieurs éléments ?
+
+00:04:10.960 --> 00:04:14.320
+Voici une vraie sortie. Le test demandait un bouton,
+
+00:04:14.320 --> 00:04:15.846
+sans préciser lequel.
+
+00:04:16.446 --> 00:04:20.320
+Strict mode violation, puis : quatre éléments trouvés.
+
+00:04:20.320 --> 00:04:22.820
+Playwright refuse de choisir à ta place.
+
+00:04:22.820 --> 00:04:27.310
+C'est une protection. Cliquer sur le mauvais bouton serait bien pire que s'arrêter.
+
+00:04:27.910 --> 00:04:30.380
+Et regarde comme le message est utile.
+
+00:04:30.380 --> 00:04:33.680
+Pour chaque élément, il propose un locator précis,
+
+00:04:33.680 --> 00:04:36.900
+après le mot aka, qui veut dire aussi connu comme.
+
+00:04:36.900 --> 00:04:39.711
+Il suffit de recopier celui dont tu as besoin.
+
+00:04:40.711 --> 00:04:44.663
+Face à cette erreur, la tentation est grande de prendre un raccourci.
+
+00:04:45.263 --> 00:04:48.360
+Ajouter first prend le premier élément venu.
+
+00:04:48.360 --> 00:04:52.997
+Le test passe, mais il cache peut-être un bouton affiché deux fois par erreur.
+
+00:04:53.597 --> 00:04:59.400
+Utiliser une position, avec nth, marche jusqu'au jour où l'ordre des produits change.
+
+00:04:59.400 --> 00:05:02.708
+Et tu testes alors un autre produit sans le savoir.
+
+00:05:03.308 --> 00:05:06.080
+La bonne réparation commence par le nom.
+
+00:05:06.080 --> 00:05:09.211
+Ajouter Clavier est plus clair que le bouton numéro un.
+
+00:05:09.811 --> 00:05:13.040
+Et si le nom ne suffit pas, on part du conteneur,
+
+00:05:13.040 --> 00:05:16.900
+par exemple la carte du produit, puis on cherche à l'intérieur.
+
+00:05:16.900 --> 00:05:18.717
+C'est ce que nous allons faire maintenant.
+
+00:05:19.717 --> 00:05:22.206
+Le besoin : vérifier le prix de la souris,
+
+00:05:22.206 --> 00:05:25.330
+et seulement d'elle. Il y a quatre cartes sur la page.
+
+00:05:25.930 --> 00:05:28.400
+On prend toutes les cartes, puis on filtre :
+
+00:05:28.400 --> 00:05:31.480
+je garde celle qui contient le texte Souris.
+
+00:05:31.480 --> 00:05:34.678
+Le résultat est rangé dans une constante nommée carte.
+
+00:05:35.278 --> 00:05:38.485
+Ensuite, on vérifie que cette carte contient le bon prix.
+
+00:05:39.085 --> 00:05:42.200
+Et on cherche le bouton à l'intérieur de la carte.
+
+00:05:42.200 --> 00:05:44.300
+Comme on est déjà dans la bonne carte,
+
+00:05:44.300 --> 00:05:45.900
+il n'y a plus d'ambiguïté.
+
+00:05:45.900 --> 00:05:48.278
+Un conteneur, puis un élément dedans :
+
+00:05:48.278 --> 00:05:51.814
+retiens ce geste, il résout presque tous les cas difficiles.
+
+00:05:52.814 --> 00:05:55.880
+Les tableaux sont partout dans les applications de gestion.
+
+00:05:55.880 --> 00:05:58.700
+Ici, la liste des commandes d'un client.
+
+00:05:58.700 --> 00:06:00.721
+Je veux vérifier la commande mille un.
+
+00:06:01.321 --> 00:06:04.420
+Sa ligne contient quatre cellules : le numéro,
+
+00:06:04.420 --> 00:06:06.920
+le produit, la quantité et le statut.
+
+00:06:06.920 --> 00:06:09.774
+Mais rien ne garantit qu'elle sera toujours la première.
+
+00:06:10.374 --> 00:06:13.960
+Le seul repère fiable, c'est le numéro de commande.
+
+00:06:13.960 --> 00:06:16.724
+On va donc chercher la ligne qui contient cette cellule.
+
+00:06:17.724 --> 00:06:19.640
+On prend toutes les lignes du tableau.
+
+00:06:19.640 --> 00:06:21.823
+En anglais, le rôle d'une ligne est row.
+
+00:06:22.423 --> 00:06:27.300
+Puis on garde celle qui contient une cellule avec exactement ce numéro.
+
+00:06:27.300 --> 00:06:32.670
+Le mot has, avec un locator, est plus précis que has text avec un simple texte.
+
+00:06:33.270 --> 00:06:35.383
+Pourquoi exact ? Imagine deux numéros,
+
+00:06:35.383 --> 00:06:37.680
+cent quatre et mille quarante-deux.
+
+00:06:37.680 --> 00:06:39.824
+Le second commence aussi par les chiffres un,
+
+00:06:39.824 --> 00:06:45.160
+zéro, quatre. Sans l'option exact, chercher le premier garderait donc les deux lignes.
+
+00:06:45.160 --> 00:06:48.040
+Ce genre de défaut ne se voit pas avec deux commandes,
+
+00:06:48.040 --> 00:06:51.036
+mais il apparaît un jour, quand la base en contient des milliers.
+
+00:06:51.636 --> 00:06:54.300
+Enfin, on compare les quatre cellules d'un seul coup,
+
+00:06:54.300 --> 00:06:58.140
+avec une liste. L'ordre des lignes n'a plus d'importance.
+
+00:06:58.140 --> 00:07:00.160
+Ce code fait partie du projet du cours,
+
+00:07:00.160 --> 00:07:01.885
+et il a été exécuté.
+
+00:07:02.885 --> 00:07:06.099
+Avant l'exercice, trois pièges que l'on rencontre souvent.
+
+00:07:06.699 --> 00:07:10.620
+Premier piège : les méthodes all et count lisent la page à l'instant,
+
+00:07:10.620 --> 00:07:13.780
+sans attendre. Si la liste arrive en retard,
+
+00:07:13.780 --> 00:07:17.140
+tu lis zéro. Vérifie d'abord le nombre d'éléments attendu,
+
+00:07:17.140 --> 00:07:19.090
+et parcours la liste ensuite.
+
+00:07:19.690 --> 00:07:24.120
+Deuxième piège : le navigateur propose de copier un sélecteur.
+
+00:07:24.120 --> 00:07:26.540
+Il décrit presque toujours une position.
+
+00:07:26.540 --> 00:07:28.441
+C'est rapide, mais c'est fragile.
+
+00:07:29.041 --> 00:07:32.880
+Troisième piège : dans la boutique, le bouton affiche Ajouter,
+
+00:07:32.880 --> 00:07:35.480
+mais son nom accessible est Ajouter Clavier.
+
+00:07:35.480 --> 00:07:38.100
+Il vient d'un attribut nommé aria label.
+
+00:07:38.100 --> 00:07:40.660
+Pour connaître le vrai nom, utilise un outil,
+
+00:07:40.660 --> 00:07:41.896
+et ne devine pas.
+
+00:07:42.896 --> 00:07:46.766
+Tu n'as pas à deviner. Trois aides te donnent un premier locator.
+
+00:07:47.366 --> 00:07:52.200
+Pick locator, dans l'extension VS Code ou dans le mode interactif.
+
+00:07:52.200 --> 00:07:55.366
+Tu survoles un élément, et le locator s'affiche.
+
+00:07:55.966 --> 00:07:59.940
+Codegen ouvre un navigateur et écrit le code de tes clics.
+
+00:07:59.940 --> 00:08:02.972
+C'est très pratique pour découvrir une page inconnue.
+
+00:08:03.572 --> 00:08:05.860
+Et le message d'erreur, comme nous l'avons vu.
+
+00:08:06.459 --> 00:08:08.320
+Mais ce n'est qu'une proposition.
+
+00:08:08.320 --> 00:08:11.448
+C'est toi qui décides si elle exprime bien ton intention.
+
+00:08:12.448 --> 00:08:15.160
+Quatre éléments, quatre locators à trouver.
+
+00:08:15.160 --> 00:08:17.160
+Un bouton avec une simple croix.
+
+00:08:17.160 --> 00:08:21.098
+Un champ code postal. Un prix qui change tout le temps. Et une image.
+
+00:08:21.698 --> 00:08:24.740
+Pour chacun, suis l'arbre de décision depuis le haut.
+
+00:08:24.740 --> 00:08:27.274
+Mets la vidéo en pause et écris tes réponses.
+
+00:08:32.274 --> 00:08:35.340
+Pour la croix, le rôle est button et le nom est Fermer.
+
+00:08:35.340 --> 00:08:37.089
+L'icône n'a pas d'importance.
+
+00:08:37.689 --> 00:08:39.447
+Pour le champ, l'étiquette suffit.
+
+00:08:40.047 --> 00:08:45.202
+Pour le prix, rien n'est stable, donc on demande un identifiant de test au développeur.
+
+00:08:45.802 --> 00:08:49.360
+Pour l'image, le texte de remplacement devient son nom.
+
+00:08:49.360 --> 00:08:53.166
+La méthode get by alt text est aussi une bonne réponse.
+
+00:08:54.166 --> 00:08:58.420
+Dernière question. Trois cartes de produits ont chacune un bouton Ajouter,
+
+00:08:58.420 --> 00:09:01.340
+avec le même nom. Comment ajouter la souris ?
+
+00:09:01.340 --> 00:09:05.040
+Par sa position, en filtrant la carte puis en prenant son bouton,
+
+00:09:05.040 --> 00:09:07.311
+ou en prenant le premier texte Ajouter ?
+
+00:09:07.911 --> 00:09:10.543
+Imagine que l'ordre des produits change demain.
+
+00:09:17.143 --> 00:09:20.160
+La réponse est la B. Le filtre suit la souris,
+
+00:09:20.160 --> 00:09:24.880
+où qu'elle soit. La réponse A et la réponse C dépendent de l'ordre de la page.
+
+00:09:24.880 --> 00:09:26.820
+Elles peuvent ajouter un autre produit,
+
+00:09:26.820 --> 00:09:28.736
+sans aucun message d'erreur.
+
+00:09:29.736 --> 00:09:30.620
+Résumons.
+
+00:09:31.220 --> 00:09:33.960
+Cherche les éléments comme un utilisateur :
+
+00:09:33.960 --> 00:09:36.700
+par leur rôle et leur nom, puis par leur étiquette,
+
+00:09:36.700 --> 00:09:37.727
+puis par leur texte.
+
+00:09:38.327 --> 00:09:40.900
+Quand il y a plusieurs éléments semblables,
+
+00:09:40.900 --> 00:09:42.413
+filtre d'abord le conteneur.
+
+00:09:43.013 --> 00:09:45.820
+Et si Playwright se plaint d'une ambiguïté,
+
+00:09:45.820 --> 00:09:48.940
+précise ta demande au lieu de prendre le premier venu.
+
+00:09:48.940 --> 00:09:52.540
+Dans le prochain module, on se sert de ces locators pour agir,
+
+00:09:52.540 --> 00:09:56.390
+et surtout pour vérifier sans jamais utiliser de pause fixe.

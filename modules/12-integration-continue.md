@@ -16,12 +16,12 @@ Exemple : une demande de fusion ne peut pas être acceptée si la connexion est 
 === schema | Le chemin d'un changement
 ```mermaid
 flowchart LR
-  A["Demande de fusion"] --> B["Installer"]
-  B --> C["Contrôler les types"]
-  C --> D["Lancer les tests"]
-  D --> E["Publier le rapport"]
-  E --> F{"Vert ?"}
-  F -->|oui| G["Fusion possible"]
+  A["Demande<br/>de fusion"] --> B["Installer"]
+  B --> C["Contrôler<br/>les types"]
+  C --> D["Lancer<br/>les tests"]
+  D --> E["Publier<br/>le rapport"]
+  E --> F["Vert ?"]
+  F -->|oui| G["Fusion<br/>possible"]
   F -->|non| A
 ```
 @@[A] Un développeur propose un changement. On appelle cela une demande de fusion, ou pull request en anglais.
@@ -194,13 +194,13 @@ e2e:
 
 === schema | Rouge dans la CI, vert chez toi
 ```mermaid
-flowchart TD
-  A["Échec dans la CI seulement"] --> B["Télécharger le rapport"]
-  B --> C["Lire la trace"]
-  C --> D{"Même version ?"}
-  D -->|non| E["npm ci en local"]
-  D -->|oui| F["Lancer avec CI=1"]
-  F --> G["Chercher : langue, heure, vitesse, données"]
+flowchart LR
+  A["Échec dans<br/>la CI seulement"] --> B["Télécharger<br/>le rapport"]
+  B --> C["Lire<br/>la trace"]
+  C --> D["Même<br/>version ?"]
+  D -->|non| E["npm ci<br/>en local"]
+  D -->|oui| F["Lancer<br/>avec CI=1"]
+  F --> G["Chercher : langue,<br/>heure, vitesse,<br/>données"]
 ```
 @@ C'est la situation la plus frustrante. Tout est vert sur ton poste, et rouge sur le serveur. Pas de panique, il y a un chemin.
 @@[A,B,C] Télécharge le rapport et ouvre la trace. Tu verras ce que le serveur a vu.
